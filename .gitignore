@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Heavy raw data (never uploaded to GitHub)
+data/raw/
+*.tif
+*.tiff
+*.pbf
+*.zip
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+
+# Raw PDFs (but allow the final 2-page brief in docs/)
+*.pdf
+!docs/brief.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,14 @@
+project: "delhi-urban-heat-equity"
+study_area:
+  name: "NCT of Delhi"
+  bbox_wgs84: [76.84, 28.40, 77.35, 28.88]
+  crs_metric: "EPSG:32643"
+  crs_web: "EPSG:4326"
+
+time_window:
+  years: [2022, 2023, 2024, 2025, 2026]
+  months: [3, 4, 5, 6]
+
+spatial_unit:
+  h3_resolution: 8
+  rwi_check_resolution: 7
