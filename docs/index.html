@@ -1599,6 +1599,141 @@ body.night .step.active .card strong {
 #sandbox.step.active .card {
   opacity: 0.94 !important;
 }
+
+/* === v15 Continuity, Mini-Map Glass, Readable Subtitle, Night Contrast & Slider Cleanup === */
+
+/* 1. Mini-maps: warm tinted frosted glass that blends with the terracotta/cream artwork (no stark white, no glow) */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: rgba(69, 14, 21, 0.14) !important;
+  backdrop-filter: blur(10px) saturate(1.1) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.1) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 6px 16px rgba(69, 14, 21, 0.16) !important;
+}
+
+/* 2. Seamless transition from cover to map (remove the white break so the artwork feels continuous) */
+#map-stage {
+  background: transparent !important;
+  padding-top: 0 !important;
+}
+#map-box {
+  background: var(--paper) !important;
+}
+.cover {
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+}
+.cover .hero {
+  background: linear-gradient(to bottom, transparent 78%, rgba(245, 233, 206, 0.55) 100%) !important;
+}
+@media (max-width: 768px) {
+  #map-stage {
+    padding-top: 0 !important;
+    background: transparent !important;
+  }
+}
+
+/* 3. Readable intro title & subtitle using deep burgundy/ink from your palette */
+.cover .hero-copy h1 {
+  color: #36090F !important;
+  text-shadow: 0 1px 10px rgba(245, 233, 206, 0.92), 0 0 18px rgba(255, 250, 240, 0.8) !important;
+}
+.cover .hero-copy p {
+  color: #450E15 !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 8px rgba(245, 233, 206, 0.95), 0 0 14px rgba(255, 250, 240, 0.9) !important;
+}
+
+/* 4. Remove ALL outlines / borders / focus rings from sliders */
+input[type="range"],
+input[type="range"]:focus,
+input[type="range"]:focus-visible,
+input[type="range"]:active,
+#canopy-slider,
+#swipe-range {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(69, 14, 21, 0.22);
+  border: 0;
+}
+body.night input[type="range"]::-webkit-slider-runnable-track {
+  background: rgba(245, 233, 206, 0.32);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #450E15;
+  border: 0;
+  margin-top: -5px;
+  cursor: pointer;
+}
+body.night input[type="range"]::-webkit-slider-thumb {
+  background: #F5E9CE;
+}
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(69, 14, 21, 0.22);
+  border: 0;
+}
+body.night input[type="range"]::-moz-range-track {
+  background: rgba(245, 233, 206, 0.32);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #450E15;
+  border: 0;
+  cursor: pointer;
+}
+body.night input[type="range"]::-moz-range-thumb {
+  background: #F5E9CE;
+}
+
+/* 5. High-contrast text across ALL elements in Nighttime mode */
+body.night .step.active .card,
+body.night .step.active .card h2,
+body.night .step.active .card p,
+body.night .step.active .card strong,
+body.night .step.active .card span,
+body.night .step.active .card .stat-row,
+body.night .step.active .card .chart-title,
+body.night .step.active .card summary,
+body.night #swipe-wrap,
+body.night #swipe-wrap span,
+body.night #swipe-wrap small,
+body.night #legend,
+body.night #legend strong,
+body.night #legend span,
+body.night #legend .leg-labels,
+body.night .basti-key,
+body.night footer,
+body.night footer a,
+body.night footer .cites {
+  color: #F5E9CE !important;
+}
+body.night .step .card .chart-box svg text {
+  fill: #F5E9CE !important;
+}
+body.night #legend .leg-labels,
+body.night #swipe-wrap small,
+body.night footer .cites {
+  color: #DFD5C2 !important;
+}
 </style>
 
 </head>
@@ -1897,7 +2032,17 @@ body.night .step.active .card strong {
       document.body.classList.toggle('at-end', document.querySelector('footer').getBoundingClientRect().top < innerHeight - 4);
       const sb = $('sandbox').getBoundingClientRect();
       $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
-      document.body.classList.toggle('on-cover', $('cover').getBoundingClientRect().bottom > innerHeight * 0.4);
+      const onCover = $('cover').getBoundingClientRect().bottom > innerHeight * 0.4;
+      document.body.classList.toggle('on-cover', onCover);
+      if (onCover) {
+        const inspEl = $('inspector');
+        if (inspEl && inspEl.style.display !== 'none') {
+          inspEl.style.display = 'none';
+          inspEl.classList.remove('collapsed');
+          const minBtn = $('insp-min');
+          if (minBtn) minBtn.textContent = '–';
+        }
+      }
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     // Re-check once a fast or momentum scroll settles
