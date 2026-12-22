@@ -1379,10 +1379,231 @@ body.night .step .card {
     bottom: 24% !important;
   }
 }
+
+/* === v13 Persistent Background Artwork, Shadowed Mini-Maps, Darker Active Glass, Clean Sliders === */
+
+/* 1. Fixed background artwork behind cover & chapters (softened behind chapters so it never steals focus) */
+#bg-artwork {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--surface);
+}
+#bg-artwork img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.22;
+  filter: saturate(0.8);
+  transition: opacity 0.45s ease;
+}
+body.on-cover #bg-artwork img {
+  opacity: 1;
+  filter: none;
+}
+body.night #bg-artwork img {
+  opacity: 0.10;
+  filter: grayscale(0.4) brightness(0.5);
+}
+
+/* Keep cover .art transparent so the fixed #bg-artwork shines through cleanly */
+.cover .art {
+  background: transparent !important;
+}
+.cover .art .hero-img {
+  opacity: 0 !important;
+}
+
+/* Keep story/footer transparent enough for the muted background artwork to peek behind glass cards */
+#story {
+  background: transparent !important;
+}
+/* Map stage remains strictly opaque */
+#map-stage,
+#map-box,
+#map {
+  background: var(--paper) !important;
+  opacity: 1 !important;
+}
+
+/* 2. Mini-maps: clean shadow effect (NO glass effect), stretched evenly across the full screen without huge gaps */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: #FFFFFF !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 20px rgba(69, 14, 21, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+}
+@media (max-width: 768px) {
+  .cover .chapters {
+    top: 12px !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    width: 78px !important;
+    height: calc(100dvh - 24px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    width: 78px !important;
+    height: auto !important;
+    min-width: 78px !important;
+    max-width: 78px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    padding: 5px !important;
+  }
+  .cover .chapters a .thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+
+/* 3. Chapters: glass & text get darker/crisper as you reach each chapter; last chapter slightly faded */
+.step .card {
+  background: rgba(245, 233, 206, 0.42) !important;
+  color: rgba(69, 14, 21, 0.72) !important;
+  backdrop-filter: blur(14px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  transition: background-color 0.45s ease, color 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease !important;
+}
+.step.active .card {
+  background: rgba(235, 218, 180, 0.78) !important;
+  color: #450E15 !important;
+  box-shadow: 0 12px 34px rgba(69, 14, 21, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+}
+#sandbox.step .card {
+  opacity: 0.82 !important;
+}
+#sandbox.step.active .card {
+  opacity: 0.88 !important;
+}
+body.night .step .card {
+  background: rgba(15, 13, 11, 0.55) !important;
+  color: rgba(245, 233, 206, 0.72) !important;
+}
+body.night .step.active .card {
+  background: rgba(10, 8, 7, 0.86) !important;
+  color: #F5E9CE !important;
+}
+
+/* 4. Remove outline/focus border from tree canopy slider & Day/Night slider */
+#canopy-slider,
+#swipe-range,
+#canopy-slider:focus,
+#swipe-range:focus,
+#canopy-slider:focus-visible,
+#swipe-range:focus-visible {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 5. Scroll cue bounces gently on BOTH mobile and laptop, fades out when leaving cover */
+@keyframes scrollBounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 7px); }
+}
+.scroll-cue {
+  left: 50% !important;
+  right: auto !important;
+  bottom: 16px !important;
+  transform: translateX(-50%) !important;
+  animation: scrollBounce 1.7s ease-in-out infinite !important;
+  transition: opacity 0.35s ease !important;
+}
+body:not(.on-cover) .scroll-cue {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* === v14 No Glowing Borders & Crisp, Darker Active Chapters === */
+
+/* Remove the white/glowing borders and inset highlights from ALL chapter cards */
+#first-chapter .card,
+.step .card,
+.step.active .card,
+body.night .step .card,
+body.night .step.active .card {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: 0 8px 24px rgba(69, 14, 21, 0.08) !important;
+}
+body.night .step .card,
+body.night .step.active .card {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Inactive chapters: softer, lighter, more translucent */
+.step .card {
+  background: rgba(245, 233, 206, 0.38) !important;
+  color: rgba(69, 14, 21, 0.58) !important;
+  opacity: 0.72 !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: background-color 0.35s ease, color 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease !important;
+}
+
+/* Active chapter: noticeably darker, richer glass and crisp, full-contrast text */
+.step.active .card,
+#first-chapter.active .card {
+  background: rgba(226, 205, 162, 0.90) !important;
+  color: #36090F !important;
+  opacity: 1 !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  box-shadow: 0 12px 30px rgba(69, 14, 21, 0.14) !important;
+}
+.step.active .card h2,
+.step.active .card p,
+.step.active .card strong {
+  color: #36090F !important;
+}
+.step.active .card .stat-row {
+  color: #4A2429 !important;
+}
+
+/* Keep night chapter crisp and dark when active */
+body.night .step .card {
+  background: rgba(15, 13, 11, 0.45) !important;
+  color: rgba(245, 233, 206, 0.55) !important;
+  opacity: 0.7 !important;
+}
+body.night .step.active .card {
+  background: rgba(10, 8, 7, 0.92) !important;
+  color: #F5E9CE !important;
+  opacity: 1 !important;
+}
+body.night .step.active .card h2,
+body.night .step.active .card p,
+body.night .step.active .card strong {
+  color: #F5E9CE !important;
+}
+
+/* Ensure the last chapter (#sandbox) also stays crisp when active, slightly softer when not */
+#sandbox.step .card {
+  opacity: 0.78 !important;
+}
+#sandbox.step.active .card {
+  opacity: 0.94 !important;
+}
 </style>
 
 </head>
 <body>
+<div id="bg-artwork" aria-hidden="true"><img src="./artwork.jpg" alt="" onerror="this.style.display='none'" /></div>
 <header class="cover" id="cover">
   <div class="hero">
     <div class="art"><img src="./artwork.jpg" alt="Artwork by Arpan Khatri" class="hero-img" onerror="this.style.display='none'" /><span class="art-credit">Illustration by Arpan Khatri</span></div>
