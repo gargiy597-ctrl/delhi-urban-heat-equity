@@ -2476,6 +2476,69 @@ input[type="range"]:active,
     padding: 1.5rem 1.5rem calc(var(--dock) + 28px) !important;
   }
 }
+
+/* === v25 Desktop Legend Containment, Chapter Clearance & Footer Break (Mobile Untouched) === */
+@media (min-width: 769px) {
+  #map-stage {
+    position: sticky !important;
+    top: 0 !important;
+    height: calc(100dvh - var(--dock)) !important;
+    padding: 12px 12px 0 var(--col) !important;
+    overflow: hidden !important;
+    z-index: 1 !important;
+  }
+  #map-box {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+  }
+  #map-box #legend,
+  #map-box #legend.open {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 6px 14px !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    z-index: 4 !important;
+    box-sizing: border-box !important;
+  }
+  #zoom {
+    left: auto !important;
+    right: 12px !important;
+    top: 12px !important;
+    bottom: auto !important;
+  }
+  #story {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: calc(var(--dock) - 100dvh) !important;
+    padding-bottom: 56px !important;
+  }
+  .step {
+    padding: 1.5rem 14px 1.5rem 14px !important;
+  }
+  .card {
+    width: calc(var(--col) - 28px) !important;
+    max-width: calc(var(--col) - 28px) !important;
+  }
+  footer {
+    position: relative !important;
+    z-index: 12 !important;
+    margin-top: 32px !important;
+    background: var(--paper) !important;
+    border-top: 1px solid var(--line) !important;
+    padding: 1.75rem 1.5rem calc(var(--dock) + 24px) !important;
+  }
+  body.at-end #map-stage {
+    z-index: 0 !important;
+  }
+}
 </style>
 
 </head>
@@ -2493,6 +2556,7 @@ input[type="range"]:active,
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+</div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -2500,7 +2564,6 @@ input[type="range"]:active,
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
-</div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
 <div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector">
   <div class="insp-head">
