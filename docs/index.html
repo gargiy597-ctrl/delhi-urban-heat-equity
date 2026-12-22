@@ -2539,6 +2539,94 @@ input[type="range"]:active,
     z-index: 0 !important;
   }
 }
+
+/* === v26 Desktop Map-Side 2D & Sandbox Controls (Mobile Untouched) === */
+@media (min-width: 769px) {
+  #map-stage {
+    padding: 12px 12px 12px var(--col) !important;
+  }
+  #zoom {
+    position: absolute !important;
+    left: auto !important;
+    right: 12px !important;
+    top: 12px !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    z-index: 5 !important;
+  }
+  #zoom button {
+    background: rgba(255, 252, 245, 0.92) !important;
+    border: 1px solid var(--line) !important;
+    color: var(--ink) !important;
+    border-radius: 4px !important;
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.8rem !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  }
+  #map-box #dock {
+    position: absolute !important;
+    left: auto !important;
+    right: 12px !important;
+    top: 118px !important;
+    bottom: auto !important;
+    margin: 0 !important;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    z-index: 5 !important;
+  }
+  #map-box #dock .tools {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    align-items: stretch !important;
+  }
+  #map-box #dock .tools > #toggle-3d,
+  #map-box #dock .tools > #sandbox-link {
+    flex: none !important;
+    min-height: 0 !important;
+    background: rgba(255, 252, 245, 0.92) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 4px !important;
+    padding: 0.35rem 0.65rem !important;
+    font: 400 0.8rem/1.4 var(--sans) !important;
+    letter-spacing: normal !important;
+    color: var(--ink) !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+  }
+  #map-box #dock .tools > #toggle-3d.flat,
+  #map-box #dock .tools > #sandbox-link.on {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: #FFFFFF !important;
+  }
+  body.night #zoom button,
+  body.night #map-box #dock .tools > #toggle-3d,
+  body.night #map-box #dock .tools > #sandbox-link {
+    background: rgba(20, 17, 14, 0.90) !important;
+    border-color: rgba(245, 233, 206, 0.25) !important;
+    color: #F5E9CE !important;
+  }
+  body.night #map-box #dock .tools > #toggle-3d.flat,
+  body.night #map-box #dock .tools > #sandbox-link.on {
+    background: #F5E9CE !important;
+    border-color: #F5E9CE !important;
+    color: #450E15 !important;
+  }
+  footer {
+    padding: 1.75rem 1.5rem 2.25rem !important;
+  }
+}
 </style>
 
 </head>
@@ -2556,6 +2644,14 @@ input[type="range"]:active,
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+<div id="dock">
+<nav aria-label="Jump to chapter"><button data-go="cover" aria-label="Back to cover">↑</button><button data-go="first-chapter" aria-label="Chapter 1: Daytime trap">1</button><button data-go="c2" aria-label="Chapter 2: Nighttime flip">2</button><button data-go="c3" aria-label="Chapter 3: Canopy cooling">3</button><button data-go="c4" aria-label="Chapter 4: Double burden">4</button><button data-go="c5" aria-label="Chapter 5: Hotspots">5</button><button data-go="sandbox" aria-label="Chapter 6: Your ward">6</button></nav>
+<div class="tools">
+  
+  <select id="layer-select" aria-label="Map layer"></select>
+  <button id="toggle-3d" aria-pressed="false" aria-label="Switch to 2D view">2D</button>
+  <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
+</div></div>
 </div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
@@ -2677,14 +2773,7 @@ input[type="range"]:active,
     <p><a href="./brief.pdf" target="_blank">Read the linked PDF for full methodology and policy context</a></p>
     <p class="cites">Sources: Landsat land surface temperature, 2022–2026 (30 m); MODIS night land surface temperature (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
   </footer>
-<div id="dock">
-<nav aria-label="Jump to chapter"><button data-go="cover" aria-label="Back to cover">↑</button><button data-go="first-chapter" aria-label="Chapter 1: Daytime trap">1</button><button data-go="c2" aria-label="Chapter 2: Nighttime flip">2</button><button data-go="c3" aria-label="Chapter 3: Canopy cooling">3</button><button data-go="c4" aria-label="Chapter 4: Double burden">4</button><button data-go="c5" aria-label="Chapter 5: Hotspots">5</button><button data-go="sandbox" aria-label="Chapter 6: Your ward">6</button></nav>
-<div class="tools">
-  
-  <select id="layer-select" aria-label="Map layer"></select>
-  <button id="toggle-3d" aria-pressed="false" aria-label="Switch to 2D view">2D</button>
-  <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
-</div></div>
+
 
   <script>
     let is3D = true;
