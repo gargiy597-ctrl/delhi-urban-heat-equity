@@ -11,80 +11,140 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-:root{--bg:#f7f6f2;--paper:#fdfcf9;--rule:#dcd9d0;--text:#1f2a30;--muted:#5c686f;--accent:#285f63;--serif:'Cormorant Garamond',Georgia,serif}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:.6rem 1.5rem;padding:.85rem 2rem;padding-top:max(.85rem,env(safe-area-inset-top));background:var(--paper);border-bottom:1px solid var(--rule)}
-.brand{font:700 1.35rem/1.15 var(--serif)}
-.nav-actions{display:flex;gap:.5rem}
-.hdr-btn{background:none;border:1px solid var(--rule);color:var(--text);padding:.45rem .9rem;border-radius:3px;font:500 .78rem 'Inter',sans-serif;text-decoration:none;text-align:center;white-space:nowrap;cursor:pointer}
-.hdr-btn:hover,.hdr-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#map-stage{position:fixed;inset:0;z-index:0}#map{width:100%;height:100%}
-#swipe-wrap{display:none;position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:15;background:var(--paper);border:1px solid var(--rule);padding:.5rem .9rem;border-radius:4px;align-items:center;gap:.7rem;font-size:.75rem;white-space:nowrap}
-#swipe-wrap.show{display:flex}#swipe-range{width:170px;accent-color:var(--accent)}
-#story{position:relative;z-index:5;pointer-events:none;padding-top:70px}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:4rem 5vw;max-width:620px;pointer-events:auto}
-.hero-title{background:rgba(24,32,37,.78);color:#fff;padding:1.6rem 1.7rem;border-radius:4px}
-.hero h1{font:700 clamp(2.4rem,4.6vw,3.9rem)/1.05 var(--serif);margin:.4rem 0}
-.hero p,.kpis{background:var(--paper);padding:1rem 1.2rem;border-radius:4px}
-.hero p{line-height:1.75;color:var(--muted)}
-.scroll-cue{color:#fff;font-size:.85rem;text-underline-offset:4px;display:inline-block;margin-top:.5rem}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.kpi .v{font:700 1.7rem var(--serif)}.kpi .l{font-size:.74rem;color:var(--muted)}
-.step{min-height:88vh;display:flex;align-items:center;padding:2rem 4vw}
-.card{max-width:430px;background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:1.9rem 2rem;pointer-events:auto;opacity:.55;transition:opacity .3s}
-.step.active .card{opacity:1}
-.tag{font:italic 600 1rem var(--serif);opacity:.8;margin-bottom:.3rem}
-.card h2{font:700 1.95rem/1.12 var(--serif);margin-bottom:.8rem}
-.card p{font-size:.9rem;line-height:1.75;margin-bottom:.9rem}
-.stat-row{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--rule);padding-top:.7rem;font-size:.8rem;color:var(--muted)}
-.stat-row strong{color:var(--text)}
-.chart-box{margin-top:1rem;border-top:1px solid var(--rule);padding-top:.7rem}
-.chart-title{font-size:.74rem;color:var(--muted);font-weight:600;margin-bottom:.4rem}
-details.caveats{margin-top:1rem;border-top:1px solid var(--rule);padding-top:.7rem;font-size:.8rem}
-details.caveats summary{cursor:pointer;color:var(--accent);font-weight:600}
-details.caveats ul{padding:.5rem 0 0 1.1rem;line-height:1.6}
-.sandbox-grid{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
-.pill{background:none;border:1px solid var(--rule);color:var(--text);padding:.45rem .7rem;border-radius:3px;font-size:.76rem;cursor:pointer}
-.pill.active,.pill:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid var(--rule);padding:.55rem;border-radius:3px;font-size:16px;margin:.4rem 0 .8rem}
-.whatif{background:#edf3ee;border-radius:4px;padding:.8rem}
-.whatif input{width:100%;accent-color:#2f6b45;margin:.4rem 0}
-.whatif .res{font-size:.82rem;color:#244c33}
-#legend{position:fixed;bottom:20px;right:20px;z-index:12;background:var(--paper);border:1px solid var(--rule);padding:.7rem .85rem;border-radius:4px;width:205px;font-size:.73rem}
-.grad-bar{height:8px;margin:.35rem 0 .2rem}
-.leg-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.68rem}
-.biv-wrap{display:none;margin-top:.5rem;text-align:center}
-.biv-grid{display:grid;grid-template-columns:repeat(3,18px);gap:2px;transform:rotate(45deg);margin:14px auto;width:58px}
-.biv-grid span{width:18px;height:18px}
-#inspector{display:none;position:fixed;top:80px;right:20px;z-index:15;background:var(--paper);border:1px solid var(--rule);padding:.85rem 1rem;border-radius:4px;width:245px;font-size:.8rem;line-height:1.5}
-#inspector .close-x{float:right;cursor:pointer;color:var(--muted);font-weight:700;padding:0 .3rem}
+    :root {
+      --bg: #0c1116;
+      --panel: rgba(14, 20, 27, 0.90);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef2f6;
+      --muted: #9aa7b4;
+      --accent: #f97316;
+      --cool: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
 
-@media (max-width:768px){
- header{flex-direction:column;align-items:stretch;gap:.45rem;padding:.6rem .8rem;padding-top:max(.6rem,env(safe-area-inset-top))}
- .brand{font-size:1.1rem}
- .nav-actions{display:grid;grid-template-columns:repeat(3,1fr)}
- .hdr-btn{padding:.4rem}
- #map-stage{bottom:auto;height:52vh;height:52dvh}
- #story{position:fixed;left:0;right:0;bottom:0;top:52vh;top:52dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;pointer-events:auto;padding:0 0 env(safe-area-inset-bottom);background:var(--paper);border-top:1px solid var(--rule);border-radius:14px 14px 0 0;box-shadow:0 -4px 18px rgba(31,42,48,.12)}
- .hero{min-height:100%;justify-content:flex-start;padding:.7rem;gap:.6rem}
- .hero-title{padding:1rem 1.1rem}
- .hero h1{font-size:1.85rem}
- .hero p,.kpis{padding:.5rem .6rem;font-size:.86rem}
- .step{min-height:100%;align-items:flex-start;padding:1rem 1.15rem 1.5rem;border-top:1px solid var(--rule)}
- .card{max-width:none;width:100%;border:0;padding:0;opacity:1}
- .tag{font-size:.9rem}.card h2{font-size:1.45rem;margin-bottom:.5rem}
- .card p{font-size:.85rem;line-height:1.65}
- #legend{bottom:calc(48vh + 8px);bottom:calc(48dvh + 8px);left:8px;right:auto;width:145px;padding:.4rem .5rem;font-size:.65rem}
- .biv-grid{margin:8px auto;zoom:.7}
- #swipe-wrap{bottom:auto;top:calc(var(--hh,90px) + 6px)}
- #swipe-range{width:130px}
- #inspector{top:calc(var(--hh,90px) + 6px);left:8px;right:8px;width:auto;max-height:calc(48dvh - var(--hh,90px));overflow-y:auto}
-}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+    /* Top Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 1.4rem;
+      background: rgba(12, 17, 22, 0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
+    header .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text);
+      padding: 0.38rem 0.75rem; border-radius: 6px; font-size: 0.78rem; text-decoration: none; cursor: pointer;
+    }
+    .hdr-btn:hover, .hdr-btn.primary { background: var(--accent); border-color: var(--accent); color: #0c1116; font-weight: 600; }
+
+    /* Fixed Map Stage */
+    #map-stage { position: fixed; inset: 0; z-index: 0; }
+    #map { width: 100%; height: 100%; }
+
+    /* Swipe Slider Bar (visible when active) */
+    #swipe-wrap {
+      display: none; position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 15; background: var(--panel); border: 1px solid var(--border);
+      padding: 0.55rem 0.9rem; border-radius: 999px; align-items: center; gap: 0.75rem; font-size: 0.76rem;
+      backdrop-filter: blur(10px);
+    }
+    #swipe-wrap.show { display: flex; }
+    #swipe-range { width: 180px; accent-color: var(--accent); }
+
+    /* Scrollytelling Column */
+    #story { position: relative; z-index: 5; width: 100%; pointer-events: none; padding-top: 56px; }
+    .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 5vw; max-width: 600px; pointer-events: auto; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4.8vw, 4rem); line-height: 1.04; margin-bottom: 1rem; }
+    .hero p { font-size: 1rem; line-height: 1.65; color: var(--muted); margin-bottom: 1.25rem; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); padding: 0.8rem 0.95rem; border-radius: 10px; backdrop-filter: blur(10px); }
+    .kpi .v { font-size: 1.35rem; font-weight: 600; color: #fff; }
+    .kpi .l { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .step { min-height: 88vh; display: flex; align-items: center; padding: 2rem 4vw; }
+    .card {
+      max-width: 410px; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 1.4rem 1.5rem;
+      pointer-events: auto; opacity: 0.4; transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .step.active .card { opacity: 1; transform: translateY(-4px); }
+    .tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.45rem; }
+    .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; margin-bottom: 0.65rem; }
+    .card p { font-size: 0.89rem; line-height: 1.6; color: #d5dce4; margin-bottom: 0.75rem; }
+    .stat-row { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.55rem; margin-top: 0.55rem; font-size: 0.81rem; color: var(--muted); }
+    .stat-row strong { color: #fff; }
+
+    /* Inline Charts & Accordion */
+    .chart-box { margin-top: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
+    .chart-title { font-size: 0.73rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 600; }
+    details.caveats { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; font-size: 0.8rem; color: #cbd5e1; }
+    details.caveats summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-bottom: 0.35rem; }
+    details.caveats ul { padding-left: 1.1rem; line-height: 1.5; }
+
+    /* Sandbox Controls */
+    .sandbox-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+    .pill {
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: var(--text);
+      padding: 0.36rem 0.65rem; border-radius: 999px; font-size: 0.75rem; cursor: pointer;
+    }
+    .pill.active, .pill:hover { background: var(--accent); border-color: var(--accent); color: #0c1116; font-weight: 600; }
+    select.ward-sel {
+      width: 100%; background: #161f29; color: var(--text); border: 1px solid var(--border);
+      padding: 0.48rem 0.6rem; border-radius: 7px; font-size: 0.82rem; margin: 0.4rem 0 0.7rem;
+    }
+    .whatif { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; padding: 0.65rem; margin-top: 0.5rem; }
+    .whatif input { width: 100%; accent-color: #22c55e; margin: 0.35rem 0; }
+    .whatif .res { font-size: 0.8rem; color: #bbf7d0; }
+
+    /* Floating Legend & Inspector */
+    #legend {
+      position: fixed; bottom: 20px; right: 20px; z-index: 12;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      padding: 0.75rem 0.9rem; border-radius: 10px; width: 205px; font-size: 0.74rem;
+    }
+    .grad-bar { height: 9px; border-radius: 4px; margin: 0.4rem 0 0.25rem; }
+    .leg-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.69rem; }
+    .biv-wrap { display: none; margin-top: 0.5rem; text-align: center; }
+    .biv-grid { display: grid; grid-template-columns: repeat(3, 18px); gap: 2px; justify-content: center; transform: rotate(45deg); margin: 14px auto; width: 58px; }
+    .biv-grid span { width: 18px; height: 18px; display: block; border-radius: 2px; }
+
+    #inspector {
+      display: none; position: fixed; top: 68px; right: 20px; z-index: 15;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      padding: 0.85rem 1rem; border-radius: 10px; width: 245px; font-size: 0.8rem; line-height: 1.5;
+    }
+    #inspector .close-x { float: right; cursor: pointer; color: var(--muted); font-weight: 700; }
+
+    .scroll-cue { display: none; }
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: stretch; gap: 0.45rem; padding: 0.55rem 0.75rem; padding-top: max(0.55rem, env(safe-area-inset-top)); }
+      header .brand { font-size: 1.05rem; }
+      header .nav-actions { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .hdr-btn { text-align: center; white-space: nowrap; padding: 0.38rem 0.3rem; }
+      #map-stage { bottom: auto; height: 52vh; height: 52dvh; }
+      #story { position: fixed; left: 0; right: 0; bottom: 0; top: 52vh; top: 52dvh; overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; padding: 0 0 env(safe-area-inset-bottom); background: var(--bg); border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; }
+      .hero { min-height: 100%; justify-content: flex-start; padding: 0.8rem 1rem; }
+      .hero h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+      .hero p { font-size: 0.86rem; }
+      .hero-title { background: rgba(0,0,0,0.35); border-radius: 10px; padding: 0.7rem 0.8rem; margin-bottom: 0.7rem; }
+      .scroll-cue { display: inline-block; color: var(--text); font-size: 0.82rem; }
+      .step { min-height: 100%; align-items: flex-start; padding: 0.6rem; }
+      .card { max-width: none; width: 100%; padding: 0.9rem 1rem; opacity: 1; }
+      .step.active .card { transform: none; }
+      .card h2 { font-size: 1.4rem; }
+      .card p { font-size: 0.84rem; }
+      select.ward-sel { font-size: 16px; }
+      #legend { bottom: calc(48vh + 8px); bottom: calc(48dvh + 8px); left: 8px; right: auto; width: 145px; padding: 0.4rem 0.5rem; font-size: 0.65rem; }
+      .biv-grid { margin: 8px auto; zoom: 0.7; }
+      #swipe-wrap { bottom: auto; top: calc(var(--hh, 90px) + 6px); white-space: nowrap; }
+      #swipe-range { width: 130px; }
+      #inspector { top: calc(var(--hh, 90px) + 6px); left: 8px; right: 8px; width: auto; max-height: calc(52dvh - var(--hh, 90px) - 12px); overflow-y: auto; }
+    }
   </style>
 </head>
 <body>
@@ -127,9 +187,9 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
   <main id="story">
     <section class="hero">
       <div class="hero-title">
-        <div class="tag">Spatial econometrics, 2022–2026</div>
-        <h1>Delhi Urban Heat & Climate Justice</h1>
-        <a class="scroll-cue" href="#first-chapter">Scroll to explore ↓</a>
+      <div class="tag">Spatial Econometrics · 2022–2026</div>
+      <h1>Delhi Urban Heat & Climate Justice</h1>
+      <a class="scroll-cue" href="#first-chapter">Scroll to explore ↓</a>
       </div>
       <p>
         An interactive 3D atlas across 1,937 H3 resolution-8 hexagons and 252 MCD wards exploring how
@@ -145,7 +205,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section id="first-chapter" class="step active" data-layer="day">
       <div class="card">
-        <div class="tag">Chapter 1: Structural Heat Island</div>
+        <div class="tag">Chapter 01 · Structural Heat Island</div>
         <h2>The Daytime Surface Trap</h2>
         <p>
           Pre-monsoon Landsat LST (2022–2026, 30 m) reveals that Delhi's hottest daytime surfaces sit on the
@@ -158,7 +218,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section class="step" data-layer="night" data-swipe="true">
       <div class="card">
-        <div class="tag">Chapter 2: Day vs. Night Retention</div>
+        <div class="tag">Chapter 02 · Day vs. Night Retention</div>
         <h2>The Nighttime Flip</h2>
         <p>
           Use the <strong>Day / Night slider</strong> to blend between daytime Landsat and
@@ -171,7 +231,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section class="step" data-layer="ndvi">
       <div class="card">
-        <div class="tag">Chapter 3: Green Cover Cooling</div>
+        <div class="tag">Chapter 03 · Green Cover Cooling</div>
         <h2>Canopy Cuts the Peak</h2>
         <p>
           Leafy wards like <strong>Green Park (38.0°C)</strong> and <strong>Hauz Khas (38.2°C)</strong> stay
@@ -187,7 +247,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section class="step" data-layer="biv">
       <div class="card">
-        <div class="tag">Chapter 4: Wealth & Basti Exposure</div>
+        <div class="tag">Chapter 04 · Wealth & Basti Exposure</div>
         <h2>Double Burden & Inequality</h2>
         <p>
           Comparing cumulative vulnerable population (<code>u5</code> + <code>65+</code>) against excess daytime
@@ -203,7 +263,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section class="step" data-layer="lisa">
       <div class="card">
-        <div class="tag">Chapter 5: Spatial Hotspots</div>
+        <div class="tag">Chapter 05 · Spatial Hotspots</div>
         <h2>LISA Cluster Regimes</h2>
         <p>
           Local Moran's I identifies <strong>347 High-High hotspot hexagons</strong> where heat clusters reinforce
@@ -215,7 +275,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
 
     <section class="step" id="sandbox" data-layer="day">
       <div class="card">
-        <div class="tag">Chapter 6: Policy & Free-Roam Sandbox</div>
+        <div class="tag">Chapter 06 · Policy & Free-Roam Sandbox</div>
         <h2>Explore Your Ward</h2>
         <p>Switch layers, jump to any of the 252 MCD wards, or simulate adding tree canopy below.</p>
         <div class="sandbox-grid">
@@ -229,7 +289,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
         </div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
         <div class="whatif">
-          <div style="font-size:0.75rem; font-weight:600; color:#244c33;">"What If" Tree-Canopy Slider</div>
+          <div style="font-size:0.75rem; font-weight:600; color:#86efac;">"What If" Tree-Canopy Slider</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
           <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
         </div>
@@ -254,7 +314,7 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
     document.documentElement.style.setProperty('--hh', headerH() + 'px');
     const map = new maplibregl.Map({
       container: 'map',
-      style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
     });
 
@@ -332,21 +392,21 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
         { lbl: 'Night ML_Lag', val: summary.models.ml_lag_night.pr2, c: '#38bdf8' }
       ];
       lagSvg.innerHTML = items.map((d, i) => `
-        <text x="2" y="${22 + i*24}" fill="#1f2a30" font-size="11">${d.lbl}</text>
+        <text x="2" y="${22 + i*24}" fill="#cbd5e1" font-size="11">${d.lbl}</text>
         <rect x="98" y="${11 + i*24}" width="${d.val * 170}" height="13" rx="3" fill="${d.c}"></rect>
-        <text x="${104 + d.val * 170}" y="${22 + i*24}" fill="#1f2a30" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
+        <text x="${104 + d.val * 170}" y="${22 + i*24}" fill="#fff" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
       `).join('');
 
       // 2. Lorenz Curve SVG
       const lzSvg = document.getElementById('lorenz-svg');
       const pts = summary.lorenz_curve.map(p => `${28 + p.cum_pop * 210},${130 - p.cum_heat * 110}`).join(' ');
       lzSvg.innerHTML = `
-        <line x1="28" y1="130" x2="238" y2="130" stroke="#c9c5ba"/>
-        <line x1="28" y1="20" x2="28" y2="130" stroke="#c9c5ba"/>
+        <line x1="28" y1="130" x2="238" y2="130" stroke="rgba(255,255,255,0.25)"/>
+        <line x1="28" y1="20" x2="28" y2="130" stroke="rgba(255,255,255,0.25)"/>
         <line x1="28" y1="130" x2="238" y2="20" stroke="#64748b" stroke-dasharray="4 3"/>
-        <polyline fill="none" stroke="#b4532a" stroke-width="2.5" points="${pts}"/>
-        <text x="133" y="146" fill="#5c686f" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
-        <text x="10" y="75" fill="#5c686f" font-size="9" transform="rotate(-90 10 75)" text-anchor="middle">Excess Heat</text>
+        <polyline fill="none" stroke="#f97316" stroke-width="2.5" points="${pts}"/>
+        <text x="133" y="146" fill="#94a3b8" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+        <text x="10" y="75" fill="#94a3b8" font-size="9" transform="rotate(-90 10 75)" text-anchor="middle">Excess Heat</text>
       `;
     }
 
@@ -377,14 +437,14 @@ select.ward-sel{width:100%;background:#fff;color:var(--text);border:1px solid va
           'fill-extrusion-height': ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200]
         }
       });
-      map.addLayer({ id: 'ward-lines', type: 'line', source: 'wards', paint: { 'line-color': 'rgba(31,42,48,0.3)', 'line-width': 0.6 } });
+      map.addLayer({ id: 'ward-lines', type: 'line', source: 'wards', paint: { 'line-color': 'rgba(255,255,255,0.2)', 'line-width': 0.6 } });
       map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 2.3, 'circle-color': '#facc15', 'circle-opacity': 0.7 } });
 
       // Click Inspector Drawer
       map.on('click', 'h3-ext', (e) => {
         const p = e.features[0].properties;
         document.getElementById('insp-body').innerHTML = `
-          <strong style="font-size:0.92rem;">${p.ward_name}</strong><br/>
+          <strong style="font-size:0.92rem;color:#fff;">${p.ward_name}</strong><br/>
           Day LST: <b>${Number(p.lst_day_c).toFixed(2)} °C</b><br/>
           Night LST: <b>${Number(p.modis_night_c).toFixed(2)} °C</b><br/>
           NDVI: ${Number(p.ndvi_mean).toFixed(3)} · Tree: ${Number(p.tree_pct).toFixed(1)}%<br/>
