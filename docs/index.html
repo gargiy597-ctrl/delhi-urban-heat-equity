@@ -3333,6 +3333,10 @@ input[type="range"]:active,
         ];
 
         map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.90);
+        setLegend('Daytime LST (°C)', 'linear-gradient(90deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)', '37°C', '46°C');
+        $('layer-select').value = 'day';
+        document.querySelectorAll('.pill[data-btn]').forEach(p => p.classList.toggle('active', p.dataset.btn === 'day'));
+        currentLayer = 'day';
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', heatRamp);
         setExtrusionHeight( [
           'interpolate', ['linear'], adjTemp,
