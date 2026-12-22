@@ -12,7 +12,66 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <style>
+  /* ===== MOBILE FIXES (<= 768px) ===== */
+@media (max-width: 768px) {
+  /* 1. Clean 2-row header so buttons never stack vertically */
+  header {
+    padding: 0.55rem 0.75rem !important;
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+  header h1, header .brand, .hdr-title {
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+    width: 100%;
+  }
+  .nav-actions {
+    width: 100%;
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+  .hdr-btn {
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.74rem !important;
+    white-space: nowrap !important;
+    line-height: 1.1 !important;
+  }
+
+  /* 2. Readable dark backdrop behind the hero title/subtitle */
+  .hero, #hero, .intro-panel {
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 23, 42, 0.88) 0%,
+      rgba(15, 23, 42, 0.72) 70%,
+      rgba(15, 23, 42, 0) 100%
+    ) !important;
+    padding: 1.25rem 1rem 2rem !important;
+    border-radius: 0 !important;
+  }
+
+  /* 3. Compact chapter cards tucked lower so the map stays visible above */
+  .step, .chapter-card, .card {
+    width: calc(100vw - 1.25rem) !important;
+    max-width: 100% !important;
+    margin: 0 auto 6rem !important;
+    padding: 0.95rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* 4. Shrink legends & keep them tucked neatly at the bottom */
+  .legend, #legend {
+    bottom: 0.6rem !important;
+    right: 0.6rem !important;
+    left: auto !important;
+    padding: 0.45rem 0.6rem !important;
+    font-size: 0.68rem !important;
+    transform: scale(0.88);
+    transform-origin: bottom right;
+    z-index: 5 !important;
+  }
+}
+<style>
     :root {
       --bg: #0c1116;
       --panel: rgba(14, 20, 27, 0.90);
