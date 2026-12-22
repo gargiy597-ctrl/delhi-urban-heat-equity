@@ -2308,6 +2308,174 @@ input[type="range"]:active,
     display: flex !important;
   }
 }
+
+/* === v24 Consolidated Desktop Layout (Mobile Untouched) === */
+@media (min-width: 769px) {
+  :root {
+    --col: clamp(310px, 32vw, 400px);
+    --dock: 64px;
+  }
+
+  /* Cover: full viewport with artwork behind and a clean 6-card horizontal strip at the bottom */
+  .cover {
+    position: relative !important;
+    height: 100dvh !important;
+    min-height: 620px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: transparent !important;
+    z-index: 2 !important;
+  }
+  .cover .hero {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .cover .art {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .cover .hero-copy {
+    position: absolute !important;
+    left: 48px !important;
+    right: 48px !important;
+    bottom: 92px !important;
+    max-width: 740px !important;
+    z-index: 3 !important;
+    background: linear-gradient(90deg, rgba(250, 245, 234, 0.86) 0%, rgba(250, 245, 234, 0.70) 75%, rgba(250, 245, 234, 0.2) 100%) !important;
+    padding: 12px 16px !important;
+    border-radius: 6px !important;
+  }
+  .cover .chapters {
+    position: relative !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 3 !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    flex-direction: row !important;
+    gap: 14px !important;
+    width: min(1180px, 100% - 3rem) !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0.75rem 0 1.15rem !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    height: 92px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 6px !important;
+    background: rgba(250, 245, 234, 0.80) !important;
+    border: 0 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 6px 16px rgba(45, 22, 18, 0.14) !important;
+  }
+  .cover .chapters a .thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Two-column story + sticky map stage */
+  #map-stage {
+    position: sticky !important;
+    top: 0 !important;
+    height: calc(100dvh - var(--dock)) !important;
+    padding: 12px 12px 0 var(--col) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--paper) !important;
+    z-index: 1 !important;
+  }
+  #map-box {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    background: var(--paper) !important;
+  }
+  #map {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #map-box #legend,
+  #map-box #legend.open {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    background: rgba(255, 252, 245, 0.94) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 3 !important;
+  }
+  body.night #map-box #legend,
+  body.night #map-box #legend.open {
+    background: rgba(12, 10, 9, 0.94) !important;
+  }
+
+  #story {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: calc(var(--dock) - 100dvh) !important;
+    padding-bottom: 24px !important;
+    pointer-events: none !important;
+    background: transparent !important;
+  }
+  .step {
+    min-height: calc(100dvh - var(--dock)) !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 1.5rem 0 1.5rem 16px !important;
+  }
+  .card {
+    width: calc(var(--col) - 28px) !important;
+    max-width: 380px !important;
+    pointer-events: auto !important;
+    border: 0 !important;
+  }
+
+  /* Controls & dock clearance */
+  #zoom {
+    position: absolute !important;
+    left: 10px !important;
+    top: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    z-index: 4 !important;
+  }
+  #dock {
+    position: fixed !important;
+    left: var(--col) !important;
+    right: 12px !important;
+    margin: 0 auto !important;
+    width: max-content !important;
+    bottom: 12px !important;
+    z-index: 20 !important;
+  }
+  footer {
+    position: relative !important;
+    z-index: 4 !important;
+    background: transparent !important;
+    padding: 1.5rem 1.5rem calc(var(--dock) + 28px) !important;
+  }
+}
 </style>
 
 </head>
