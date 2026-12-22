@@ -48,7 +48,6 @@ select.ward-sel{width:100%}
 .whatif input{width:100%;accent-color:var(--accent)}.whatif strong{color:var(--accent)}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:20;min-height:var(--dock);background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));transition:transform .25s}
 body.on-cover #dock{transform:translateY(110%);visibility:hidden}
-#bar{position:absolute;top:-2px;left:0;height:3px;background:var(--heat)}
 #dock nav,.tools{display:flex;gap:4px;align-items:center}
 #legend{width:230px;font-size:.75rem;line-height:1.3}
 .grad-bar{height:8px;margin:4px 0 2px}.leg-labels{display:flex;justify-content:space-between;color:var(--slate)}
@@ -1090,19 +1089,7 @@ body:not(.on-cover) .scroll-cue {
   pointer-events: none;
 }
 
-/* Subtle animated scroll-progress hairline at the top of the bottom dock */
-#dock::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  height: 2px;
-  width: var(--scroll-pct, 0%);
-  background: var(--heat);
-  opacity: 0.7;
-  transition: width 0.12s linear;
-  pointer-events: none;
-}
+
 
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
@@ -1123,6 +1110,57 @@ body:not(.on-cover) .scroll-cue {
 }
 .cover .chapters a b {
   display: none !important;
+}
+
+/* === v9 Minimalist Clutter-Free & Glass Fix === */
+
+/* Ensure #first-chapter (and all .step .card) render with identical frosted-glass texture */
+#first-chapter .card,
+.step .card {
+  background: rgba(245, 233, 206, 0.72) !important;
+  backdrop-filter: blur(12px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 28px rgba(69, 14, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+body.night .step .card {
+  background: rgba(20, 17, 14, 0.74) !important;
+  border: 1px solid rgba(245, 233, 206, 0.16) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Remove progress line / extra hairline clutter */
+#dock::before,
+#bar {
+  display: none !important;
+  content: none !important;
+}
+#dock {
+  border-top: 0 !important;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Hide extra visual clutter lines inside cards */
+.stat-row,
+.chart-box,
+details.caveats,
+.whatif {
+  border-top: 0 !important;
+}
+
+/* Keep the tap/click hint extra subtle (no floating white pill box clutter) */
+#hint {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  font-size: 0.64rem !important;
+  opacity: 0.55 !important;
+  color: var(--ink) !important;
 }
 </style>
 
@@ -1422,8 +1460,6 @@ body:not(.on-cover) .scroll-cue {
       const sb = $('sandbox').getBoundingClientRect();
       $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
       document.body.classList.toggle('on-cover', $('cover').getBoundingClientRect().bottom > innerHeight * 0.4);
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      document.documentElement.style.setProperty('--scroll-pct', Math.min(100, (scrollY / maxScroll) * 100).toFixed(1) + '%');
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     // Re-check once a fast or momentum scroll settles
