@@ -2007,6 +2007,307 @@ body.night #canopy-slider::-moz-range-track {
   border: 0 !important;
   box-shadow: none !important;
 }
+
+/* === v21 Desktop Layout Restore (Mobile Untouched) === */
+@media (min-width: 769px) {
+  .cover {
+    position: relative !important;
+    height: 100dvh !important;
+    min-height: 600px !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .cover .hero {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .cover .art {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .cover .hero-copy {
+    position: absolute !important;
+    left: 48px !important;
+    right: 48px !important;
+    bottom: 116px !important;
+    max-width: 760px !important;
+    z-index: 3 !important;
+  }
+  .cover .chapters {
+    position: relative !important;
+    z-index: 3 !important;
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: min(1180px, 100% - 3rem) !important;
+    margin: 0 auto !important;
+    padding: 0.75rem 0 1.1rem !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 92px !important;
+    padding: 6px !important;
+  }
+  .cover .chapters a .thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+
+  /* Restore two-column editorial story layout on desktop */
+  #map-stage {
+    position: sticky !important;
+    top: 0 !important;
+    height: calc(100dvh - var(--dock)) !important;
+    padding: 12px 12px 0 var(--col) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 1 !important;
+  }
+  #map-box {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+  #map {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  #story {
+    position: relative !important;
+    z-index: 2 !important;
+    margin-top: calc(var(--dock) - 100dvh) !important;
+    padding-bottom: var(--dock) !important;
+    pointer-events: none !important;
+  }
+  .step {
+    min-height: calc(100dvh - var(--dock)) !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 1.5rem 0 1.5rem 16px !important;
+  }
+  .card {
+    width: calc(var(--col) - 28px) !important;
+    max-width: 380px !important;
+    pointer-events: auto !important;
+  }
+  #zoom {
+    position: absolute !important;
+    left: 10px !important;
+    top: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    z-index: 4 !important;
+  }
+  #dock {
+    position: fixed !important;
+    left: var(--col) !important;
+    right: 0 !important;
+    margin: 0 auto !important;
+    width: max-content !important;
+    bottom: 12px !important;
+    z-index: 20 !important;
+  }
+}
+
+/* === v22 Desktop Background Artwork & Shared Design Polish (Mobile Untouched) === */
+@media (min-width: 769px) {
+  /* Show the fixed background artwork behind the cover and softly behind the chapters */
+  #bg-artwork {
+    display: block !important;
+    z-index: 0 !important;
+  }
+  #bg-artwork img {
+    opacity: 0.18 !important;
+    filter: saturate(0.75) !important;
+  }
+  body.on-cover #bg-artwork img {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  body.night #bg-artwork img {
+    opacity: 0.08 !important;
+    filter: grayscale(0.4) brightness(0.45) !important;
+  }
+
+  /* Let the artwork show through the cover & story columns while keeping the map stage opaque */
+  .cover {
+    position: relative !important;
+    z-index: 2 !important;
+    background: transparent !important;
+  }
+  .cover .art {
+    background: transparent !important;
+  }
+  #story,
+  footer {
+    background: transparent !important;
+  }
+  #map-stage,
+  #map-box,
+  #map {
+    background: var(--paper) !important;
+    opacity: 1 !important;
+  }
+
+  /* Keep the 6 mini-maps in a clean horizontal gallery strip on desktop (no vertical phone stack) */
+  .cover .chapters {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    flex-direction: row !important;
+    gap: 14px !important;
+    width: min(1180px, 100% - 3rem) !important;
+    height: auto !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    height: 92px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: rgba(250, 245, 234, 0.76) !important;
+    border: 0 !important;
+    box-shadow: 0 6px 16px rgba(45, 22, 18, 0.14) !important;
+  }
+
+  /* Progressive darkening & crisp contrast on active chapter cards (matching mobile UX) */
+  .step .card {
+    background: rgba(245, 233, 206, 0.62) !important;
+    color: rgba(69, 14, 21, 0.72) !important;
+    border: 0 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .step.active .card,
+  #first-chapter.active .card {
+    background: rgba(232, 213, 174, 0.94) !important;
+    color: #36090F !important;
+    opacity: 1 !important;
+  }
+  body.night .step .card {
+    background: rgba(15, 13, 11, 0.72) !important;
+    color: rgba(245, 233, 206, 0.72) !important;
+  }
+  body.night .step.active .card {
+    background: rgba(10, 8, 7, 0.94) !important;
+    color: #F5E9CE !important;
+    opacity: 1 !important;
+  }
+  #sandbox.step .card {
+    opacity: 0.82 !important;
+  }
+  #sandbox.step.active .card {
+    opacity: 0.92 !important;
+  }
+
+  /* Keep legend tucked cleanly inside the bottom of #map-box on desktop */
+  #map-box #legend,
+  #map-box #legend.open {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    background: rgba(255, 252, 245, 0.92) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body.night #map-box #legend,
+  body.night #map-box #legend.open {
+    background: rgba(12, 10, 9, 0.92) !important;
+  }
+}
+
+/* === v23 Desktop Slider Border Cleanup & Shared Mobile Polish === */
+
+/* Remove slider borders/outlines/focus rings across both desktop and mobile */
+input[type="range"],
+input[type="range"]:focus,
+input[type="range"]:focus-visible,
+input[type="range"]:active,
+#canopy-slider,
+#swipe-range,
+#canopy-slider:focus,
+#swipe-range:focus,
+#canopy-slider:focus-visible,
+#swipe-range:focus-visible {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 769px) {
+  /* Remove dock/progress clutter and hint pills on desktop to match mobile minimalism */
+  #dock::before,
+  #bar,
+  #scale-note {
+    display: none !important;
+    content: none !important;
+  }
+  #dock {
+    border-top: 0 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+  }
+  #hint {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    font-size: 0.64rem !important;
+    opacity: 0.55 !important;
+    color: var(--ink) !important;
+  }
+
+  /* Match mobile's borderless card interiors while keeping desktop two-column framing */
+  .stat-row,
+  .chart-box,
+  details.caveats,
+  .whatif {
+    border-top: 0 !important;
+  }
+  #swipe-wrap {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Keep desktop-specific navigability intact */
+  .cover .chapters {
+    display: grid !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    flex-direction: row !important;
+    gap: 14px !important;
+    width: min(1180px, 100% - 3rem) !important;
+    height: auto !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    height: 92px !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  #zoom {
+    display: flex !important;
+  }
+}
 </style>
 
 </head>
