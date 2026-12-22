@@ -2673,6 +2673,22 @@ input[type="range"]:active,
     z-index: 3 !important;
   }
 }
+
+/* === v28 Desktop Legend Visibility in Explore Your Ward (Mobile Untouched) === */
+@media (min-width: 769px) {
+  #map-box #legend,
+  #map-box #legend.open {
+    display: flex !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 6 !important;
+  }
+}
 </style>
 
 </head>
@@ -2697,8 +2713,6 @@ input[type="range"]:active,
   <select id="layer-select" aria-label="Map layer"></select>
   <button id="toggle-3d" aria-pressed="false" aria-label="Switch to 2D view">2D</button>
   <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
-</div></div>
-</div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -2706,6 +2720,7 @@ input[type="range"]:active,
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
+</div></div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
 <div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector">
   <div class="insp-head">
@@ -3362,7 +3377,10 @@ input[type="range"]:active,
 
       // Layer Pills
       document.querySelectorAll('.pill[data-btn]').forEach(btn => {
-        btn.onclick = () => applyLayer(btn.dataset.btn);
+        btn.onclick = () => {
+          currentLayer = btn.dataset.btn;
+          applyLayer(btn.dataset.btn);
+        };
       });
 
       nightMap();
