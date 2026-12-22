@@ -592,16 +592,247 @@ body.night footer {
     padding: 1.25rem 1rem calc(74px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* === v4 Clean Editorial Polish === */
+
+/* Remove unnecessary borders & hairlines */
+.cover {
+  border-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.cover .hero {
+  position: relative;
+  flex: 1 1 auto !important;
+  min-height: 100dvh !important;
+  display: flex;
+  flex-direction: column;
+}
+.cover .art {
+  flex: 1 1 auto !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  border: 0 !important;
+  padding: 1.5rem 1.5rem 7rem 112px !important;
+  background: linear-gradient(transparent 60%, rgba(245, 233, 206, 0.92)), var(--surface) !important;
+}
+
+/* Title + subtitle together directly on the artwork */
+.cover .hero-copy {
+  position: absolute;
+  left: 112px;
+  right: 20px;
+  bottom: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.cover .hero-copy h1 {
+  position: static !important;
+  margin: 0 0 6px !important;
+  font-size: clamp(1.2rem, 2.8vw, 2.1rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+  color: var(--ink) !important;
+  text-shadow: 0 1px 12px rgba(255, 250, 240, 0.95) !important;
+}
+.cover .hero-copy p {
+  margin: 0 !important;
+  font-size: clamp(0.76rem, 1.4vw, 0.9rem) !important;
+  line-height: 1.4 !important;
+  color: #4F4347 !important;
+  max-width: 58ch;
+  text-shadow: 0 1px 10px rgba(255, 250, 240, 0.9) !important;
+}
+
+/* Minimal scroll-down cue on the cover */
+.scroll-cue {
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 3;
+  font: 500 0.72rem/1 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  opacity: 0.65;
+  padding: 6px 2px;
+}
+.scroll-cue:hover {
+  opacity: 1;
+}
+
+/* Legend: compact, borderless band directly BELOW the map — never overlapping Delhi */
+#legend, #legend.open {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 6px 14px !important;
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 0.72rem;
+}
+body.night #legend, body.night #legend.open {
+  background: #0F0D0B !important;
+}
+#legend .basti-key {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+/* Swipe wrap: clean, borderless */
+#swipe-wrap {
+  border: 0 !important;
+  padding: 6px 14px 8px !important;
+}
+
+/* Remove harsh borders on cards, map box, and dock */
+#map-box {
+  border: 0 !important;
+}
+.card, #inspector {
+  border: 0 !important;
+}
+
+/* Make 2D and Sandbox buttons match identically in style, border, and active state */
+#dock {
+  border-top: 1px solid rgba(120, 95, 70, 0.14) !important;
+}
+#dock .tools > #toggle-3d,
+#dock .tools > #sandbox-link {
+  flex: 1;
+  justify-content: center;
+  min-height: 42px;
+  font: 500 0.82rem/1 var(--sans) !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ink) !important;
+  background: transparent !important;
+  border: 1px solid rgba(69, 14, 21, 0.22) !important;
+  border-radius: 3px !important;
+  padding: 0 1rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+#dock .tools > #toggle-3d.flat,
+#dock .tools > #sandbox-link.on {
+  background: #450E15 !important;
+  border-color: #450E15 !important;
+  color: #FBF5E9 !important;
+}
+body.night #dock .tools > #toggle-3d,
+body.night #dock .tools > #sandbox-link {
+  color: #F5E9CE !important;
+  border-color: rgba(245, 233, 206, 0.3) !important;
+}
+body.night #dock .tools > #toggle-3d.flat,
+body.night #dock .tools > #sandbox-link.on {
+  background: #F5E9CE !important;
+  border-color: #F5E9CE !important;
+  color: #450E15 !important;
+}
+
+/* Subtle, minimal footer that doesn't look like another chapter */
+footer {
+  background: var(--paper) !important;
+  border-top: 1px solid rgba(120, 95, 70, 0.14) !important;
+  padding: 1rem 1.25rem calc(74px + env(safe-area-inset-bottom)) !important;
+  text-align: center;
+  font-size: 0.78rem !important;
+  color: var(--slate) !important;
+}
+footer a {
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+footer .cites {
+  font-size: 0.68rem !important;
+  opacity: 0.8;
+  margin-top: 0.35rem !important;
+}
+
+/* Mobile refinements */
+@media (max-width: 768px) {
+  .cover {
+    margin-bottom: 0 !important;
+  }
+  .cover .hero,
+  .cover .art {
+    min-height: 100dvh !important;
+    height: 100dvh !important;
+  }
+  .cover .hero-copy {
+    left: 102px !important;
+    right: 14px !important;
+    bottom: 44px !important;
+  }
+  .cover .hero-copy h1 {
+    font-size: clamp(1.12rem, 4.8vw, 1.38rem) !important;
+  }
+  .cover .hero-copy p {
+    font-size: 0.74rem !important;
+    line-height: 1.38 !important;
+  }
+  .scroll-cue {
+    left: 102px !important;
+    right: auto !important;
+    bottom: 12px !important;
+  }
+  .cover .chapters {
+    top: 12px !important;
+    left: 8px !important;
+    width: 82px !important;
+    gap: 5px !important;
+  }
+  .cover .chapters a, .cover .chapters a:hover {
+    height: 76px !important;
+    padding: 3px !important;
+  }
+  /* Generous clean break before the map section starts */
+  #map-stage {
+    height: 52dvh !important;
+    padding-top: 16px !important;
+  }
+  #story .step {
+    padding: 12px !important;
+  }
+  #story .step:last-child {
+    padding-bottom: 20px !important;
+  }
+}
 </style>
 
 </head>
 <body>
 <header class="cover" id="cover">
-  <div class="hero"><div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div><h1>Delhi Urban Heat &amp; Climate Justice</h1></div>
-  <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
+  <div class="hero">
+    <div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div>
+    <div class="hero-copy">
+      <h1>Delhi Urban Heat &amp; Climate Justice</h1>
+      <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p>
+    </div>
+    <a class="scroll-cue" href="#first-chapter" aria-label="Scroll down to begin">Scroll ↓</a>
+  </div>
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+</div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -609,7 +840,6 @@ body.night footer {
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
-</div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
 <div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
   <main id="story">
@@ -733,7 +963,7 @@ body.night footer {
       container: 'map',
       cooperativeGestures: window.matchMedia('(max-width: 768px)').matches, // one finger scrolls the page
       style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
-      attributionControl: { compact: true },
+      attributionControl: false,
       center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
     });
 
