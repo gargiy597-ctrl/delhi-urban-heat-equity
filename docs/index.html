@@ -1905,6 +1905,108 @@ body.night #map-box #legend.open {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
   padding: 5px !important;
 }
+
+/* === v18 Warm Translucent Mini-Maps & Filled Slider Progress === */
+
+/* 1. Mini-maps: warm cream wash matching the title backing, slightly translucent */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: rgba(250, 245, 234, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 6px 16px rgba(45, 22, 18, 0.14), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+  padding: 5px !important;
+}
+
+/* 2. Dynamic filled track ("white effect" showing quantity) for sliders — zero outline or border */
+#swipe-range {
+  --fill: 50%;
+}
+#canopy-slider {
+  --fill: 0%;
+}
+
+/* WebKit track */
+#swipe-range::-webkit-slider-runnable-track {
+  height: 4px !important;
+  border-radius: 99px !important;
+  border: 0 !important;
+  background: linear-gradient(
+    to right,
+    #450E15 0%,
+    #450E15 var(--fill),
+    rgba(69, 14, 21, 0.22) var(--fill),
+    rgba(69, 14, 21, 0.22) 100%
+  ) !important;
+}
+body.night #swipe-range::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #F5E9CE 0%,
+    #F5E9CE var(--fill),
+    rgba(245, 233, 206, 0.26) var(--fill),
+    rgba(245, 233, 206, 0.26) 100%
+  ) !important;
+}
+#canopy-slider::-webkit-slider-runnable-track {
+  height: 4px !important;
+  border-radius: 99px !important;
+  border: 0 !important;
+  background: linear-gradient(
+    to right,
+    #450E15 0%,
+    #450E15 var(--fill),
+    rgba(69, 14, 21, 0.22) var(--fill),
+    rgba(69, 14, 21, 0.22) 100%
+  ) !important;
+}
+body.night #canopy-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    #F5E9CE 0%,
+    #F5E9CE var(--fill),
+    rgba(245, 233, 206, 0.26) var(--fill),
+    rgba(245, 233, 206, 0.26) 100%
+  ) !important;
+}
+
+/* Firefox track */
+#swipe-range::-moz-range-track,
+#canopy-slider::-moz-range-track {
+  height: 4px !important;
+  border-radius: 99px !important;
+  border: 0 !important;
+  background: linear-gradient(
+    to right,
+    #450E15 0%,
+    #450E15 var(--fill),
+    rgba(69, 14, 21, 0.22) var(--fill),
+    rgba(69, 14, 21, 0.22) 100%
+  ) !important;
+}
+body.night #swipe-range::-moz-range-track,
+body.night #canopy-slider::-moz-range-track {
+  background: linear-gradient(
+    to right,
+    #F5E9CE 0%,
+    #F5E9CE var(--fill),
+    rgba(245, 233, 206, 0.26) var(--fill),
+    rgba(245, 233, 206, 0.26) 100%
+  ) !important;
+}
+
+#swipe-range,
+#swipe-range:focus,
+#swipe-range:focus-visible,
+#canopy-slider,
+#canopy-slider:focus,
+#canopy-slider:focus-visible {
+  outline: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 </style>
 
 </head>
@@ -2599,6 +2701,28 @@ body.night #map-box #legend.open {
         steps.forEach(s => obs.observe(s.querySelector('.card') || s));
       });
     });
+
+    // Keep filled progress track in sync on both sliders
+    const syncSliderFill = (el) => {
+      if (!el) return;
+      const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value || 0);
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      el.style.setProperty('--fill', pct + '%');
+    };
+    ['swipe-range', 'canopy-slider'].forEach(id => {
+      const el = $(id);
+      if (el) {
+        syncSliderFill(el);
+        el.addEventListener('input', () => syncSliderFill(el));
+        el.addEventListener('change', () => syncSliderFill(el));
+      }
+    });
+    // Also re-sync swipe-range fill when applyLayer updates its value
+    const _origApplyLayer = applyLayer;
+    applyLayer = function(mode) {
+      _origApplyLayer(mode);
+      syncSliderFill($('swipe-range'));
+    };
   </script>
 </body>
 </html>
