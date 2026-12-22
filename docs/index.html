@@ -417,6 +417,181 @@ body.c2 #swipe-wrap {
     padding: 1.25rem 1rem calc(78px + env(safe-area-inset-bottom));
   }
 }
+
+/* === v3 Polish === */
+/* 1. Minimalist cover: title & subtitle sit gracefully over the painting, letting it shine */
+.cover {
+  border-bottom: 1px solid var(--line);
+}
+.cover .hero {
+  position: relative;
+}
+.cover .art {
+  position: relative;
+}
+.cover .hero h1 {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 2.2rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.8vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+  text-shadow: 0 1px 14px rgba(255, 250, 240, 0.92), 0 0 24px rgba(255, 250, 240, 0.85);
+  z-index: 2;
+  pointer-events: none;
+}
+.cover .cover-text {
+  position: relative;
+  z-index: 2;
+  padding: 0.5rem 0 0.75rem;
+}
+.cover .cover-text p {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--slate);
+}
+
+/* 2. Remove the separate chunky legend strip — float a tiny, quiet legend inside the bottom of the map */
+#legend, #legend.open {
+  position: absolute !important;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px 10px !important;
+  background: rgba(255, 252, 245, 0.82) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(120, 95, 70, 0.14) !important;
+  border-radius: 4px;
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+body.night #legend, body.night #legend.open {
+  background: rgba(15, 13, 11, 0.80) !important;
+  border-color: rgba(245, 233, 206, 0.16) !important;
+}
+#legend > #leg-title {
+  white-space: nowrap;
+  font-size: 0.68rem;
+}
+#legend .ramp {
+  width: 110px !important;
+  flex: 0 1 110px;
+  gap: 2px;
+}
+#legend #leg-bar {
+  height: 6px;
+}
+#legend .leg-labels {
+  font-size: 0.6rem;
+}
+#legend .basti-key {
+  padding-left: 8px;
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+#scale-note {
+  display: none !important;
+}
+
+/* 3. Distinct shaded footer for "Read the linked PDF" & sources */
+footer {
+  background: #EFE7D4 !important;
+  border-top: 1px solid #DFD5BE !important;
+  color: var(--ink);
+  padding: 1.5rem 1.25rem calc(1.5rem + var(--dock) + env(safe-area-inset-bottom)) !important;
+}
+body.night footer {
+  background: #14110E !important;
+  border-top-color: #2C2620 !important;
+}
+
+/* 4. Remove extra unnecessary space at the bottom after the last chapter */
+#story {
+  padding-bottom: 0 !important;
+}
+#story .step:last-child {
+  min-height: auto !important;
+  padding-bottom: 24px !important;
+}
+
+@media (max-width: 768px) {
+  .cover {
+    margin-bottom: 14px !important;
+  }
+  .cover .art {
+    min-height: 490px !important;
+    padding: 1rem 1rem 4.8rem 102px !important;
+  }
+  .cover .hero h1 {
+    position: absolute !important;
+    left: 102px !important;
+    right: 12px !important;
+    bottom: 14px !important;
+    margin: 0 !important;
+    font-size: clamp(1.1rem, 4.6vw, 1.35rem) !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+  }
+  .cover .cover-text {
+    padding: 0.45rem 0 0.7rem !important;
+  }
+  .cover .chapters {
+    top: 10px !important;
+    left: 8px !important;
+    width: 82px !important;
+    gap: 5px !important;
+  }
+  .cover .chapters a, .cover .chapters a:hover {
+    height: 76px !important;
+    padding: 3px !important;
+  }
+  .cover .chapters a b {
+    font-size: 9.5px !important;
+  }
+  #map-stage {
+    height: 50dvh !important;
+  }
+  #legend, #legend.open {
+    padding: 4px 8px !important;
+    gap: 6px !important;
+  }
+  #legend .ramp {
+    width: 90px !important;
+    flex: 0 1 90px;
+  }
+  #swipe-wrap {
+    padding: 6px 12px !important;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  #story {
+    padding-bottom: 0 !important;
+  }
+  #story .step {
+    min-height: auto !important;
+    padding: 10px 12px !important;
+  }
+  #story .step:last-child {
+    padding-bottom: 18px !important;
+  }
+  footer {
+    padding: 1.25rem 1rem calc(74px + env(safe-area-inset-bottom)) !important;
+  }
+}
 </style>
 
 </head>
@@ -426,7 +601,7 @@ body.c2 #swipe-wrap {
   <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
-<div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div></div>
+<div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -434,6 +609,7 @@ body.c2 #swipe-wrap {
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
+</div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
 <div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
   <main id="story">
@@ -995,26 +1171,29 @@ body.c2 #swipe-wrap {
        document.getElementById('canopy-slider').oninput = applyCanopyWhatIf;
       $('canopy-slider').addEventListener('input', spotlight);
 
-      // Day / Night Swipe Blend
+      // Day / Night Swipe Blend (explicit expressions so blending always works smoothly)
+      const DAY_COLOR = ['interpolate', ['linear'], ['get', 'lst_day_c'], 37.5, '#FFF3B0', 40.5, '#FEC44F', 42.5, '#F46D1B', 45.5, '#99001C'];
+      const NIGHT_COLOR = ['interpolate', ['linear'], ['get', 'modis_night_c'], 23.0, '#2166AC', 24.8, '#92C5DE', 25.8, '#F4A582', 26.8, '#B2182B'];
+      const DAY_HEIGHT = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
+      const NIGHT_HEIGHT = ['interpolate', ['linear'], ['get', 'modis_night_c'], 22.5, 150, 27.5, 4200];
+
       $('swipe-range').oninput = (e) => {
-        const value = e.target.value, t = value / 100;
-        const paint = (mode) => {
-          applyLayer(mode);
-          return ['color', 'height'].map(k => map.getPaintProperty('h3-ext', 'fill-extrusion-' + k));
-        };
-        const day = paint('day'), night = paint('night');
-        applyLayer(t < 0.5 ? 'day' : 'night');   // legend follows the dominant side
-        ['color', 'height'].forEach((k, i) => {
-          const expr = ['interpolate', ['linear'], t, 0, day[i], 1, night[i]];
-          if (k === 'height') { lastHeightExpr = expr; origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? expr : 0); }
-          else origSetPaint('h3-ext', 'fill-extrusion-color', expr);
-        });
-        e.target.value = value;
-        if (t > 0 && t < 1) {
-          $('leg-title').innerHTML = `<strong>Day → Night Blend: ${100 - value}% day · ${value}% night</strong>`;
-          $('ramp').style.opacity = 0.4 + 0.6 * Math.abs(2 * t - 1);   // dims as the scales change over
-          $('scale-note').textContent = `${t < 0.5 ? 'Daytime' : 'Nighttime'} scale shown · switches at 50%`;
+        const value = Number(e.target.value), t = value / 100;
+        const mode = t < 0.5 ? 'day' : 'night';
+        setLegend(
+          t > 0 && t < 1 ? `Day → Night: ${100 - value}% day · ${value}% night` : (mode === 'day' ? 'Daytime LST (°C)' : 'Nighttime LST (°C)'),
+          mode === 'day' ? 'linear-gradient(90deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)' : 'linear-gradient(90deg,#2166AC,#92C5DE,#F4A582,#B2182B)',
+          mode === 'day' ? '37°C' : '23°C',
+          mode === 'day' ? '46°C' : '27°C'
+        );
+        if (map.getLayer('h3-ext')) {
+          origSetPaint('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], t, 0, DAY_COLOR, 1, NIGHT_COLOR]);
+          const hExpr = ['interpolate', ['linear'], t, 0, DAY_HEIGHT, 1, NIGHT_HEIGHT];
+          lastHeightExpr = hExpr;
+          origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? hExpr : 0);
         }
+        $('ramp').style.opacity = t > 0 && t < 1 ? (0.5 + 0.5 * Math.abs(2 * t - 1)) : 1;
+        $('scale-note').textContent = t > 0 && t < 1 ? `${mode === 'day' ? 'Daytime' : 'Nighttime'} scale shown · switches at 50%` : '';
         syncTheme();
       };
 
