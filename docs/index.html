@@ -281,6 +281,83 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
 .chapters a,.chapters a:hover{aspect-ratio:1/1;padding:4px}
 .chapters .thumb,.chapters a:hover .thumb{width:88%}
 }
+
+/* Cover cards */
+.cover{margin-bottom:48px;border-bottom:1px solid var(--line)}
+.cover .chapters{gap:14px;padding:.8rem 0 1.4rem}
+.cover .chapters a,.cover .chapters a:hover{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;aspect-ratio:auto;height:clamp(180px,30vh,250px);padding:0;overflow:hidden;border:1px solid rgba(69,14,21,.08);border-radius:16px;background:var(--surface);box-shadow:0 12px 28px rgba(0,0,0,.10);text-align:left}
+.cover .chapters a .thumb{flex:1 1 0;min-height:0;width:100%;height:0;object-fit:contain;padding:8px 8px 0;opacity:1}
+.cover .chapters a b{font:700 .74rem/1.3 var(--serif);white-space:normal;padding:6px 10px 0;margin:0;background:linear-gradient(transparent,rgba(255,255,255,.75))}
+.cover .chapters a span{display:block;font-size:.66rem;line-height:1.3;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 10px 6px;background:rgba(255,255,255,.75)}
+.cover .chapters a em{display:block;font:700 .72rem/1 var(--sans);text-align:center;color:var(--accent);background:#fff;margin:0 6px 6px;padding:8px;border-radius:10px}
+@media(hover:hover) and (min-width:769px){
+.cover .chapters a{transition:transform .2s,box-shadow .2s}
+.cover .chapters a:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,.14)}
+}
+@media(max-width:768px){
+:root{--dock:64px}
+.cover{height:auto;min-height:0;margin-bottom:32px}
+.cover .hero{flex:none;height:52vh;height:52dvh;min-height:280px}
+.cover .chapters{display:flex;flex-direction:column;width:68%;margin:0 auto 0 .75rem;padding:.6rem 0 24px;gap:12px;overflow:visible}
+.cover .chapters a,.cover .chapters a:hover{flex:none;height:190px}
+.cover .chapters a b{font-size:.85rem}.cover .chapters a span{font-size:.72rem}
+/* Full-width bottom bar */
+#dock{left:0;right:0;bottom:0;width:100%;transform:none;height:calc(var(--dock) + env(safe-area-inset-bottom));padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+body.on-cover #dock{transform:translateY(130%)}
+body.night #dock{border-top-color:var(--line)}
+#dock .tools{width:100%}
+#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{flex:1;justify-content:center;min-height:44px}
+#story{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+#story .step{padding-bottom:80px}
+#zoom{display:none}
+/* Steady legend */
+#legend,#legend.open{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;height:76px;min-height:76px;overflow:hidden;padding:4px 10px;gap:2px 8px;font-size:.7rem;line-height:1.2}
+#legend>#leg-title{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#legend .basti-key{grid-area:1/2;border:0;padding:0;white-space:nowrap}
+#legend .ramp,#legend .biv-wrap{grid-row:2;grid-column:1/-1;justify-self:center;width:min(220px,100%)}
+#legend .biv-wrap{width:auto;font-size:.62rem}
+#legend .biv-grid{grid-template-columns:repeat(3,10px);grid-auto-rows:10px}
+#legend .leg-labels,#scale-note{font-size:.64rem}
+#c4:not(.active) #lorenz-svg .x-title{visibility:hidden}
+#swipe-wrap{top:8px;left:50%;transform:translateX(-50%)}
+body.c2 #swipe-wrap{max-width:calc(100% - 24px)}
+}
+/* Day/Night slider exists only inside Chapter 2 */
+body:not(.c2) #swipe-wrap{display:none!important}
+
+/* Gallery prints */
+.cover .chapters a,.cover .chapters a:hover{height:clamp(170px,28vh,230px);padding:8px 8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:0 10px 26px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06)}
+.cover .chapters a .thumb{padding:0}
+.cover .chapters a b{background:none;padding:8px 0 0;text-align:center}
+/* 2D / 3D toggle */
+#dock .tools>#toggle-3d.flat,#dock .tools>#toggle-3d.flat:hover,#dock .tools>#toggle-3d.flat:active{background:#450E15;border:1px solid #450E15;border-radius:3px;color:#FBF5E9}
+body.night #dock .tools>#toggle-3d.flat{background:#F5E9CE;border-color:#F5E9CE;color:#450E15}
+@media(max-width:768px){
+.cover .hero{order:1}
+.cover .hero h1{bottom:72px}
+.cover .chapters{order:2;position:relative;z-index:1;width:60%;margin:-56px auto 0 .75rem;padding-top:0}
+.cover .cover-text{order:3;padding-bottom:24px}
+.cover .chapters a,.cover .chapters a:hover{flex:none;height:180px}
+/* Editorial bottom bar */
+#dock{background:color-mix(in srgb,var(--surface) 45%,var(--paper));border-top:1px solid var(--line)}
+#dock .tools{gap:8px}
+#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{border:1px solid var(--line);border-radius:3px;padding:0 1rem;letter-spacing:.04em}
+#dock .tools>#sandbox-link.on{border-color:var(--accent)}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#zoom,#reset-view,.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out{display:none!important}
+}
+
+/* Mobile cover: cards overlaid on the artwork */
+@media(max-width:768px){
+.cover{display:flex;flex-direction:column;position:relative;height:auto;min-height:0;padding:0}
+.cover .hero{order:1;flex:none;flex-direction:column;height:auto;min-height:0}
+.cover .art{position:relative;flex:none;height:auto;min-height:566px;margin:0;padding:1rem 1rem 1rem 108px}
+.cover .hero h1{position:static;margin:.9rem 1.25rem 0;font-size:clamp(1.4rem,7vw,2rem)}
+.cover .cover-text{order:2;width:min(1180px,100% - 2.5rem);margin-inline:auto;padding:.5rem 0 24px}
+.cover .chapters{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;gap:6px;width:88px;margin:0;padding:0}
+.cover .chapters a,.cover .chapters a:hover{flex:none;width:100%;height:86px;padding:4px}
+.cover .chapters a b{font-size:10px;line-height:1.2;padding:3px 0 0}
+}
 </style>
 
 </head>
@@ -288,7 +365,7 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
 <header class="cover" id="cover">
   <div class="hero"><div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div><h1>Delhi Urban Heat &amp; Climate Justice</h1></div>
   <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
-  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter" aria-label="Day" title="Day"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas></a><a href="#c2" aria-label="Night" title="Night"><canvas class="thumb t-c2" aria-hidden="true"></canvas></a><a href="#c3" aria-label="Canopy" title="Canopy"><canvas class="thumb t-c3" aria-hidden="true"></canvas></a><a href="#c4" aria-label="Burden" title="Burden"><canvas class="thumb t-c4" aria-hidden="true"></canvas></a><a href="#c5" aria-label="Hotspots" title="Hotspots"><canvas class="thumb t-c5" aria-hidden="true"></canvas></a><a href="#sandbox" aria-label="Your ward" title="Your ward"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas></a></nav>
+  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div></div>
   <div id="legend">
@@ -406,7 +483,7 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
 <div class="tools">
   
   <select id="layer-select" aria-label="Map layer"></select>
-  <button id="toggle-3d">2D / 3D</button>
+  <button id="toggle-3d" aria-pressed="false" aria-label="Switch to 2D view">2D</button>
   <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
 </div></div>
 
@@ -549,9 +626,11 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
       document.body.classList.toggle('at-end', document.querySelector('footer').getBoundingClientRect().top < innerHeight - 4);
       const sb = $('sandbox').getBoundingClientRect();
       $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
-      document.body.classList.toggle('on-cover', scrollY < $('cover').offsetHeight * 0.6);
+      document.body.classList.toggle('on-cover', $('cover').getBoundingClientRect().bottom > innerHeight * 0.4);
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    // Re-check once a fast or momentum scroll settles
+    ['scrollend', 'touchend', 'hashchange'].forEach(ev => addEventListener(ev, onScroll, { passive: true }));
 
     const views = {
       day:   { center: [77.08, 28.63], zoom: 10.2, pitch: 46, bearing: -14 },
@@ -665,7 +744,7 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
         ${ticks}
         <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
         <polyline class="curve" points="${pts}"/>
-        <text x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+        <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
         <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">Excess Heat</text>
       `;
     }
@@ -778,6 +857,11 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
       // 2D / 3D Toggle
       document.getElementById('toggle-3d').onclick = () => {
         is3D = !is3D;
+        const b = $('toggle-3d');
+        b.textContent = is3D ? '2D' : '3D';
+        b.classList.toggle('flat', !is3D);
+        b.setAttribute('aria-pressed', !is3D);
+        b.setAttribute('aria-label', is3D ? 'Switch to 2D view' : 'Switch to 3D view');
         map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D && !mq.matches ? -12 : 0, duration: 700 });
       };
 
