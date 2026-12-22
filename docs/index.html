@@ -816,6 +816,305 @@ footer .cites {
     padding-bottom: 20px !important;
   }
 }
+
+/* === v5 Minimalist Refinement === */
+
+/* 1. Cover: 6 mini-maps stretch cleanly down the entire left edge (no empty bottom gap) */
+@media (max-width: 768px) {
+  .cover .chapters {
+    top: 10px !important;
+    bottom: 10px !important;
+    left: 8px !important;
+    width: 82px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+  }
+  .cover .chapters a .thumb {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* Title & subtitle float slightly up on the artwork, not pushed to the very bottom */
+  .cover .hero-copy {
+    left: 104px !important;
+    right: 16px !important;
+    bottom: 14% !important;
+  }
+  .cover .hero-copy h1 {
+    font-size: clamp(1.18rem, 5vw, 1.45rem) !important;
+    margin-bottom: 6px !important;
+  }
+  .cover .hero-copy p {
+    font-size: 0.76rem !important;
+    line-height: 1.42 !important;
+  }
+
+  /* Subtle centered scroll-down cue with gentle bounce animation */
+  .scroll-cue {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 14px !important;
+    transform: translateX(-50%) !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.08em !important;
+    animation: gentleBounce 2.2s ease-in-out infinite;
+    white-space: nowrap;
+  }
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.55; }
+  50% { transform: translate(-50%, 5px); opacity: 0.95; }
+}
+@media (min-width: 769px) {
+  .scroll-cue {
+    left: 50% !important;
+    right: auto !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) !important;
+    animation: gentleBounce 2.2s ease-in-out infinite;
+  }
+}
+
+/* 2. Remove boxy/lined feel on chapters — soft, borderless editorial flow */
+.card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 1.25rem 0.5rem !important;
+}
+.stat-row,
+.chart-box,
+details.caveats,
+.whatif {
+  border-top: 0 !important;
+}
+#story .step {
+  border-bottom: 0 !important;
+}
+#swipe-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+/* 3. Quiet, inline legend right below the map with zero extra strip look */
+#legend, #legend.open {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 6px 12px 4px !important;
+}
+
+/* 4. Subtle, floating "thought-bubble" ward inspector with collapse toggle */
+#inspector {
+  position: fixed !important;
+  top: auto !important;
+  right: 12px !important;
+  left: auto !important;
+  bottom: calc(var(--dock) + 12px + env(safe-area-inset-bottom)) !important;
+  width: min(260px, calc(100vw - 24px)) !important;
+  background: rgba(255, 252, 245, 0.94) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(69, 14, 21, 0.14) !important;
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+  font-size: 0.78rem !important;
+  line-height: 1.45 !important;
+  z-index: 15 !important;
+}
+body.night #inspector {
+  background: rgba(20, 17, 14, 0.94) !important;
+  border-color: rgba(245, 233, 206, 0.2) !important;
+  color: #F5E9CE !important;
+}
+.insp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.insp-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+.insp-actions {
+  display: flex;
+  gap: 4px;
+}
+.insp-actions button {
+  padding: 0 6px !important;
+  min-height: 22px !important;
+  font-size: 0.85rem !important;
+  line-height: 1 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+  cursor: pointer;
+}
+#inspector.collapsed #insp-body {
+  display: none;
+}
+#inspector.collapsed .insp-head {
+  margin-bottom: 0;
+}
+
+/* 5. Always-subtle tap/click cue right at the top of the map */
+#hint {
+  display: block !important;
+  opacity: 0.88 !important;
+  top: 8px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  font-size: 0.66rem !important;
+  padding: 3px 10px !important;
+  background: rgba(255, 252, 245, 0.85) !important;
+  backdrop-filter: blur(4px);
+  border: 0 !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+body.night #hint {
+  background: rgba(15, 13, 11, 0.82) !important;
+  color: #F5E9CE !important;
+}
+
+/* === v6 Glass Cards & Inline Legend === */
+
+/* Keep map stage strictly opaque */
+#map-stage,
+#map-box,
+#map {
+  background: var(--paper) !important;
+  opacity: 1 !important;
+}
+
+/* Slim, quiet legend sitting inside the bottom of #map-box (camera padded above it) */
+#map-box #legend,
+#map-box #legend.open {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 5px 12px !important;
+  background: rgba(255, 252, 245, 0.78) !important;
+  backdrop-filter: blur(8px) saturate(1.1);
+  -webkit-backdrop-filter: blur(8px) saturate(1.1);
+  border: 0 !important;
+  border-radius: 0 !important;
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  font-size: 0.68rem;
+  line-height: 1.15;
+}
+body.night #map-box #legend,
+body.night #map-box #legend.open {
+  background: rgba(12, 10, 9, 0.78) !important;
+}
+
+/* Frosted-glass colored chapter boxes (not solid flat cream) */
+.card {
+  background: rgba(245, 233, 206, 0.68) !important;
+  backdrop-filter: blur(12px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 10px !important;
+  padding: 1.25rem 1.35rem !important;
+  box-shadow: 0 8px 28px rgba(69, 14, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+body.night .card {
+  background: rgba(20, 17, 14, 0.72) !important;
+  border: 1px solid rgba(245, 233, 206, 0.16) !important;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Slightly soften cover mini-map glass frames too so the artwork breathes behind them */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: rgba(255, 250, 240, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+}
+
+/* === v7 Subtle Scroll Animations === */
+
+/* Smooth reveal for frosted-glass chapter cards as you scroll */
+.step .card {
+  opacity: 0.72;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s,
+    box-shadow 0.35s ease;
+  will-change: opacity, transform;
+}
+.step.active .card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle breathing pulse + float on the centered Scroll ↓ cue */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  animation: gentleBounce 2.2s ease-in-out infinite !important;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+body:not(.on-cover) .scroll-cue {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Subtle animated scroll-progress hairline at the top of the bottom dock */
+#dock::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  height: 2px;
+  width: var(--scroll-pct, 0%);
+  background: var(--heat);
+  opacity: 0.7;
+  transition: width 0.12s linear;
+  pointer-events: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .step .card,
+  .scroll-cue,
+  #dock::before {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
 </style>
 
 </head>
@@ -832,7 +1131,6 @@ footer .cites {
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
-</div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -840,8 +1138,18 @@ footer .cites {
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
+</div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
-<div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
+<div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector">
+  <div class="insp-head">
+    <span class="insp-tag">Selected ward</span>
+    <span class="insp-actions">
+      <button type="button" id="insp-min" aria-label="Collapse ward info" title="Collapse">–</button>
+      <button type="button" id="insp-close" aria-label="Close ward info" title="Close">×</button>
+    </span>
+  </div>
+  <div id="insp-body"></div>
+</div></div>
   <main id="story">
     <section id="first-chapter" class="step active" data-layer="day">
       <div class="card">
@@ -978,7 +1286,7 @@ footer .cites {
       else pts.push(BOUNDS[0], BOUNDS[1], [BOUNDS[0][0], BOUNDS[1][1]], [BOUNDS[1][0], BOUNDS[0][1]]);
       const old = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
       const w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
-      const pad = { top: 46, bottom: 14, side: m ? 10 : 20 };
+      const pad = { top: 42, bottom: m ? 44 : 42, side: m ? 10 : 20 };
       let center = [(BOUNDS[0][0] + BOUNDS[1][0]) / 2, (BOUNDS[0][1] + BOUNDS[1][1]) / 2], zoom = 10;
       for (let i = 0; i < 4; i++) {
         map.jumpTo({ center, zoom, bearing, pitch });
@@ -1021,8 +1329,8 @@ footer .cites {
     }, { threshold: 0.6 }).observe($('map'));
 
     // Controls that work before the data loads
-    const hideHint = () => $('hint').classList.add('gone');
-    if (mq.matches) $('hint').textContent = 'Explore the map: two fingers to move and zoom';
+    const hideHint = () => {};
+    if (mq.matches) $('hint').textContent = 'Tap any ward for details · two fingers to move & zoom'; else $('hint').textContent = 'Click any ward for details · drag to move · Ctrl + scroll to zoom';
     // Mobile hint: hide 3 s after the map comes into view
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(hideHint, 3000); o.disconnect(); } }, { threshold: 0.6 }).observe($('map'));
     map.on('dragstart', hideHint);
@@ -1038,7 +1346,19 @@ footer .cites {
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
-    document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.hash.slice(1)); });
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => {
+      e.preventDefault();
+      if (a.id === 'sandbox-link' && a.classList.contains('on')) {
+        a.classList.remove('on');
+        const selEl = $('ward-select');
+        if (selEl) selEl.value = '';
+        const inspEl = $('inspector');
+        if (inspEl) { inspEl.style.display = 'none'; inspEl.classList.remove('collapsed'); }
+        go('first-chapter');
+        return;
+      }
+      go(a.hash.slice(1));
+    });
     $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
     document.querySelectorAll('.pill[data-btn]').forEach(p => $('layer-select').add(new Option(p.textContent, p.dataset.btn)));
     $('layer-select').onchange = e => applyLayer(e.target.value);
@@ -1093,6 +1413,8 @@ footer .cites {
       const sb = $('sandbox').getBoundingClientRect();
       $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
       document.body.classList.toggle('on-cover', $('cover').getBoundingClientRect().bottom > innerHeight * 0.4);
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      document.documentElement.style.setProperty('--scroll-pct', Math.min(100, (scrollY / maxScroll) * 100).toFixed(1) + '%');
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
     // Re-check once a fast or momentum scroll settles
@@ -1316,9 +1638,22 @@ footer .cites {
           Vuln. Pop: ${Math.round(p.pop_vuln).toLocaleString()} · Bastis: ${p.basti_count}<br/>
           LISA (Day): ${p.lisa_day}
         `;
-        document.getElementById('inspector').style.display = 'block';
+        const inspEl = document.getElementById('inspector');
+        inspEl.style.display = 'block';
+        inspEl.classList.remove('collapsed');
+        document.getElementById('insp-min').textContent = '–';
       });
-      document.getElementById('insp-close').onclick = () => document.getElementById('inspector').style.display = 'none';
+      document.getElementById('insp-close').onclick = () => {
+        const el = document.getElementById('inspector');
+        el.style.display = 'none';
+        el.classList.remove('collapsed');
+      };
+      document.getElementById('insp-min').onclick = () => {
+        const el = document.getElementById('inspector');
+        const c = el.classList.toggle('collapsed');
+        document.getElementById('insp-min').textContent = c ? '+' : '–';
+        document.getElementById('insp-min').setAttribute('aria-label', c ? 'Expand ward info' : 'Collapse ward info');
+      };
 
       // 2D / 3D Toggle (flattens extrusion heights completely in 2D)
       let lastHeightExpr = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
@@ -1332,10 +1667,10 @@ footer .cites {
       document.getElementById('toggle-3d').onclick = () => {
         is3D = !is3D;
         const b = $('toggle-3d');
-        b.textContent = is3D ? '2D' : '3D';
+        b.textContent = '2D';
         b.classList.toggle('flat', !is3D);
         b.setAttribute('aria-pressed', !is3D);
-        b.setAttribute('aria-label', is3D ? 'Switch to 2D view' : 'Switch to 3D view');
+        b.setAttribute('aria-label', is3D ? 'Turn on 2D view' : 'Turn off 2D view (return to 3D)');
         if (map.getLayer('h3-ext')) {
           origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? lastHeightExpr : 0);
         }
@@ -1354,6 +1689,11 @@ footer .cites {
           const c = map.getContainer(), pad = Math.round(Math.min(c.clientWidth, c.clientHeight) * 0.22);
           const fit = map.cameraForBounds(box, { bearing, padding: { top: pad + 20, bottom: pad, left: pad, right: pad } });
           if (fit) map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom - 0.4, 11.9), bearing, pitch, duration: 1000 });
+        } else {
+          // Deselected ward: auto-reset map view & close inspector
+          const inspEl = document.getElementById('inspector');
+          if (inspEl) { inspEl.style.display = 'none'; inspEl.classList.remove('collapsed'); }
+          map.flyTo({ ...camera($('layer-select').value || currentLayer), duration: 700 });
         }
         applyCanopyWhatIf();
         // With the slider at 0, keep whichever layer the reader was viewing
