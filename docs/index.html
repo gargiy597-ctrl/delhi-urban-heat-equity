@@ -2350,6 +2350,25 @@ body.night #canopy-slider::-moz-range-track {
 
     function applyLayer(mode) {
       if (!map.getLayer('h3-ext')) return;
+      try {
+        if (mode === 'day') {
+          setLegend('Daytime LST (°C)', 'linear-gradient(90deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)', '37°C', '46°C');
+        } else if (mode === 'night') {
+          setLegend('Nighttime LST (°C)', 'linear-gradient(90deg,#2166AC,#92C5DE,#F4A582,#B2182B)', '23°C', '27°C');
+        } else if (mode === 'ndvi') {
+          setLegend('Green Cover (NDVI)', 'linear-gradient(90deg,#8C510A,#F6E8A4,#5AAE61,#00441B)', 'Bare', 'Dense');
+        } else if (mode === 'built') {
+          setLegend('Built-Up Share (%)', 'linear-gradient(90deg,#F7F4E9,#FDBE6F,#E8601C,#8C0D25)', '0%', '100%');
+        } else if (mode === 'rwi') {
+          setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
+        } else if (mode === 'biv') {
+          setLegend('Heat × vulnerable population', '', '', '', true);
+        } else if (mode === 'vuln') {
+          setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
+        } else if (mode === 'lisa') {
+          setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
+        }
+      } catch (err) { console.warn('Legend update error:', err); }
       $('layer-select').value = mode;
       if (mode === 'day' || mode === 'night') { $('swipe-range').value = mode === 'night' ? 100 : 0; syncSliderFill($('swipe-range')); }
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.9);
