@@ -13,12 +13,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
 <style>
-:root{--paper:#FAF9F6;--line:#E5E2DC;--ink:#1E1E1C;--slate:#5C5A55;--heat:#C84B31;--sage:#2D6A4F;--dock:72px;--serif:'Merriweather',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+:root{--paper:#FFFFFF;--surface:#F5E9CE;--line:#E5DEC9;--ink:#450E15;--slate:#6B5E62;--accent:#432E6F;--heat:#BC2D29;--dock:72px;--serif:'Merriweather',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
-button,select,input{font:inherit}code{font:inherit}a{color:var(--heat)}
+button,select,input{font:inherit}code{font:inherit}a{color:var(--accent)}
 h1,h2{font-family:var(--serif);line-height:1.2}
-:focus-visible{outline:2px solid var(--heat);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cover{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .art{height:50vh;margin:12px 12px 0;background:linear-gradient(transparent 55%,var(--paper)),#F2EFE9;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1rem;color:var(--slate);font-size:.8rem}
 .cover-text,.chapters{width:min(1180px,100% - 2.5rem);margin-inline:auto}
@@ -40,12 +40,12 @@ h1,h2{font-family:var(--serif);line-height:1.2}
 .stat-row strong{color:var(--ink)}
 .chart-box,details.caveats,.whatif{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem;font-size:.82rem}
 .chart-title{color:var(--slate);margin-bottom:.4rem}
-summary{cursor:pointer;color:var(--heat)}details ul{padding-left:1.1rem}
+summary{cursor:pointer;color:var(--accent)}details ul{padding-left:1.1rem}
 .sandbox-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.6rem}
 button,.btn,select{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:.35rem .65rem;font-size:.8rem;cursor:pointer;text-decoration:none;white-space:nowrap}
 .pill.active,[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 select.ward-sel{width:100%}
-.whatif input{width:100%;accent-color:var(--sage)}.whatif strong{color:var(--sage)}
+.whatif input{width:100%;accent-color:var(--accent)}.whatif strong{color:var(--accent)}
 #dock{position:fixed;left:0;right:0;bottom:0;z-index:20;min-height:var(--dock);background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));transition:transform .25s}
 body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 #bar{position:absolute;top:-2px;left:0;height:3px;background:var(--heat)}
@@ -54,7 +54,7 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 .grad-bar{height:8px;margin:4px 0 2px}.leg-labels{display:flex;justify-content:space-between;color:var(--slate)}
 .biv-wrap{display:none;gap:8px;align-items:center;font-size:.66rem;line-height:1.25}.biv-grid{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:1px}
 #zoom{position:absolute;right:14px;bottom:calc(100% + 14px);display:flex;gap:4px}
-#swipe-wrap{display:none;align-items:center;gap:6px;font-size:.75rem}#swipe-wrap.show{display:flex}#swipe-range{width:100px;accent-color:var(--heat)}
+#swipe-wrap{display:none;align-items:center;gap:6px;font-size:.75rem}#swipe-wrap.show{display:flex}#swipe-range{width:100px;accent-color:var(--accent)}
 #key-btn,#layer-select{display:none}
 #hint{position:absolute;top:14px;left:60%;transform:translateX(-50%);z-index:3;background:#FDFCFA;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem;font-size:.78rem;white-space:nowrap;pointer-events:none;transition:opacity .6s}
 #hint.gone{opacity:0}
@@ -83,16 +83,84 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 #inspector{position:fixed;top:auto;bottom:var(--dock);left:8px;right:8px;width:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Cover */
+.cover{height:100vh;height:100dvh;min-height:560px}
+.hero{position:relative;flex:1;min-height:0;display:flex}
+.art{flex:1;height:auto;background:linear-gradient(transparent 55%,var(--paper)),var(--surface)}
+.hero h1{position:absolute;left:max(1.25rem,(100% - 1180px)/2);right:1.25rem;bottom:.4rem;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.4rem,3.4vw,2.7rem);text-shadow:0 0 12px var(--paper)}
+.cover-text{padding-top:.6rem}
+.chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:.9rem 0 1.1rem}
+.chapters a{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:.72rem;line-height:1.3}
+.chapters a:hover{border-color:var(--accent)}
+.chapters b{font-size:.76rem}
+.thumb{display:block;aspect-ratio:2/1;max-height:11vh;width:100%;border-radius:3px;margin-bottom:5px}
+.t-first-chapter{background:linear-gradient(120deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)}
+.t-c2{background:linear-gradient(120deg,#2166AC,#92C5DE,#F4A582,#B2182B)}
+.t-c3{background:linear-gradient(120deg,#8C510A,#F6E8A4,#5AAE61,#00441B)}
+.t-c4{background:conic-gradient(#c85a5a 25%,#574249 0 50%,#64acbe 0 75%,#e8e8e8 0)}
+.t-c5{background:radial-gradient(circle at 30% 45%,#D7191C 0 22%,transparent 23%),radial-gradient(circle at 72% 60%,#2C7BB6 0 22%,transparent 23%),#e8e8e8}
+.t-sandbox{background:radial-gradient(#FFD23F 2px,transparent 3px) 0 0/14px 12px,#F46D1B}
+/* Surfaces and buttons */
+.card,#inspector{background:var(--surface)}
+.stat-row strong{color:var(--heat)}
+.pill.active,[aria-current=true],#toggle-3d:active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chart-box svg text{fill:var(--ink)}
+/* Legend strip under the map */
+#map-stage{display:flex;flex-direction:column}
+#map{flex:1;min-height:0;height:auto}
+#legend{width:100%;min-height:62px;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px 8px min(420px,45vw);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+#legend>#leg-title{width:100%}
+#leg-bar,.leg-labels{width:240px}
+.leg-labels{gap:8px}
+.basti-key{display:flex;align-items:center;gap:5px}
+.basti-key i{width:8px;height:8px;border-radius:50%;background:#FFD23F;border:1px solid #7A5C00}
+#zoom{bottom:calc(100% + 104px)}
+#dock{justify-content:flex-end}
+.ncr{color:#6B5E62;opacity:.35}
+#hint{color:#450E15;display:none}
+.maplibregl-ctrl-attrib{font:10px/1.4 var(--sans)}
+.maplibregl-ctrl-attrib.maplibregl-compact{min-height:18px;margin:6px;padding-right:20px}
+.maplibregl-ctrl-attrib-button{width:18px;height:18px;background:#fff!important;border:1px solid #E5DEC9}
+.maplibregl-ctrl-attrib-button::after{content:"i";display:block;text-align:center;font:500 11px/16px var(--sans);color:#6B5E62}
+footer{position:relative;z-index:4;background:var(--paper);text-align:center;padding:1.5rem 1.25rem calc(var(--dock) + 1rem);border-top:1px solid var(--line);font-size:.88rem}
+.cites{color:var(--slate);font-size:.75rem;max-width:80ch;margin:.4rem auto 0}
+@media(min-width:769px){#dock nav{display:none}}
+/* Night chapter */
+body,.card,#legend,#dock,footer,button,.btn,select,#inspector{transition:background-color .7s,color .7s,border-color .7s,transform .25s}
+body.night{--paper:#000000;--surface:#000000;--ink:#F5E9CE;--slate:#CFC3AD;--line:#3A332B}
+body.night a:not(.btn),body.night summary{color:#FFFFFF}
+body.night .stat-row strong{color:#FFFFFF}
+body.night .whatif input{accent-color:#F5E9CE}
+@media(max-width:768px){
+.cover{min-height:600px}
+.chapters{display:grid;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - 1.5rem);padding:.6rem 0 .8rem;gap:6px}
+.cover-text p{font-size:.85rem;line-height:1.45}
+.chapters a{font-size:.66rem;padding:5px}.chapters b{font-size:.7rem}.thumb{max-height:6vh}
+.sandbox-grid{display:flex}
+#legend,#legend.open{display:flex;position:static;padding:5px 12px;min-height:54px;gap:2px 10px}
+#leg-bar,.leg-labels{width:190px}
+#zoom{bottom:auto}
+#hint{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="cover" id="cover">
-  <div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div>
-  <div class="cover-text"><h1>Delhi Urban Heat &amp; Climate Justice</h1>
-  <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C. <a href="./brief.pdf" target="_blank">Read the brief (PDF)</a></p></div>
-  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><b>1. Daytime trap</b><span>Isapur reaches 46.3°C</span></a><a href="#c2"><b>2. Nighttime flip</b><span>Dense areas hold heat</span></a><a href="#c3"><b>3. Canopy cooling</b><span>Green Park: 38.0°C</span></a><a href="#c4"><b>4. Double burden</b><span>536 JJ bastis mapped</span></a><a href="#c5"><b>5. Hotspots</b><span>347 High-High hexagons</span></a><a href="#sandbox"><b>6. Your ward</b><span>Explore all 252 wards</span></a></nav>
+  <div class="hero"><div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div><h1>Delhi Urban Heat &amp; Climate Justice</h1></div>
+  <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
+  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><i class="thumb t-first-chapter" aria-hidden="true"></i><b>1. Daytime trap</b><span>Isapur reaches 46.3°C</span></a><a href="#c2"><i class="thumb t-c2" aria-hidden="true"></i><b>2. Nighttime flip</b><span>Dense areas hold heat</span></a><a href="#c3"><i class="thumb t-c3" aria-hidden="true"></i><b>3. Canopy cooling</b><span>Green Park: 38.0°C</span></a><a href="#c4"><i class="thumb t-c4" aria-hidden="true"></i><b>4. Double burden</b><span>536 JJ bastis mapped</span></a><a href="#c5"><i class="thumb t-c5" aria-hidden="true"></i><b>5. Hotspots</b><span>347 High-High hexagons</span></a><a href="#sandbox"><i class="thumb t-sandbox" aria-hidden="true"></i><b>6. Your ward</b><span>Explore all 252 wards</span></a></nav>
 </header>
-<div id="map-stage"><div id="map"></div><div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
+<div id="map-stage"><div id="map"></div>
+  <div id="legend">
+    <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
+    <div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
+    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div>
+    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
+    <div class="basti-key"><i></i>JJ bastis</div>
+  </div>
+<div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
   <main id="story">
     <section id="first-chapter" class="step active" data-layer="day">
       <div class="card">
@@ -174,7 +242,7 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
         </div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
         <div class="whatif">
-          <div style="font-size:0.75rem; font-weight:600; color:#2D6A4F;">"What If" Tree-Canopy Slider</div>
+          <div style="font-size:0.75rem; font-weight:600;">"What If" Tree-Canopy Slider</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
           <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
         </div>
@@ -190,19 +258,17 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
       </div>
     </section>
   </main>
-<div id="dock"><div id="bar"></div>
-  <div id="legend">
-    <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
-    <div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
-    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div>
-    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
-
+  <footer>
+    <p><a href="./brief.pdf" target="_blank">Read the linked PDF for full methodology and policy context</a></p>
+    <p class="cites">Sources: Landsat land surface temperature, 2022–2026 (30 m); MODIS night land surface temperature (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
+  </footer>
+<div id="dock">
 <nav aria-label="Jump to chapter"><button data-go="cover" aria-label="Back to cover">↑</button><button data-go="first-chapter" aria-label="Chapter 1: Daytime trap">1</button><button data-go="c2" aria-label="Chapter 2: Nighttime flip">2</button><button data-go="c3" aria-label="Chapter 3: Canopy cooling">3</button><button data-go="c4" aria-label="Chapter 4: Double burden">4</button><button data-go="c5" aria-label="Chapter 5: Hotspots">5</button><button data-go="sandbox" aria-label="Chapter 6: Your ward">6</button></nav>
 <div class="tools">
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span></div>
-  <button id="key-btn">Key</button><select id="layer-select" aria-label="Map layer"></select>
+  <select id="layer-select" aria-label="Map layer"></select>
   <button id="toggle-3d">2D / 3D</button><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
-  <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a><a class="btn pdf" href="./brief.pdf" target="_blank">PDF</a>
+  <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
 </div></div>
 
   <script>
@@ -213,6 +279,7 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
     const $ = id => document.getElementById(id);
     const map = new maplibregl.Map({
       container: 'map',
+      cooperativeGestures: window.matchMedia('(max-width: 768px)').matches, // one finger scrolls the page
       style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
       center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
     });
@@ -247,7 +314,9 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 
     // Controls that work before the data loads
     const hideHint = () => $('hint').classList.add('gone');
-    if (mq.matches) $('hint').textContent = 'Explore the map: drag to move · pinch to zoom';
+    if (mq.matches) $('hint').textContent = 'Explore the map: two fingers to move and zoom';
+    // Mobile hint: hide 3 s after the map comes into view
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(hideHint, 3000); o.disconnect(); } }, { threshold: 0.6 }).observe($('map'));
     map.on('dragstart', hideHint);
     map.on('zoomstart', e => { if (e.originalEvent) hideHint(); });
     map.scrollZoom.disable();
@@ -262,12 +331,13 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
     document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
     document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => { e.preventDefault(); go(a.hash.slice(1)); });
-    $('key-btn').onclick = () => $('legend').classList.toggle('open');
     $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
     document.querySelectorAll('.pill[data-btn]').forEach(p => $('layer-select').add(new Option(p.textContent, p.dataset.btn)));
     $('layer-select').onchange = e => applyLayer(e.target.value);
     function onScroll() {
-      $('bar').style.width = 100 * scrollY / (document.documentElement.scrollHeight - innerHeight) + '%';
+      // Black page while the Nighttime chapter is in view
+      const n = $('c2').getBoundingClientRect();
+      document.body.classList.toggle('night', n.top < innerHeight * 0.75 && n.bottom > innerHeight * 0.55);
       document.body.classList.toggle('on-cover', scrollY < $('cover').offsetHeight * 0.6);
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -400,15 +470,22 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
         }
       });
       map.addLayer({ id: 'ward-lines', type: 'line', source: 'wards', paint: { 'line-color': 'rgba(30,30,28,0.28)', 'line-width': 0.6 } });
-      map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 2.3, 'circle-color': '#1E1E1C', 'circle-opacity': 0.7 } });
+      map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 2.3, 'circle-color': '#FFD23F', 'circle-opacity': 0.95, 'circle-stroke-color': '#7A5C00', 'circle-stroke-width': 0.5 } });
 
       map.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => map.moveLayer(l.id));
+
+      // Fade basemap roads and boundaries (hexagons cover them inside Delhi) and labels outside Delhi
+      const delhi = { type: 'MultiPolygon', coordinates: wardsData.features.flatMap(f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) };
+      map.getStyle().layers.forEach(l => {
+        if (l.type === 'line' && !['ward-lines'].includes(l.id)) map.setPaintProperty(l.id, 'line-opacity', 0.18);
+        if (l.type === 'symbol') map.setPaintProperty(l.id, 'text-opacity', ['case', ['within', delhi], 0.65, 0.2]);
+      });
 
       // Click Inspector Drawer
       map.on('click', 'h3-ext', (e) => {
         const p = e.features[0].properties;
         document.getElementById('insp-body').innerHTML = `
-          <strong style="font-size:0.92rem;color:#1E1E1C;">${p.ward_name}</strong><br/>
+          <strong style="font-size:0.92rem;color:var(--ink);">${p.ward_name}</strong><br/>
           Day LST: <b>${Number(p.lst_day_c).toFixed(2)} °C</b><br/>
           Night LST: <b>${Number(p.modis_night_c).toFixed(2)} °C</b><br/>
           NDVI: ${Number(p.ndvi_mean).toFixed(3)} · Tree: ${Number(p.tree_pct).toFixed(1)}%<br/>
@@ -430,8 +507,12 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
       sel.onchange = () => {
         const f = wardsGeo.features.find(ft => ft.properties.WardName === sel.value);
         if (f) {
-          const p = f.properties;
-          map.flyTo({ center: [(p.xmin + p.xmax) / 2, (p.ymin + p.ymax) / 2], zoom: 12.2, duration: 1000 });
+          const box = new maplibregl.LngLatBounds();
+          const walk = c => typeof c[0] === 'number' ? box.extend(c) : c.forEach(walk);
+          walk(f.geometry.coordinates);
+          const m = mq.matches, bearing = map.getBearing(), pitch = is3D ? 30 : 0;
+          const fit = map.cameraForBounds(box, { bearing, padding: m ? { top: 50, bottom: 30, left: 30, right: 30 } : { top: 120, bottom: 80, left: 80, right: 80 } });
+          if (fit) map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom - 0.3, 12.2), bearing, pitch, duration: 1000 });
         }
         applyCanopyWhatIf();
       };
