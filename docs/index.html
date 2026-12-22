@@ -1734,6 +1734,96 @@ body.night #swipe-wrap small,
 body.night footer .cites {
   color: #DFD5C2 !important;
 }
+
+/* === v16 Gallery Mini-Maps, Non-Overlapping Night Slider & Readable Hero Copy === */
+
+/* 1. Mini-maps: crisp art-gallery print feel (warm off-white matte card, subtle shadow, zero heavy glass blur) */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: #FAF6EE !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(69, 14, 21, 0.08) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 6px 18px rgba(45, 22, 18, 0.14), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
+  padding: 5px !important;
+}
+
+/* 2. Day/Night slider: opaque, solid strip tucked cleanly below the map so chapter cards never bleed through or overlap */
+#swipe-wrap,
+body.c2 #swipe-wrap {
+  position: relative !important;
+  z-index: 6 !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(245, 233, 206, 0.12) !important;
+  padding: 10px 16px 8px !important;
+  background: #0F0D0B !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px 10px !important;
+}
+body.c2:not(.night) #swipe-wrap {
+  background: #F5E9CE !important;
+  border-top-color: rgba(69, 14, 21, 0.1) !important;
+}
+body:not(.c2) #swipe-wrap {
+  display: none !important;
+}
+#swipe-wrap small {
+  margin-top: 2px !important;
+  font-size: 0.65rem !important;
+  opacity: 0.85 !important;
+}
+
+/* Keep #map-stage strictly above scrolling #story cards so the slider & map never collide visually */
+#map-stage {
+  z-index: 10 !important;
+  background: var(--paper) !important;
+}
+#story {
+  position: relative !important;
+  z-index: 2 !important;
+}
+body.c2 #c2 .card {
+  margin-top: 12px !important;
+}
+
+/* 3. Readable title & subtitle over the ink-line artwork (soft warm wash, no hard box edges) */
+.cover .hero-copy {
+  background: linear-gradient(
+    90deg,
+    rgba(250, 245, 234, 0.82) 0%,
+    rgba(250, 245, 234, 0.68) 70%,
+    rgba(250, 245, 234, 0.25) 100%
+  ) !important;
+  padding: 10px 14px 10px 12px !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+}
+.cover .hero-copy h1 {
+  color: #2D070C !important;
+  text-shadow: 0 1px 8px rgba(255, 250, 240, 0.9) !important;
+}
+.cover .hero-copy p {
+  color: #3E0C13 !important;
+  font-weight: 500 !important;
+  text-shadow: 0 1px 6px rgba(255, 250, 240, 0.9) !important;
+}
+@media (max-width: 768px) {
+  .cover .hero-copy {
+    left: 100px !important;
+    right: 12px !important;
+    bottom: 18% !important;
+    padding: 8px 10px !important;
+  }
+}
 </style>
 
 </head>
