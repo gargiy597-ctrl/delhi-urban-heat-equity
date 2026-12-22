@@ -1162,13 +1162,230 @@ details.caveats,
   opacity: 0.55 !important;
   color: var(--ink) !important;
 }
+
+/* === v10 Artwork, Subtle Credit, Hint Auto-Hide, Glass Depth & Mobile Spacing === */
+
+/* Hint fades out smoothly after a few seconds */
+#hint {
+  transition: opacity 0.6s ease !important;
+}
+#hint.gone {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Full-bleed artwork image inside .art */
+.cover .art {
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: var(--surface) !important;
+}
+.cover .art .hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+/* Subtle bottom-right credit — never sitting in the middle of the artwork */
+.art-credit {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  font: 400 0.62rem/1.2 var(--sans);
+  letter-spacing: 0.03em;
+  color: rgba(69, 14, 21, 0.58);
+  text-shadow: 0 1px 6px rgba(255, 250, 240, 0.9);
+  pointer-events: none;
+}
+
+/* Gentle bounce on the centered Scroll ↓ cue */
+@keyframes scrollBounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 6px); }
+}
+.scroll-cue {
+  animation: scrollBounce 1.8s ease-in-out infinite !important;
+}
+
+/* More prominent frosted-glass chapter cards, slightly smaller so artwork shows behind */
+#first-chapter .card,
+.step .card {
+  width: min(350px, 92%) !important;
+  padding: 1rem 1.15rem !important;
+  background: rgba(245, 233, 206, 0.56) !important;
+  backdrop-filter: blur(18px) saturate(1.35) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.68) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 32px rgba(69, 14, 21, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+body.night .step .card {
+  background: rgba(20, 17, 14, 0.58) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  border: 1px solid rgba(245, 233, 206, 0.22) !important;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Mobile: square mini-maps with breathing room from the left edge and between each card */
+@media (max-width: 768px) {
+  .cover .chapters {
+    top: 16px !important;
+    bottom: auto !important;
+    left: 16px !important;
+    width: 68px !important;
+    gap: 10px !important;
+    justify-content: flex-start !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: none !important;
+    width: 68px !important;
+    height: 68px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 4px !important;
+    background: rgba(255, 250, 240, 0.68) !important;
+    backdrop-filter: blur(12px) saturate(1.2) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+    border: 1px solid rgba(255, 255, 255, 0.72) !important;
+    border-radius: 6px !important;
+  }
+  .cover .hero-copy {
+    left: 102px !important;
+    right: 16px !important;
+    bottom: 14% !important;
+  }
+  .art-credit {
+    right: 10px;
+    bottom: 8px;
+    font-size: 0.58rem;
+  }
+  #first-chapter .card,
+  .step .card {
+    width: 92% !important;
+    margin-inline: auto !important;
+    padding: 0.95rem 1.05rem !important;
+  }
+}
+
+/* === v11 Full-Height Evenly-Spaced Mini-Maps, Higher Overlay Title, Professional Credit === */
+
+/* Subtle, professional credit in the bottom-right corner */
+.art-credit {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 3;
+  font: 500 0.62rem/1.2 var(--sans);
+  letter-spacing: 0.04em;
+  color: rgba(69, 14, 21, 0.68);
+  text-shadow: 0 1px 8px rgba(255, 250, 240, 0.95);
+  pointer-events: none;
+}
+
+/* Title & subtitle float gracefully over the lower-middle of the artwork (not a separate bottom section) */
+.cover .hero-copy {
+  position: absolute !important;
+  left: 112px !important;
+  right: 24px !important;
+  bottom: 22% !important;
+  z-index: 2 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  pointer-events: none;
+}
+
+/* Mobile: 6 square mini-maps span the full screen height with consistent gaps */
+@media (max-width: 768px) {
+  .cover .chapters {
+    position: absolute !important;
+    top: 14px !important;
+    bottom: 14px !important;
+    left: 14px !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    max-width: 78px !important;
+    padding: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .cover .hero-copy {
+    left: 108px !important;
+    right: 16px !important;
+    bottom: 24% !important;
+  }
+  .art-credit {
+    right: 12px;
+    bottom: 10px;
+    font-size: 0.58rem;
+  }
+}
+
+/* === v12 Square Mini-Maps Fix === */
+@media (max-width: 768px) {
+  .cover .chapters {
+    position: absolute !important;
+    top: 14px !important;
+    bottom: 14px !important;
+    left: 14px !important;
+    width: 72px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .cover .chapters a,
+  .cover .chapters a:hover {
+    flex: 0 0 72px !important;
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .cover .chapters a .thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .cover .hero-copy {
+    left: 104px !important;
+    right: 16px !important;
+    bottom: 24% !important;
+  }
+}
 </style>
 
 </head>
 <body>
 <header class="cover" id="cover">
   <div class="hero">
-    <div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div>
+    <div class="art"><img src="./artwork.jpg" alt="Artwork by Arpan Khatri" class="hero-img" onerror="this.style.display='none'" /><span class="art-credit">Illustration by Arpan Khatri</span></div>
     <div class="hero-copy">
       <h1>Delhi Urban Heat &amp; Climate Justice</h1>
       <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p>
@@ -1376,7 +1593,7 @@ details.caveats,
     }, { threshold: 0.6 }).observe($('map'));
 
     // Controls that work before the data loads
-    const hideHint = () => {};
+    const hideHint = () => { const h = $('hint'); if (h) h.classList.add('gone'); };
     if (mq.matches) $('hint').textContent = 'Tap any ward for details · two fingers to move & zoom'; else $('hint').textContent = 'Click any ward for details · drag to move · Ctrl + scroll to zoom';
     // Mobile hint: hide 3 s after the map comes into view
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(hideHint, 3000); o.disconnect(); } }, { threshold: 0.6 }).observe($('map'));
