@@ -2160,6 +2160,12 @@ body.night #canopy-slider::-moz-range-track {
     const cuts = {};
     const mq = window.matchMedia('(max-width: 768px)');
     const $ = id => document.getElementById(id);
+    const syncSliderFill = (el) => {
+      if (!el) return;
+      const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value || 0);
+      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+      el.style.setProperty('--fill', pct + '%');
+    };
     const map = new maplibregl.Map({
       container: 'map',
       cooperativeGestures: window.matchMedia('(max-width: 768px)').matches, // one finger scrolls the page
@@ -2317,7 +2323,7 @@ body.night #canopy-slider::-moz-range-track {
         }
       }
     }
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', onScroll, { passive: true }); onScroll(); syncSliderFill($('swipe-range')); syncSliderFill($('canopy-slider'));
     // Re-check once a fast or momentum scroll settles
     ['scrollend', 'touchend', 'hashchange'].forEach(ev => addEventListener(ev, onScroll, { passive: true }));
 
@@ -2345,7 +2351,7 @@ body.night #canopy-slider::-moz-range-track {
     function applyLayer(mode) {
       if (!map.getLayer('h3-ext')) return;
       $('layer-select').value = mode;
-      if (mode === 'day' || mode === 'night') $('swipe-range').value = mode === 'night' ? 100 : 0;
+      if (mode === 'day' || mode === 'night') { $('swipe-range').value = mode === 'night' ? 100 : 0; syncSliderFill($('swipe-range')); }
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.9);
       document.querySelectorAll('.pill[data-btn]').forEach(p => p.classList.toggle('active', p.dataset.btn === mode));
 
@@ -2604,7 +2610,7 @@ body.night #canopy-slider::-moz-range-track {
 
       // Honest "What If" cooling + ward readout
       function applyCanopyWhatIf() {
-        const pct = Number(document.getElementById('canopy-slider').value);
+        syncSliderFill(document.getElementById('canopy-slider')); const pct = Number(document.getElementById('canopy-slider').value);
         const selectedWard = document.getElementById('ward-select').value;
         const cool = (pct * 0.0045) + (pct * 0.003 * 6.4349);
 
@@ -2648,7 +2654,7 @@ body.night #canopy-slider::-moz-range-track {
       const DAY_HEIGHT = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
       const NIGHT_HEIGHT = ['interpolate', ['linear'], ['get', 'modis_night_c'], 22.5, 150, 27.5, 4200];
 
-      $('swipe-range').oninput = (e) => {
+      $('swipe-range').oninput = (e) => { syncSliderFill(e.target);
         const value = Number(e.target.value), t = value / 100;
         const mode = t < 0.5 ? 'day' : 'night';
         setLegend(
@@ -2701,28 +2707,6 @@ body.night #canopy-slider::-moz-range-track {
         steps.forEach(s => obs.observe(s.querySelector('.card') || s));
       });
     });
-
-    // Keep filled progress track in sync on both sliders
-    const syncSliderFill = (el) => {
-      if (!el) return;
-      const min = Number(el.min || 0), max = Number(el.max || 100), val = Number(el.value || 0);
-      const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
-      el.style.setProperty('--fill', pct + '%');
-    };
-    ['swipe-range', 'canopy-slider'].forEach(id => {
-      const el = $(id);
-      if (el) {
-        syncSliderFill(el);
-        el.addEventListener('input', () => syncSliderFill(el));
-        el.addEventListener('change', () => syncSliderFill(el));
-      }
-    });
-    // Also re-sync swipe-range fill when applyLayer updates its value
-    const _origApplyLayer = applyLayer;
-    applyLayer = function(mode) {
-      _origApplyLayer(mode);
-      syncSliderFill($('swipe-range'));
-    };
   </script>
 </body>
 </html>
