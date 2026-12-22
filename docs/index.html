@@ -94,29 +94,48 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 .chapters a{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:.72rem;line-height:1.3}
 .chapters a:hover{border-color:var(--accent)}
 .chapters b{font-size:.76rem}
-.thumb{display:block;aspect-ratio:2/1;max-height:11vh;width:100%;border-radius:3px;margin-bottom:5px}
-.t-first-chapter{background:linear-gradient(120deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)}
-.t-c2{background:linear-gradient(120deg,#2166AC,#92C5DE,#F4A582,#B2182B)}
-.t-c3{background:linear-gradient(120deg,#8C510A,#F6E8A4,#5AAE61,#00441B)}
-.t-c4{background:conic-gradient(#c85a5a 25%,#574249 0 50%,#64acbe 0 75%,#e8e8e8 0)}
-.t-c5{background:radial-gradient(circle at 30% 45%,#D7191C 0 22%,transparent 23%),radial-gradient(circle at 72% 60%,#2C7BB6 0 22%,transparent 23%),#e8e8e8}
-.t-sandbox{background:radial-gradient(#FFD23F 2px,transparent 3px) 0 0/14px 12px,#F46D1B}
+.thumb{display:block;aspect-ratio:2/1;max-height:3vh;width:100%;border-radius:3px;margin-bottom:5px}
 /* Surfaces and buttons */
 .card,#inspector{background:var(--surface)}
 .stat-row strong{color:var(--heat)}
 .pill.active,[aria-current=true],#toggle-3d:active{background:var(--accent);border-color:var(--accent);color:#fff}
 .chart-box svg text{fill:var(--ink)}
-/* Legend strip under the map */
+/* Legend strip under the map — compact & aligned */
 #map-stage{display:flex;flex-direction:column}
 #map{flex:1;min-height:0;height:auto}
-#legend{width:100%;min-height:62px;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px 8px min(420px,45vw);display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
-#legend>#leg-title{width:100%}
-#leg-bar,.leg-labels{width:240px}
-.leg-labels{gap:8px}
-.basti-key{display:flex;align-items:center;gap:5px}
+#legend{
+  width:100%;
+  min-height:48px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:8px 20px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px 16px;
+  font-size:.78rem;
+}
+#legend>#leg-title{width:auto;font-weight:700;color:var(--ink)}
+#leg-bar,.leg-labels{width:180px;flex:0 0 180px}
+.grad-bar{height:8px;border-radius:4px;margin:0}
+.leg-labels{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--slate)}
+.basti-key{display:flex;align-items:center;gap:5px;padding-left:12px;border-left:1px solid var(--line)}
 .basti-key i{width:8px;height:8px;border-radius:50%;background:#FFD23F;border:1px solid #7A5C00}
-#zoom{bottom:calc(100% + 104px)}
-#dock{justify-content:flex-end}
+#dock{
+  left:50%;
+  right:auto;
+  transform:translateX(-50%);
+  bottom:12px;
+  min-height:auto;
+  padding:6px 10px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  justify-content:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.08);
+}
+body.on-cover #dock{transform:translate(-50%, 130%);visibility:hidden}
+#zoom{bottom:calc(100% + 72px)}
 .ncr{color:#6B5E62;opacity:.35}
 #hint{color:#450E15;display:none}
 .maplibregl-ctrl-attrib{font:10px/1.4 var(--sans)}
@@ -126,8 +145,9 @@ body.on-cover #dock{transform:translateY(110%);visibility:hidden}
 footer{position:relative;z-index:4;background:var(--paper);text-align:center;padding:1.5rem 1.25rem calc(var(--dock) + 1rem);border-top:1px solid var(--line);font-size:.88rem}
 .cites{color:var(--slate);font-size:.75rem;max-width:80ch;margin:.4rem auto 0}
 @media(min-width:769px){#dock nav{display:none}}
+
 /* Night chapter */
-body,.card,#legend,#dock,footer,button,.btn,select,#inspector{transition:background-color .7s,color .7s,border-color .7s,transform .25s}
+body,.card,#legend,#dock,footer,button,.btn,select,#inspector{transition:background-color .15s,color .15s,transform .25s}
 body.night{--paper:#000000;--surface:#000000;--ink:#F5E9CE;--slate:#CFC3AD;--line:#3A332B}
 body.night a:not(.btn),body.night summary{color:#FFFFFF}
 body.night .stat-row strong{color:#FFFFFF}
@@ -144,19 +164,137 @@ body.night .whatif input{accent-color:#F5E9CE}
 #hint{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Floating two-button bar */
+:root{--dock:54px;--col:min(400px,36vw)}
+#dock{left:0;right:0;margin:0 auto;width:max-content;bottom:calc(8px + env(safe-area-inset-bottom));min-height:0;flex-direction:row;padding:4px;gap:0;border:1px solid var(--line);border-radius:99px;transition:opacity .4s,transform .25s,visibility .4s}
+#dock .tools{width:auto;gap:4px}
+#dock .tools>*{min-height:34px;border-radius:99px;display:flex;align-items:center;padding:0 .9rem}
+#dock nav,#layer-select{display:none!important}
+#sandbox-link{display:flex}
+body.at-end #dock{opacity:0;visibility:hidden}
+footer{padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom))}
+/* Framed map: controls inside, legend joined underneath */
+#map-stage{padding:10px 10px 0 var(--col)}
+#map-box{position:relative;flex:1;min-height:0;border:1px solid var(--line)}
+#map{position:absolute;inset:0;width:100%;height:100%}
+#legend{border:1px solid var(--line);border-top:0;padding:5px 14px;min-height:52px}
+#legend>#leg-title{width:auto}
+#zoom{position:absolute;left:8px;top:8px;right:auto;bottom:auto;display:flex;flex-direction:column;z-index:3}
+#swipe-wrap{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.step{padding:1.5rem 0 1.5rem 16px}
+.card{width:calc(var(--col) - 30px)}
+body.night .ncr{color:#F5E9CE}
+/* Gallery strip */
+.chapters{gap:16px}
+.chapters a,.chapters a:hover{background:none;border:0;padding:0}
+.thumb{aspect-ratio:16/10;height:auto;max-height:none;border-radius:2px;box-shadow:0 0 0 1px rgba(69,14,21,.07);margin-bottom:6px}
+.chapters a:hover .thumb{box-shadow:0 0 0 1px var(--accent)}
+@media(min-width:769px){#dock{left:var(--col)}}
+@media(max-width:768px){
+:root{--dock:54px}
+#map-stage{height:52dvh;padding:0;background:var(--paper)}
+#map-box{border-width:0}
+#legend{border-width:1px 0}
+.step{min-height:calc(48dvh - var(--dock));padding:12px;scroll-margin-top:52dvh}
+.card{width:100%}
+#zoom button{min-height:32px;min-width:32px}
+.cover{min-height:520px}
+.hero h1{bottom:1.4rem}
+.chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.chapters a{font-size:.55rem}.chapters b{font-size:.55rem;line-height:1.25;overflow-wrap:anywhere}
+.chapters span{display:none}
+.thumb{aspect-ratio:9/16;max-height:none}
+}
+
+/* 1 legend: labels stacked under a compact bar */
+.ramp{width:180px;display:flex;flex-direction:column;gap:3px}
+#legend #leg-bar,#legend .leg-labels{width:100%;flex:none}
+/* 5 quieter basti key */
+.basti-key i{background:rgba(255,210,63,.7);border-color:rgba(122,92,0,.5)}
+/* 6 flat editorial dock */
+#dock{border-radius:2px}
+#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink)}
+#dock .tools>#toggle-3d:hover,#dock .tools>#sandbox-link:hover{border-bottom-color:var(--line)}
+#dock .tools>#toggle-3d:active,#dock .tools>#sandbox-link.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+/* 7 chart colours */
+body{--s1:#432E6F;--s2:#BC2D29}
+.chart-box svg .s1{fill:var(--s1)}.chart-box svg .s2{fill:var(--s2)}
+.chart-box svg text.t2{fill:var(--slate)}
+.axis{stroke:var(--ink);stroke-width:1.2}.diag{stroke:var(--slate);stroke-dasharray:4 3}.curve{fill:none;stroke:var(--s2);stroke-width:2.5}
+/* 3 attribution */
+.maplibregl-ctrl-attrib-button{cursor:pointer}
+body.night .maplibregl-ctrl.maplibregl-ctrl-attrib{background:rgba(0,0,0,.7);color:#CFC3AD}
+body.night .maplibregl-ctrl-attrib a{color:#CFC3AD}
+body.night .maplibregl-ctrl-attrib-button{background:rgba(245,233,206,.12)!important;border-color:transparent}
+body.night .maplibregl-ctrl-attrib-button::after{color:#F5E9CE}
+/* 2 night without boxes */
+body.night{--s1:#CFC3AD;--s2:#F5E9CE}
+body.night .card,body.night #inspector{background:#0F0D0B;border-color:transparent}
+body.night #map-box,body.night #legend,body.night #dock{border-color:transparent;box-shadow:none}
+body.night #zoom button{border-color:transparent;background:rgba(245,233,206,.1)}
+body.night .basti-key{border-left-color:transparent}
+body.night #dock .tools>#toggle-3d:active,body.night #dock .tools>#sandbox-link.on{color:#F5E9CE;border-bottom-color:#F5E9CE}
+/* 4 day/night slider */
+body.night #swipe-wrap{display:flex;background:rgba(15,13,11,.92);border-color:transparent;color:#F5E9CE}
+body.night #swipe-range{accent-color:#F5E9CE;width:120px}
+body.night #hint{display:none}
+
+/* Nighttime Flip: theme and slider follow the reader */
+body.c2 #swipe-wrap{display:flex;flex-wrap:wrap;justify-content:center;width:272px;max-width:calc(100% - 90px);border-radius:10px;padding:5px 8px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+body.c2 #swipe-range{accent-color:var(--ink);width:120px}
+#swipe-wrap small{flex-basis:100%;text-align:center;white-space:normal;font-size:.66rem;line-height:1.3;color:var(--slate)}
+body.c2 #hint{display:none}
+body.night .card,body.night #inspector{background:var(--surface);border-color:var(--line)}
+body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 button,body.c2 .btn,body.c2 select,body.c2 #inspector{transition:background-color .15s,color .15s,transform .25s}
+#ramp{transition:opacity .25s}#scale-note{display:none;font-size:.66rem;text-align:center;color:var(--slate)}body.c2 #scale-note{display:block;min-height:1.3em}
+/* Cover: map-only previews in one tight row */
+.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;overflow:visible;padding:.6rem 0}
+.chapters a,.chapters a:hover{background:none;border:0;padding:0;font-size:.6rem;text-align:center}
+.chapters b{font-size:.62rem;line-height:1.3;margin:0;white-space:nowrap}
+.thumb,.chapters a:hover .thumb{display:block;aspect-ratio:auto;width:100%;height:auto;max-height:none;margin:0;border-radius:0;box-shadow:none}
+.chapters a:hover .thumb{opacity:.75}
+#map:focus:not(:focus-visible),.maplibregl-canvas:focus:not(:focus-visible){outline:none}
+/* Cover: framed gallery prints, one row of six — full width, compact height */
+.chapters{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  width:min(1180px,100% - 2.5rem);
+  gap:24px;
+  overflow:visible;
+  padding:.6rem 0 .8rem;
+}
+.chapters a,.chapters a:hover{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  aspect-ratio:16/9;
+  padding:8px;
+  border:1px solid rgba(69,14,21,.12);
+  border-radius:2px;
+  background:rgba(69,14,21,.018);
+}
+.chapters a:hover{border-color:var(--accent)}
+.chapters .thumb,.chapters a:hover .thumb{width:62%;height:auto}
+@media(max-width:768px){
+.chapters{width:calc(100% - 1.5rem);margin-inline:auto;padding-inline:0;gap:6px}
+.chapters a,.chapters a:hover{aspect-ratio:1/1;padding:4px}
+.chapters .thumb,.chapters a:hover .thumb{width:88%}
+}
 </style>
+
 </head>
 <body>
 <header class="cover" id="cover">
   <div class="hero"><div class="art">Artwork placeholder — 16:9 / 2:1 landscape (Credit: [Artist Name])</div><h1>Delhi Urban Heat &amp; Climate Justice</h1></div>
   <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
-  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><i class="thumb t-first-chapter" aria-hidden="true"></i><b>1. Daytime trap</b><span>Isapur reaches 46.3°C</span></a><a href="#c2"><i class="thumb t-c2" aria-hidden="true"></i><b>2. Nighttime flip</b><span>Dense areas hold heat</span></a><a href="#c3"><i class="thumb t-c3" aria-hidden="true"></i><b>3. Canopy cooling</b><span>Green Park: 38.0°C</span></a><a href="#c4"><i class="thumb t-c4" aria-hidden="true"></i><b>4. Double burden</b><span>536 JJ bastis mapped</span></a><a href="#c5"><i class="thumb t-c5" aria-hidden="true"></i><b>5. Hotspots</b><span>347 High-High hexagons</span></a><a href="#sandbox"><i class="thumb t-sandbox" aria-hidden="true"></i><b>6. Your ward</b><span>Explore all 252 wards</span></a></nav>
+  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter" aria-label="Day" title="Day"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas></a><a href="#c2" aria-label="Night" title="Night"><canvas class="thumb t-c2" aria-hidden="true"></canvas></a><a href="#c3" aria-label="Canopy" title="Canopy"><canvas class="thumb t-c3" aria-hidden="true"></canvas></a><a href="#c4" aria-label="Burden" title="Burden"><canvas class="thumb t-c4" aria-hidden="true"></canvas></a><a href="#c5" aria-label="Hotspots" title="Hotspots"><canvas class="thumb t-c5" aria-hidden="true"></canvas></a><a href="#sandbox" aria-label="Your ward" title="Your ward"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas></a></nav>
 </header>
-<div id="map-stage"><div id="map"></div>
+<div id="map-stage"><div id="map-box"><div id="map"></div><div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div></div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
-    <div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
-    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div>
+    <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
+    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div><div id="scale-note" aria-live="polite"></div></div>
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
@@ -244,6 +382,7 @@ body.night .whatif input{accent-color:#F5E9CE}
         <div class="whatif">
           <div style="font-size:0.75rem; font-weight:600;">"What If" Tree-Canopy Slider</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
+          <div style="font-size:0.68rem; color:var(--slate); margin-bottom:.25rem;">Models daytime cooling only</div>
           <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
         </div>
         <details class="caveats">
@@ -265,9 +404,9 @@ body.night .whatif input{accent-color:#F5E9CE}
 <div id="dock">
 <nav aria-label="Jump to chapter"><button data-go="cover" aria-label="Back to cover">↑</button><button data-go="first-chapter" aria-label="Chapter 1: Daytime trap">1</button><button data-go="c2" aria-label="Chapter 2: Nighttime flip">2</button><button data-go="c3" aria-label="Chapter 3: Canopy cooling">3</button><button data-go="c4" aria-label="Chapter 4: Double burden">4</button><button data-go="c5" aria-label="Chapter 5: Hotspots">5</button><button data-go="sandbox" aria-label="Chapter 6: Your ward">6</button></nav>
 <div class="tools">
-  <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span></div>
+  
   <select id="layer-select" aria-label="Map layer"></select>
-  <button id="toggle-3d">2D / 3D</button><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
+  <button id="toggle-3d">2D / 3D</button>
   <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
 </div></div>
 
@@ -281,17 +420,33 @@ body.night .whatif input{accent-color:#F5E9CE}
       container: 'map',
       cooperativeGestures: window.matchMedia('(max-width: 768px)').matches, // one finger scrolls the page
       style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      attributionControl: { compact: true },
       center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
     });
 
     const BOUNDS = [[76.83, 28.40], [77.35, 28.89]];
     let currentLayer = 'day';
-    // Fit the whole city into the space the cards leave free
+    // Zoom until the whole Delhi outline (with tilt and rotation) just fits the map
     function camera(layer) {
-      const m = mq.matches, v = views[layer] || views.day, bearing = m ? 0 : v.bearing;
-      map.setPadding({ top: 0, bottom: 0, right: 0, left: m ? 0 : Math.min(420, innerWidth * 0.45) });
-      const fit = map.cameraForBounds(BOUNDS, { padding: m ? 8 : 24, bearing });
-      return { center: fit.center, zoom: fit.zoom, bearing, pitch: is3D ? (m ? 30 : v.pitch) : 0 };
+      const m = mq.matches, v = views[layer] || views.day, bearing = m ? 0 : v.bearing, pitch = is3D ? (m ? 30 : v.pitch) : 0;
+      const pts = [];
+      const walk = c => typeof c[0] === 'number' ? pts.push(c) : c.forEach(walk);
+      if (wardsGeo) wardsGeo.features.forEach(f => walk(f.geometry.coordinates));
+      else pts.push(BOUNDS[0], BOUNDS[1], [BOUNDS[0][0], BOUNDS[1][1]], [BOUNDS[1][0], BOUNDS[0][1]]);
+      const old = { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() };
+      const w = map.getContainer().clientWidth, h = map.getContainer().clientHeight;
+      const pad = { top: 46, bottom: 14, side: m ? 10 : 20 };
+      let center = [(BOUNDS[0][0] + BOUNDS[1][0]) / 2, (BOUNDS[0][1] + BOUNDS[1][1]) / 2], zoom = 10;
+      for (let i = 0; i < 4; i++) {
+        map.jumpTo({ center, zoom, bearing, pitch });
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+        pts.forEach(c => { const q = map.project(c); x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); });
+        const k = Math.min((w - 2 * pad.side) / (x1 - x0), (h - pad.top - pad.bottom) / (y1 - y0));
+        center = map.unproject([(x0 + x1) / 2, (y0 + y1) / 2 - (pad.top - pad.bottom) / 2 / k]);
+        zoom += Math.log2(k);
+      }
+      map.jumpTo(old);
+      return { center, zoom, bearing, pitch };
     }
 
     // Quiet basemap: paper background, its own labels off, small DM Sans NCR names
@@ -311,6 +466,16 @@ body.night .whatif input{accent-color:#F5E9CE}
       const el = document.createElement('div'); el.className = 'ncr'; el.textContent = name;
       new maplibregl.Marker({ element: el }).setLngLat([x, y]).addTo(map);
     });
+
+    // Show the map credits for a few seconds once the map is in view, then leave only the "i"
+    new IntersectionObserver((es, o) => {
+      if (!es[0].isIntersecting) return;
+      o.disconnect();
+      setTimeout(() => {
+        const el = document.querySelector('.maplibregl-ctrl-attrib');
+        if (el) { el.classList.remove('maplibregl-compact-show'); el.removeAttribute('open'); }
+      }, 4000);
+    }, { threshold: 0.6 }).observe($('map'));
 
     // Controls that work before the data loads
     const hideHint = () => $('hint').classList.add('gone');
@@ -334,10 +499,56 @@ body.night .whatif input{accent-color:#F5E9CE}
     $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
     document.querySelectorAll('.pill[data-btn]').forEach(p => $('layer-select').add(new Option(p.textContent, p.dataset.btn)));
     $('layer-select').onchange = e => applyLayer(e.target.value);
+    // Darken only the basemap; data layers keep their colours
+    let mapIsNight = false;
+    const dayPaint = [];
+    function nightMap() {
+      const on = document.body.classList.contains('night');
+      if (on === mapIsNight || !map.getLayer('h3-ext')) return;
+      mapIsNight = on;
+      if (!on) return dayPaint.splice(0).forEach(([id, k, v]) => map.setPaintProperty(id, k, v));
+      const set = (id, k, v) => { dayPaint.push([id, k, map.getPaintProperty(id, k)]); map.setPaintProperty(id, k, v); };
+      map.getStyle().layers.forEach(l => {
+        if (['h3-ext', 'ward-lines', 'basti-pts', 'hex-lines', 'sel-glow', 'sel-line'].includes(l.id)) return;
+        if (l.type === 'background') set(l.id, 'background-color', '#000000');
+        if (l.type === 'fill') set(l.id, 'fill-color', /water/.test(l.id) ? '#0C141C' : '#070707');
+        if (l.type === 'line') set(l.id, 'line-color', '#6F6A60');
+        if (l.type === 'symbol') { set(l.id, 'text-color', '#F5E9CE'); set(l.id, 'text-halo-color', '#000000'); }
+      });
+    }
+    // Theme colour at blend t (0 = day, 1 = night)
+    const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+    const THEME = ['--paper', '--surface', '--ink', '--slate', '--line', '--accent', '--heat', '--s1', '--s2'];
+    function syncTheme() {
+      // Chapter 2 counts only once its card crosses the reading line
+      const rect = $('c2').querySelector('.card').getBoundingClientRect(), line = innerHeight * (mq.matches ? 0.72 : 0.55);
+      const inside = rect.top < line && rect.bottom > line;
+      $('swipe-wrap').classList.toggle('show', inside);
+      const t = inside && $('c2').classList.contains('active') ? $('swipe-range').value / 100 : 0;
+      const css = document.body.style;
+      document.body.classList.toggle('c2', inside);
+      if (!t) THEME.forEach(k => css.removeProperty(k));
+      else {
+        const paper = mix('#FFFFFF', '#000000', t);
+        // Text cannot fade straight from dark to light (it would vanish mid-way), so it flips while the background is mid-grey
+        const dark = parseInt(paper.slice(1, 3), 16) > 118;
+        const ink = dark ? mix('#450E15', '#000000', Math.min(1, t * 2)) : mix('#FFFFFF', '#F5E9CE', Math.max(0, t * 2 - 1));
+        const w = Math.min(1, Math.min(t, 1 - t) * 5);   // secondary colours merge into ink mid-blend
+        const soft = (day, night) => mix(t < 0.5 ? day : night, ink, w);
+        [paper, mix('#F5E9CE', '#0F0D0B', t), ink, soft('#6B5E62', '#CFC3AD'), mix('#E5DEC9', '#1C1916', t),
+          soft('#432E6F', '#F5E9CE'), soft('#BC2D29', '#F5E9CE'), soft('#432E6F', '#CFC3AD'), soft('#BC2D29', '#F5E9CE')]
+          .forEach((v, i) => css.setProperty(THEME[i], v));
+      }
+      document.body.classList.toggle('night', t > 0 && parseInt(mix('#FFFFFF', '#000000', t).slice(1, 3), 16) <= 118);
+      nightMap();
+    }
+
     function onScroll() {
       // Black page while the Nighttime chapter is in view
-      const n = $('c2').getBoundingClientRect();
-      document.body.classList.toggle('night', n.top < innerHeight * 0.75 && n.bottom > innerHeight * 0.55);
+      syncTheme();
+      document.body.classList.toggle('at-end', document.querySelector('footer').getBoundingClientRect().top < innerHeight - 4);
+      const sb = $('sandbox').getBoundingClientRect();
+      $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
       document.body.classList.toggle('on-cover', scrollY < $('cover').offsetHeight * 0.6);
     }
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
@@ -358,7 +569,9 @@ body.night .whatif input{accent-color:#F5E9CE}
       document.getElementById('leg-min').textContent = minL;
       document.getElementById('leg-max').textContent = maxL;
       $('biv-legend').style.display = showBiv ? 'flex' : 'none';
-      $('leg-bar').style.display = document.querySelector('.leg-labels').style.display = showBiv ? 'none' : '';
+      $('ramp').style.opacity = 1;
+      $('scale-note').textContent = '';
+      $('ramp').style.display = showBiv ? 'none' : '';
     }
 
     function applyLayer(mode) {
@@ -408,35 +621,93 @@ body.night .whatif input{accent-color:#F5E9CE}
         map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['match', ['get', 'lisa_day'], 'HH (Hotspot)', 3400, 'LL (Coldspot)', 1600, 260]);
         setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
       }
+      spotlight();
+    }
+
+    // Runs after a layer is painted; leaves colours alone
+    function spotlight() {
+      if (!map.getLayer('sel-line')) return;
+      const inSandbox = $('sandbox').classList.contains('active');
+      const ward = inSandbox ? $('ward-select').value : '';
+      map.setLayoutProperty('hex-lines', 'visibility', inSandbox ? 'visible' : 'none');
+      ['sel-glow', 'sel-line'].forEach(id => {
+        map.setFilter(id, ['==', ['get', 'WardName'], ward]);
+        map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
+      });
+      map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', ward ? 0.75 : 0.9);
     }
 
     function drawMiniCharts(summary) {
       // 1. Spatial Lag Mini-Chart
       const lagSvg = document.getElementById('lag-svg');
       const items = [
-        { lbl: 'Day OLS R²', val: summary.models.ols_day.r2, c: '#94a3b8' },
-        { lbl: 'Day ML_Lag', val: summary.models.ml_lag_day.pr2, c: '#E07A5F' },
-        { lbl: 'Night OLS R²', val: summary.models.ols_night.r2, c: '#94a3b8' },
-        { lbl: 'Night ML_Lag', val: summary.models.ml_lag_night.pr2, c: '#8AB6A2' }
+        { lbl: 'Day OLS R²', val: summary.models.ols_day.r2, c: 's1' },
+        { lbl: 'Day ML_Lag', val: summary.models.ml_lag_day.pr2, c: 's2' },
+        { lbl: 'Night OLS R²', val: summary.models.ols_night.r2, c: 's1' },
+        { lbl: 'Night ML_Lag', val: summary.models.ml_lag_night.pr2, c: 's2' }
       ];
       lagSvg.innerHTML = items.map((d, i) => `
-        <text x="2" y="${22 + i*24}" fill="#5C5A55" font-size="11">${d.lbl}</text>
-        <rect x="98" y="${11 + i*24}" width="${d.val * 170}" height="13" rx="3" fill="${d.c}"></rect>
-        <text x="${104 + d.val * 170}" y="${22 + i*24}" fill="#1E1E1C" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
+        <text x="2" y="${22 + i*24}" class="t2" font-size="11">${d.lbl}</text>
+        <rect x="98" y="${11 + i*24}" width="${d.val * 170}" height="13" class="${d.c}"></rect>
+        <text x="${104 + d.val * 170}" y="${22 + i*24}" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
       `).join('');
 
       // 2. Lorenz Curve SVG
       const lzSvg = document.getElementById('lorenz-svg');
-      const pts = summary.lorenz_curve.map(p => `${28 + p.cum_pop * 210},${130 - p.cum_heat * 110}`).join(' ');
+      const x = v => 38 + v * 210, y = v => 126 - v * 110;
+      const pts = summary.lorenz_curve.map(p => `${x(p.cum_pop)},${y(p.cum_heat)}`).join(' ');
+      const ticks = [0, 0.5, 1].map(v => `
+        <line class="axis" x1="${x(v)}" y1="126" x2="${x(v)}" y2="130"/><text x="${x(v)}" y="138" font-size="8.5" text-anchor="middle">${v * 100}%</text>
+        <line class="axis" x1="34" y1="${y(v)}" x2="38" y2="${y(v)}"/><text x="32" y="${y(v) + 3}" font-size="8.5" text-anchor="end">${v * 100}%</text>`).join('');
       lzSvg.innerHTML = `
-        <line x1="28" y1="130" x2="238" y2="130" stroke="#E5E2DC"/>
-        <line x1="28" y1="20" x2="28" y2="130" stroke="#E5E2DC"/>
-        <line x1="28" y1="130" x2="238" y2="20" stroke="#64748b" stroke-dasharray="4 3"/>
-        <polyline fill="none" stroke="#E07A5F" stroke-width="2.5" points="${pts}"/>
-        <text x="133" y="146" fill="#94a3b8" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
-        <text x="10" y="75" fill="#94a3b8" font-size="9" transform="rotate(-90 10 75)" text-anchor="middle">Excess Heat</text>
+        <line class="axis" x1="38" y1="126" x2="248" y2="126"/>
+        <line class="axis" x1="38" y1="16" x2="38" y2="126"/>
+        ${ticks}
+        <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
+        <polyline class="curve" points="${pts}"/>
+        <text x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+        <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">Excess Heat</text>
       `;
     }
+
+    // Miniature of each chapter's screen, in laptop or phone layout
+    Promise.all(['./data/delhi_hex.geojson', './data/dusib_bastis.geojson'].map(u => fetch(u).then(r => r.json()))).then(([hex, jj]) => {
+      const third = k => { const v = hex.features.map(f => f.properties[k]).filter(Number.isFinite).sort((a, b) => a - b); return x => x > v[Math.floor(v.length * 2 / 3)] ? 2 : x > v[Math.floor(v.length / 3)] ? 1 : 0; };
+      const heat = third('lst_day_c'), vuln = third('pop_vuln');
+      const ramp = (key, st) => p => {
+        const x = p[key]; let i = 1; while (i < st.length - 1 && x > st[i][0]) i++;
+        const [a, A] = st[i - 1], [b, B] = st[i], t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return '#' + [1, 3, 5].map(j => Math.round(parseInt(A.slice(j, j + 2), 16) * (1 - t) + parseInt(B.slice(j, j + 2), 16) * t).toString(16).padStart(2, '0')).join('');
+      };
+      const day = ramp('lst_day_c', [[37.5, '#FFF3B0'], [40.5, '#FEC44F'], [42.5, '#F46D1B'], [45.5, '#99001C']]);
+      const fills = {
+        'first-chapter': day, sandbox: day,
+        c2: ramp('modis_night_c', [[23, '#2166AC'], [24.8, '#92C5DE'], [25.8, '#F4A582'], [26.8, '#B2182B']]),
+        c3: ramp('ndvi_mean', [[0.08, '#8C510A'], [0.25, '#F6E8A4'], [0.42, '#5AAE61'], [0.55, '#00441B']]),
+        c4: p => [['#e8e8e8', '#e4acac', '#c85a5a'], ['#b0d5df', '#ad9ea5', '#985356'], ['#64acbe', '#627f8c', '#574249']][vuln(p.pop_vuln)][heat(p.lst_day_c)],
+        c5: p => ({ 'HH (Hotspot)': '#D7191C', 'LL (Coldspot)': '#2C7BB6', 'LH (Cool Outlier)': '#ABD9E9', 'HL (Heat Outlier)': '#FDAE61' })[p.lisa_day] || '#D5D8DD'
+      };
+      const rings = f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates[0]] : f.geometry.coordinates.map(p => p[0]);
+      function draw() {
+        // Tight bounds of the Delhi shape, so the canvas has no spare margin
+        let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+        hex.features.forEach(f => rings(f).forEach(ring => ring.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); })));
+        const k = 316 / ((x1 - x0) * 0.878), W = 320, H = Math.ceil((y1 - y0) * k) + 4;
+        Object.entries(fills).forEach(([id, fill]) => {
+          const cv = document.querySelector('.t-' + id), g = cv.getContext('2d');
+          cv.width = W; cv.height = H;   // resizing clears to transparent
+          const xy = ([x, y]) => [2 + (x - x0) * 0.878 * k, 2 + (y1 - y) * k];
+          hex.features.forEach(f => rings(f).forEach(ring => {
+            g.beginPath(); ring.forEach((c, i) => g[i ? 'lineTo' : 'moveTo'](...xy(c)));
+            g.fillStyle = g.strokeStyle = fill(f.properties); g.fill(); g.lineWidth = 0.5; g.stroke();
+          }));
+          g.fillStyle = '#FFD23F';
+          jj.features.forEach(f => { if (f.geometry && f.geometry.type === 'Point') { const [x, y] = xy(f.geometry.coordinates); g.fillRect(x, y, 2, 2); } });
+        });
+      }
+      draw();
+      mq.addEventListener('change', draw);
+    });
 
     map.on('load', async () => {
       const [h3Data, wardsData, summary, bastis] = await Promise.all([
@@ -451,6 +722,7 @@ body.night .whatif input{accent-color:#F5E9CE}
         cuts[k] = [v[Math.floor(v.length / 3)], v[Math.floor(v.length * 2 / 3)]];
       });
       drawMiniCharts(summary);
+      map.jumpTo(camera(currentLayer));
 
       // Populate 252-ward dropdown
       const sel = document.getElementById('ward-select');
@@ -470,14 +742,20 @@ body.night .whatif input{accent-color:#F5E9CE}
         }
       });
       map.addLayer({ id: 'ward-lines', type: 'line', source: 'wards', paint: { 'line-color': 'rgba(30,30,28,0.28)', 'line-width': 0.6 } });
-      map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 2.3, 'circle-color': '#FFD23F', 'circle-opacity': 0.95, 'circle-stroke-color': '#7A5C00', 'circle-stroke-width': 0.5 } });
+      map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 1.7, 'circle-color': '#FFD23F', 'circle-opacity': 0.65, 'circle-stroke-color': '#7A5C00', 'circle-stroke-width': 0.3, 'circle-stroke-opacity': 0.5 } });
+
+      // Sandbox only: hexagon edges plus a thin outline for the chosen ward
+      const hidden = { visibility: 'none' };
+      map.addLayer({ id: 'hex-lines', type: 'line', source: 'h3', layout: hidden, paint: { 'line-color': 'rgba(30,30,28,0.16)', 'line-width': 0.5 } });
+      map.addLayer({ id: 'sel-glow', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#FFF8E7', 'line-width': 6, 'line-blur': 4, 'line-opacity': 0.75 } });
+      map.addLayer({ id: 'sel-line', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#432E6F', 'line-width': 1.4, 'line-opacity': 0.65 } });
 
       map.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => map.moveLayer(l.id));
 
       // Fade basemap roads and boundaries (hexagons cover them inside Delhi) and labels outside Delhi
       const delhi = { type: 'MultiPolygon', coordinates: wardsData.features.flatMap(f => f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) };
       map.getStyle().layers.forEach(l => {
-        if (l.type === 'line' && !['ward-lines'].includes(l.id)) map.setPaintProperty(l.id, 'line-opacity', 0.18);
+        if (l.type === 'line' && !['ward-lines', 'hex-lines', 'sel-glow', 'sel-line'].includes(l.id)) map.setPaintProperty(l.id, 'line-opacity', 0.18);
         if (l.type === 'symbol') map.setPaintProperty(l.id, 'text-opacity', ['case', ['within', delhi], 0.65, 0.2]);
       });
 
@@ -510,14 +788,19 @@ body.night .whatif input{accent-color:#F5E9CE}
           const box = new maplibregl.LngLatBounds();
           const walk = c => typeof c[0] === 'number' ? box.extend(c) : c.forEach(walk);
           walk(f.geometry.coordinates);
-          const m = mq.matches, bearing = map.getBearing(), pitch = is3D ? 30 : 0;
-          const fit = map.cameraForBounds(box, { bearing, padding: m ? { top: 50, bottom: 30, left: 30, right: 30 } : { top: 120, bottom: 80, left: 80, right: 80 } });
-          if (fit) map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom - 0.3, 12.2), bearing, pitch, duration: 1000 });
+          const m = mq.matches, bearing = map.getBearing(), pitch = is3D ? (map.getPitch() || 45) : 0;
+          // Padding scales with the map's size, so phones and desktops both keep context around the ward
+          const c = map.getContainer(), pad = Math.round(Math.min(c.clientWidth, c.clientHeight) * 0.22);
+          const fit = map.cameraForBounds(box, { bearing, padding: { top: pad + 20, bottom: pad, left: pad, right: pad } });
+          if (fit) map.flyTo({ center: fit.center, zoom: Math.min(fit.zoom - 0.4, 11.9), bearing, pitch, duration: 1000 });
         }
         applyCanopyWhatIf();
+        // With the slider at 0, keep whichever layer the reader was viewing
+        if (!Number($('canopy-slider').value)) applyLayer($('layer-select').value || 'day');
+        spotlight();
       };
 
-      // Honest "What If" cooling + high-contrast ward spotlight
+      // Honest "What If" cooling + ward readout
       function applyCanopyWhatIf() {
         const pct = Number(document.getElementById('canopy-slider').value);
         const selectedWard = document.getElementById('ward-select').value;
@@ -546,13 +829,8 @@ body.night .whatif input{accent-color:#F5E9CE}
           37.5, '#FFF3B0', 40.5, '#FEC44F', 42.5, '#F46D1B', 45.5, '#99001C'
         ];
 
-        // Keep full heat colors on selected ward; mute other wards to dark slate
-        const colorExpr = selectedWard
-          ? ['case', ['==', ['get', 'ward_name'], selectedWard], heatRamp, '#DDD9D1']
-          : heatRamp;
-
         map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.90);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-color', colorExpr);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', heatRamp);
         map.setPaintProperty('h3-ext', 'fill-extrusion-height', [
           'interpolate', ['linear'], adjTemp,
           36, 120, 47, 4200
@@ -560,6 +838,7 @@ body.night .whatif input{accent-color:#F5E9CE}
       }
 
        document.getElementById('canopy-slider').oninput = applyCanopyWhatIf;
+      $('canopy-slider').addEventListener('input', spotlight);
 
       // Day / Night Swipe Blend
       $('swipe-range').oninput = (e) => {
@@ -569,11 +848,16 @@ body.night .whatif input{accent-color:#F5E9CE}
           return ['color', 'height'].map(k => map.getPaintProperty('h3-ext', 'fill-extrusion-' + k));
         };
         const day = paint('day'), night = paint('night');
-        if (t < 0.5) applyLayer('day');   // legend follows the dominant side
+        applyLayer(t < 0.5 ? 'day' : 'night');   // legend follows the dominant side
         ['color', 'height'].forEach((k, i) => map.setPaintProperty('h3-ext', 'fill-extrusion-' + k,
           ['interpolate', ['linear'], t, 0, day[i], 1, night[i]]));
         e.target.value = value;
-        $('leg-title').innerHTML = `<strong>${100 - value}% day · ${value}% night</strong>`;
+        if (t > 0 && t < 1) {
+          $('leg-title').innerHTML = `<strong>Day → Night Blend: ${100 - value}% day · ${value}% night</strong>`;
+          $('ramp').style.opacity = 0.4 + 0.6 * Math.abs(2 * t - 1);   // dims as the scales change over
+          $('scale-note').textContent = `${t < 0.5 ? 'Daytime' : 'Nighttime'} scale shown · switches at 50%`;
+        }
+        syncTheme();
       };
 
       // Layer Pills
@@ -581,28 +865,32 @@ body.night .whatif input{accent-color:#F5E9CE}
         btn.onclick = () => applyLayer(btn.dataset.btn);
       });
 
+      nightMap();
+      addEventListener('resize', () => { if (!mq.matches) { map.resize(); map.jumpTo(camera(currentLayer)); } });
+
       // Scrollama-style IntersectionObserver
       const steps = document.querySelectorAll('.step');
       const makeObserver = () => new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            const step = entry.target.closest('.step');
             steps.forEach(s => s.classList.remove('active'));
-            entry.target.classList.add('active');
-            const layer = entry.target.dataset.layer;
+            step.classList.add('active');
+            const layer = step.dataset.layer;
             applyLayer(layer);
-            document.getElementById('swipe-wrap').classList.toggle('show', entry.target.dataset.swipe === 'true');
             currentLayer = layer;
-            document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === entry.target.id));
+            document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === step.id));
+            syncTheme();
             map.flyTo({ ...camera(layer), duration: 1000 });
           }
         });
-      }, { rootMargin: mq.matches ? '-65% 0px -30% 0px' : '-40% 0px -55% 0px' });
+      }, { rootMargin: mq.matches ? '-72% 0px -27% 0px' : '-55% 0px -44% 0px' });
       let obs = makeObserver();
-      steps.forEach(s => obs.observe(s));
+      steps.forEach(s => obs.observe(s.querySelector('.card') || s));
       mq.addEventListener('change', () => {
         obs.disconnect();
         obs = makeObserver();
-        steps.forEach(s => obs.observe(s));
+        steps.forEach(s => obs.observe(s.querySelector('.card') || s));
       });
     });
   </script>
