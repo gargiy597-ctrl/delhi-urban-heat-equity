@@ -358,6 +358,65 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .cover .chapters a,.cover .chapters a:hover{flex:none;width:100%;height:86px;padding:4px}
 .cover .chapters a b{font-size:10px;line-height:1.2;padding:3px 0 0}
 }
+
+/* 1. Soften stark white mini-map cards on cover */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: rgba(255, 250, 240, 0.84);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(120, 95, 70, 0.16);
+}
+
+/* 2. Day/Night slider in its own clean strip below the legend (never over the map) */
+#swipe-wrap {
+  position: static;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+body.c2 #swipe-wrap {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  padding: 6px 14px;
+}
+
+/* 3. Tighten unnecessary white space on mobile */
+@media (max-width: 768px) {
+  .cover {
+    margin-bottom: 20px;
+  }
+  .cover .cover-text {
+    padding: 0.4rem 0 14px;
+  }
+  .step {
+    min-height: auto;
+    padding: 10px 12px 14px;
+  }
+  #story {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+  #story .step {
+    padding-bottom: 16px;
+  }
+  #legend, #legend.open {
+    height: 62px;
+    min-height: 62px;
+    padding: 4px 10px;
+  }
+  footer {
+    padding: 1.25rem 1rem calc(78px + env(safe-area-inset-bottom));
+  }
+}
 </style>
 
 </head>
@@ -367,7 +426,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="cover-text"><p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p></div>
   <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
 </header>
-<div id="map-stage"><div id="map-box"><div id="map"></div><div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div></div>
+<div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div></div>
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
@@ -375,6 +434,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
+  <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
 <div id="hint">Explore the map: drag to move · + / − or Ctrl + scroll to zoom</div><div id="inspector"><span class="close-x" id="insp-close">×</span><div id="insp-body"></div></div></div>
   <main id="story">
     <section id="first-chapter" class="step active" data-layer="day">
@@ -662,33 +722,33 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
       if (mode === 'day') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'lst_day_c'], 37.5, '#FFF3B0', 40.5, '#FEC44F', 42.5, '#F46D1B', 45.5, '#99001C']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200]);
         setLegend('Daytime LST (°C)', 'linear-gradient(90deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)', '37°C', '46°C');
       } else if (mode === 'night') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'modis_night_c'], 23.0, '#2166AC', 24.8, '#92C5DE', 25.8, '#F4A582', 26.8, '#B2182B']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'modis_night_c'], 22.5, 150, 27.5, 4200]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'modis_night_c'], 22.5, 150, 27.5, 4200]);
         setLegend('Nighttime LST (°C)', 'linear-gradient(90deg,#2166AC,#92C5DE,#F4A582,#B2182B)', '23°C', '27°C');
       } else if (mode === 'ndvi') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'ndvi_mean'], 0.08, '#8C510A', 0.25, '#F6E8A4', 0.42, '#5AAE61', 0.55, '#00441B']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'tree_pct'], 0, 100, 60, 3800]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'tree_pct'], 0, 100, 60, 3800]);
         setLegend('Green Cover (NDVI)', 'linear-gradient(90deg,#8C510A,#F6E8A4,#5AAE61,#00441B)', 'Bare', 'Dense');
       } else if (mode === 'built') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'built_pct'], 0, '#F7F4E9', 40, '#FDBE6F', 75, '#E8601C', 95, '#8C0D25']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'built_pct'], 0, 80, 100, 4000]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'built_pct'], 0, 80, 100, 4000]);
         setLegend('Built-Up Share (%)', 'linear-gradient(90deg,#F7F4E9,#FDBE6F,#E8601C,#8C0D25)', '0%', '100%');
       } else if (mode === 'rwi') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'rwi_mean'], -0.2, '#B2182B', 0.7, '#FDDBC7', 1.2, '#92C5DE', 1.7, '#2166AC']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'rwi_mean'], -0.4, 200, 1.8, 3500]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'rwi_mean'], -0.4, 200, 1.8, 3500]);
         setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
       } else if (mode === 'biv') {
         const cls = (k) => ['step', ['get', k], 0, cuts[k][0], 1, cuts[k][1], 2];
         const row = (c) => ['match', cls('lst_day_c'), 0, c[0], 1, c[1], c[2]];
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['match', cls('pop_vuln'), 0, row(['#e8e8e8', '#e4acac', '#c85a5a']), 1, row(['#b0d5df', '#ad9ea5', '#985356']), row(['#64acbe', '#627f8c', '#574249'])]);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
         setLegend('Heat × vulnerable population', '', '', '', true);
       } else if (mode === 'vuln') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, '#FFF7BC', 700, '#FEC44F', 1500, '#E6550D', 2800, '#800026']);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
+        setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
         setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
       } else if (mode === 'lisa') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', [
@@ -697,7 +757,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           'LH (Cool Outlier)', '#ABD9E9', 'HL (Heat Outlier)', '#FDAE61',
           'rgba(148,163,184,0.32)'
         ]);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['match', ['get', 'lisa_day'], 'HH (Hotspot)', 3400, 'LL (Coldspot)', 1600, 260]);
+        setExtrusionHeight( ['match', ['get', 'lisa_day'], 'HH (Hotspot)', 3400, 'LL (Coldspot)', 1600, 260]);
         setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
       }
       spotlight();
@@ -854,7 +914,15 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       });
       document.getElementById('insp-close').onclick = () => document.getElementById('inspector').style.display = 'none';
 
-      // 2D / 3D Toggle
+      // 2D / 3D Toggle (flattens extrusion heights completely in 2D)
+      let lastHeightExpr = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
+
+      const origSetPaint = map.setPaintProperty.bind(map);
+      function setExtrusionHeight(expr) {
+        lastHeightExpr = expr;
+        origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? expr : 0);
+      }
+
       document.getElementById('toggle-3d').onclick = () => {
         is3D = !is3D;
         const b = $('toggle-3d');
@@ -862,7 +930,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         b.classList.toggle('flat', !is3D);
         b.setAttribute('aria-pressed', !is3D);
         b.setAttribute('aria-label', is3D ? 'Switch to 2D view' : 'Switch to 3D view');
-        map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D && !mq.matches ? -12 : 0, duration: 700 });
+        if (map.getLayer('h3-ext')) {
+          origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? lastHeightExpr : 0);
+        }
+        map.easeTo({ pitch: is3D ? (mq.matches ? 30 : 45) : 0, bearing: is3D && !mq.matches ? -12 : 0, duration: 600 });
       };
 
             // Ward Dropdown Jump
@@ -915,7 +986,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
         map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.90);
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', heatRamp);
-        map.setPaintProperty('h3-ext', 'fill-extrusion-height', [
+        setExtrusionHeight( [
           'interpolate', ['linear'], adjTemp,
           36, 120, 47, 4200
         ]);
@@ -933,8 +1004,11 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         };
         const day = paint('day'), night = paint('night');
         applyLayer(t < 0.5 ? 'day' : 'night');   // legend follows the dominant side
-        ['color', 'height'].forEach((k, i) => map.setPaintProperty('h3-ext', 'fill-extrusion-' + k,
-          ['interpolate', ['linear'], t, 0, day[i], 1, night[i]]));
+        ['color', 'height'].forEach((k, i) => {
+          const expr = ['interpolate', ['linear'], t, 0, day[i], 1, night[i]];
+          if (k === 'height') { lastHeightExpr = expr; origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? expr : 0); }
+          else origSetPaint('h3-ext', 'fill-extrusion-color', expr);
+        });
         e.target.value = value;
         if (t > 0 && t < 1) {
           $('leg-title').innerHTML = `<strong>Day → Night Blend: ${100 - value}% day · ${value}% night</strong>`;
