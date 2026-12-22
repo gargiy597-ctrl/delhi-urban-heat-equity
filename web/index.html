@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhi Urban Heat & Climate Justice</title>
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: rgba(18, 24, 31, 0.88);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef2f6;
+      --muted: #9aa7b4;
+      --accent: #f97316;
+      --cool: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    #map {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+    #story {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      pointer-events: none;
+    }
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 6vw;
+      max-width: 680px;
+      pointer-events: auto;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+    }
+    .kpi .val {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #fff;
+    }
+    .kpi .lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .step {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding: 2rem 5vw;
+    }
+    .card {
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem;
+      pointer-events: auto;
+      opacity: 0.45;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .step.active .card {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+    .tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .card p {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: #d6dde6;
+      margin-bottom: 0.85rem;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+      margin-top: 0.65rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .stat-row strong { color: #fff; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn.active, .btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f1419;
+      font-weight: 600;
+    }
+    #legend {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 3;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      min-width: 190px;
+      font-size: 0.78rem;
+    }
+    .grad-bar {
+      height: 10px;
+      border-radius: 4px;
+      margin: 0.45rem 0 0.3rem;
+    }
+    .leg-labels {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+    .maplibregl-popup-content {
+      background: #12181f;
+      color: #eef2f6;
+      border: 1px solid rgba(255,255,255,0.16);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+    }
+    @media (max-width: 768px) {
+      .hero, .step { padding: 1.5rem 4vw; }
+      .card { max-width: 100%; }
+      #legend { bottom: 12px; right: 12px; min-width: 155px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+
+  <div id="legend">
+    <div id="leg-title"><strong>Daytime Surface Temp (°C)</strong></div>
+    <div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #3b82f6, #fde047, #f97316, #b91c1c);"></div>
+    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div>
+  </div>
+
+  <main id="story">
+    <section class="hero">
+      <div class="tag">Spatial Data Science & Climate Justice</div>
+      <h1>Delhi Urban Heat & Climate Justice</h1>
+      <p>
+        Mapping 1,937 H3 resolution-8 hexagons across 252 MCD wards to show how daytime surface heat,
+        nighttime heat retention, wealth, and informal settlements intersect in the capital.
+      </p>
+      <div class="kpis" id="kpi-grid">
+        <div class="kpi"><div class="val">1,937</div><div class="lbl">H3-8 Hexagons</div></div>
+        <div class="kpi"><div class="val">252</div><div class="lbl">MCD Wards</div></div>
+        <div class="kpi"><div class="val">41.59 °C</div><div class="lbl">Avg. Daytime LST</div></div>
+        <div class="kpi"><div class="val">1.97M</div><div class="lbl">Under-5 & 65+ Pop.</div></div>
+      </div>
+    </section>
+
+    <section class="step active" data-layer="day">
+      <div class="card">
+        <div class="tag">Chapter 01 · Daytime Heat</div>
+        <h2>The Surface Heat Trap</h2>
+        <p>
+          By day (Landsat LST, 2022–2026), Delhi's hottest zones are actually the peri-urban and
+          bare-soil fringes to the west and northwest—<strong>Isapur (46.3°C)</strong>,
+          <strong>Chhawala (44.5°C)</strong>, and <strong>Kanjhawala (44.3°C)</strong>.
+        </p>
+        <p>
+          Leafy South Delhi wards like <strong>Green Park (38.0°C)</strong> and <strong>Hauz Khas (38.2°C)</strong>
+          stay roughly 6–8°C cooler during peak afternoon sun.
+        </p>
+        <div class="stat-row"><span>Moran's I (Daytime LST)</span><strong>0.834 (p = 0.001)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="night">
+      <div class="card">
+        <div class="tag">Chapter 02 · The Nighttime Flip</div>
+        <h2>Concrete Doesn't Cool Down</h2>
+        <p>
+          Switch to MODIS nighttime LST and the pattern reverses. Western fringes cool rapidly after sunset
+          (Isapur drops to <strong>23.6°C</strong>), while dense urban cores trap heat overnight.
+        </p>
+        <p>
+          In the spatial lag model, both <strong>built-up density</strong> (p < 0.001) and
+          <strong>JJ basti count</strong> (p = 0.032) turn positively associated with hotter nights.
+        </p>
+        <div class="stat-row"><span>ML_Lag pseudo-R² (Night)</span><strong>0.770 (ρ = 0.643)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="lisa">
+      <div class="card">
+        <div class="tag">Chapter 03 · Spatial Clustering</div>
+        <h2>Statistically Significant Hotspots</h2>
+        <p>
+          Local Moran's I (LISA) isolates <strong>347 High-High hotspot hexagons</strong> where extreme
+          daytime heat reinforces across neighboring cells, versus <strong>413 Low-Low coldspots</strong>.
+        </p>
+        <div class="stat-row"><span>Daytime ML_Lag pseudo-R²</span><strong>0.880 (ρ = 0.797)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="vuln">
+      <div class="card">
+        <div class="tag">Chapter 04 · Interactive Explorer</div>
+        <h2>Switch Layers & Inspect Any Hex</h2>
+        <p>
+          Click any hexagon on the map to inspect its MCD ward, daytime and nighttime temperatures,
+          tree cover, wealth index (RWI), vulnerable population, and DUSIB JJ basti count.
+        </p>
+        <div class="controls">
+          <button class="btn active" data-btn="day">Daytime LST</button>
+          <button class="btn" data-btn="night">Nighttime LST</button>
+          <button class="btn" data-btn="lisa">LISA Clusters</button>
+          <button class="btn" data-btn="vuln">Vulnerable Pop</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: [77.14, 28.64],
+      zoom: 10.1,
+      pitch: 42,
+      bearing: -12,
+      antialias: true
+    });
+
+    const views = {
+      day:   { center: [77.08, 28.63], zoom: 10.3, pitch: 48, bearing: -15 },
+      night: { center: [77.20, 28.61], zoom: 10.7, pitch: 52, bearing: 18 },
+      lisa:  { center: [77.12, 28.64], zoom: 10.2, pitch: 35, bearing: 0 },
+      vuln:  { center: [77.18, 28.63], zoom: 10.5, pitch: 46, bearing: -8 }
+    };
+
+    function applyLayerStyle(mode) {
+      if (!map.getLayer('h3-extrusion')) return;
+      const legTitle = document.getElementById('leg-title');
+      const legBar = document.getElementById('leg-bar');
+      const legMin = document.getElementById('leg-min');
+      const legMax = document.getElementById('leg-max');
+
+      if (mode === 'day') {
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-color', [
+          'interpolate', ['linear'], ['get', 'lst_day_c'],
+          37.5, '#3b82f6', 40.5, '#fde047', 42.5, '#f97316', 45.5, '#b91c1c'
+        ]);
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-height', [
+          'interpolate', ['linear'], ['get', 'lst_day_c'],
+          36, 120, 47, 4200
+        ]);
+        legTitle.innerHTML = '<strong>Daytime Surface Temp (°C)</strong>';
+        legBar.style.background = 'linear-gradient(90deg, #3b82f6, #fde047, #f97316, #b91c1c)';
+        legMin.textContent = '37°C'; legMax.textContent = '46°C';
+      } else if (mode === 'night') {
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-color', [
+          'interpolate', ['linear'], ['get', 'modis_night_c'],
+          23.0, '#1e3a8a', 24.8, '#38bdf8', 25.8, '#fb923c', 26.8, '#dc2626'
+        ]);
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-height', [
+          'interpolate', ['linear'], ['get', 'modis_night_c'],
+          22.5, 150, 27.5, 4200
+        ]);
+        legTitle.innerHTML = '<strong>Nighttime LST (°C)</strong>';
+        legBar.style.background = 'linear-gradient(90deg, #1e3a8a, #38bdf8, #fb923c, #dc2626)';
+        legMin.textContent = '23°C'; legMax.textContent = '27°C';
+      } else if (mode === 'lisa') {
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-color', [
+          'match', ['get', 'lisa_day'],
+          'HH (Hotspot)', '#ef4444',
+          'LL (Coldspot)', '#3b82f6',
+          'LH (Cool Outlier)', '#38bdf8',
+          'HL (Heat Outlier)', '#f59e0b',
+          'rgba(148,163,184,0.35)'
+        ]);
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-height', [
+          'match', ['get', 'lisa_day'],
+          'HH (Hotspot)', 3400,
+          'LL (Coldspot)', 1600,
+          300
+        ]);
+        legTitle.innerHTML = '<strong>LISA Clusters (Day LST)</strong>';
+        legBar.style.background = 'linear-gradient(90deg, #3b82f6 0 40%, #94a3b8 40% 60%, #ef4444 60% 100%)';
+        legMin.textContent = 'LL Coldspot'; legMax.textContent = 'HH Hotspot';
+      } else if (mode === 'vuln') {
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-color', [
+          'interpolate', ['linear'], ['get', 'pop_vuln'],
+          0, '#1e293b', 500, '#a855f7', 1500, '#ec4899', 3000, '#f43f5e'
+        ]);
+        map.setPaintProperty('h3-extrusion', 'fill-extrusion-height', [
+          'interpolate', ['linear'], ['get', 'pop_vuln'],
+          0, 80, 3500, 4800
+        ]);
+        legTitle.innerHTML = '<strong>Vulnerable Pop (U5 + 65+)</strong>';
+        legBar.style.background = 'linear-gradient(90deg, #1e293b, #a855f7, #ec4899, #f43f5e)';
+        legMin.textContent = '0'; legMax.textContent = '3,000+';
+      }
+      document.querySelectorAll('.btn[data-btn]').forEach(b => {
+        b.classList.toggle('active', b.dataset.btn === mode);
+      });
+    }
+
+    map.on('load', async () => {
+      const [h3Data, wardsData] = await Promise.all([
+        fetch('./data/delhi_h3.geojson').then(r => r.json()),
+        fetch('./data/wards_summary.geojson').then(r => r.json())
+      ]);
+
+      map.addSource('h3', { type: 'geojson', data: h3Data });
+      map.addSource('wards', { type: 'geojson', data: wardsData });
+
+      map.addLayer({
+        id: 'h3-extrusion',
+        type: 'fill-extrusion',
+        source: 'h3',
+        paint: {
+          'fill-extrusion-opacity': 0.86,
+          'fill-extrusion-color': [
+            'interpolate', ['linear'], ['get', 'lst_day_c'],
+            37.5, '#3b82f6', 40.5, '#fde047', 42.5, '#f97316', 45.5, '#b91c1c'
+          ],
+          'fill-extrusion-height': [
+            'interpolate', ['linear'], ['get', 'lst_day_c'],
+            36, 120, 47, 4200
+          ]
+        }
+      });
+
+      map.addLayer({
+        id: 'ward-lines',
+        type: 'line',
+        source: 'wards',
+        paint: { 'line-color': 'rgba(255,255,255,0.22)', 'line-width': 0.7 }
+      });
+
+      map.on('click', 'h3-extrusion', (e) => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup()
+          .setLngLat(e.lngLat)
+          .setHTML(`
+            <strong>${p.ward_name}</strong><br/>
+            Day LST: <b>${Number(p.lst_day_c).toFixed(2)} °C</b><br/>
+            Night LST: <b>${Number(p.modis_night_c).toFixed(2)} °C</b><br/>
+            Tree Cover: ${Number(p.tree_pct).toFixed(1)}% · Built: ${Number(p.built_pct).toFixed(1)}%<br/>
+            RWI: ${Number(p.rwi_mean).toFixed(2)} · Bastis: ${p.basti_count}<br/>
+            Vuln. Pop (U5+65+): ${Math.round(p.pop_vuln).toLocaleString()}
+          `)
+          .addTo(map);
+      });
+
+      map.on('mouseenter', 'h3-extrusion', () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', 'h3-extrusion', () => map.getCanvas().style.cursor = '');
+
+      // Scroll-triggered chapter transitions
+      const steps = document.querySelectorAll('.step');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            steps.forEach(s => s.classList.remove('active'));
+            entry.target.classList.add('active');
+            const layer = entry.target.dataset.layer;
+            applyLayerStyle(layer);
+            if (views[layer]) map.flyTo({ ...views[layer], duration: 1300 });
+          }
+        });
+      }, { threshold: 0.55 });
+      steps.forEach(s => obs.observe(s));
+
+      document.querySelectorAll('.btn[data-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.btn;
+          applyLayerStyle(mode);
+          map.flyTo({ ...views[mode], duration: 900 });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

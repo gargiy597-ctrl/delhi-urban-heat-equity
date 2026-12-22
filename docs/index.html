@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhi Urban Heat & Climate Justice</title>
+  <meta property="og:title" content="Delhi Urban Heat & Climate Justice" />
+  <meta property="og:description" content="3D spatial econometrics & climate justice atlas across 1,937 H3-8 hexagons and 252 MCD wards in Delhi." />
+  <meta property="og:type" content="website" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c1116;
+      --panel: rgba(14, 20, 27, 0.90);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #eef2f6;
+      --muted: #9aa7b4;
+      --accent: #f97316;
+      --cool: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* Top Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 1.4rem;
+      background: rgba(12, 17, 22, 0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    header .brand { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.02em; }
+    header .nav-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .hdr-btn {
+      background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text);
+      padding: 0.38rem 0.75rem; border-radius: 6px; font-size: 0.78rem; text-decoration: none; cursor: pointer;
+    }
+    .hdr-btn:hover, .hdr-btn.primary { background: var(--accent); border-color: var(--accent); color: #0c1116; font-weight: 600; }
+
+    /* Fixed Map Stage */
+    #map-stage { position: fixed; inset: 0; z-index: 0; }
+    #map { width: 100%; height: 100%; }
+
+    /* Swipe Slider Bar (visible when active) */
+    #swipe-wrap {
+      display: none; position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%);
+      z-index: 15; background: var(--panel); border: 1px solid var(--border);
+      padding: 0.55rem 0.9rem; border-radius: 999px; align-items: center; gap: 0.75rem; font-size: 0.76rem;
+      backdrop-filter: blur(10px);
+    }
+    #swipe-wrap.show { display: flex; }
+    #swipe-range { width: 180px; accent-color: var(--accent); }
+
+    /* Scrollytelling Column */
+    #story { position: relative; z-index: 5; width: 100%; pointer-events: none; padding-top: 56px; }
+    .hero { min-height: 92vh; display: flex; flex-direction: column; justify-content: center; padding: 4rem 5vw; max-width: 600px; pointer-events: auto; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 4.8vw, 4rem); line-height: 1.04; margin-bottom: 1rem; }
+    .hero p { font-size: 1rem; line-height: 1.65; color: var(--muted); margin-bottom: 1.25rem; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    .kpi { background: var(--panel); border: 1px solid var(--border); padding: 0.8rem 0.95rem; border-radius: 10px; backdrop-filter: blur(10px); }
+    .kpi .v { font-size: 1.35rem; font-weight: 600; color: #fff; }
+    .kpi .l { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .step { min-height: 88vh; display: flex; align-items: center; padding: 2rem 4vw; }
+    .card {
+      max-width: 410px; background: var(--panel); border: 1px solid var(--border);
+      backdrop-filter: blur(12px); border-radius: 14px; padding: 1.4rem 1.5rem;
+      pointer-events: auto; opacity: 0.4; transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .step.active .card { opacity: 1; transform: translateY(-4px); }
+    .tag { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 0.45rem; }
+    .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; line-height: 1.15; margin-bottom: 0.65rem; }
+    .card p { font-size: 0.89rem; line-height: 1.6; color: #d5dce4; margin-bottom: 0.75rem; }
+    .stat-row { display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.55rem; margin-top: 0.55rem; font-size: 0.81rem; color: var(--muted); }
+    .stat-row strong { color: #fff; }
+
+    /* Inline Charts & Accordion */
+    .chart-box { margin-top: 0.75rem; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem; }
+    .chart-title { font-size: 0.73rem; color: var(--muted); margin-bottom: 0.35rem; font-weight: 600; }
+    details.caveats { margin-top: 0.75rem; border-top: 1px solid var(--border); padding-top: 0.55rem; font-size: 0.8rem; color: #cbd5e1; }
+    details.caveats summary { cursor: pointer; color: var(--accent); font-weight: 600; margin-bottom: 0.35rem; }
+    details.caveats ul { padding-left: 1.1rem; line-height: 1.5; }
+
+    /* Sandbox Controls */
+    .sandbox-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+    .pill {
+      background: rgba(255,255,255,0.07); border: 1px solid var(--border); color: var(--text);
+      padding: 0.36rem 0.65rem; border-radius: 999px; font-size: 0.75rem; cursor: pointer;
+    }
+    .pill.active, .pill:hover { background: var(--accent); border-color: var(--accent); color: #0c1116; font-weight: 600; }
+    select.ward-sel {
+      width: 100%; background: #161f29; color: var(--text); border: 1px solid var(--border);
+      padding: 0.48rem 0.6rem; border-radius: 7px; font-size: 0.82rem; margin: 0.4rem 0 0.7rem;
+    }
+    .whatif { background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 8px; padding: 0.65rem; margin-top: 0.5rem; }
+    .whatif input { width: 100%; accent-color: #22c55e; margin: 0.35rem 0; }
+    .whatif .res { font-size: 0.8rem; color: #bbf7d0; }
+
+    /* Floating Legend & Inspector */
+    #legend {
+      position: fixed; bottom: 20px; right: 20px; z-index: 12;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px);
+      padding: 0.75rem 0.9rem; border-radius: 10px; width: 205px; font-size: 0.74rem;
+    }
+    .grad-bar { height: 9px; border-radius: 4px; margin: 0.4rem 0 0.25rem; }
+    .leg-labels { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.69rem; }
+    .biv-wrap { display: none; margin-top: 0.5rem; text-align: center; }
+    .biv-grid { display: grid; grid-template-columns: repeat(3, 18px); gap: 2px; justify-content: center; transform: rotate(45deg); margin: 14px auto; width: 58px; }
+    .biv-grid span { width: 18px; height: 18px; display: block; border-radius: 2px; }
+
+    #inspector {
+      display: none; position: fixed; top: 68px; right: 20px; z-index: 15;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(12px);
+      padding: 0.85rem 1rem; border-radius: 10px; width: 245px; font-size: 0.8rem; line-height: 1.5;
+    }
+    #inspector .close-x { float: right; cursor: pointer; color: var(--muted); font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .hero, .step { padding: 1.25rem 4vw; }
+      .card { max-width: 100%; }
+      #legend { bottom: 10px; right: 10px; width: 170px; }
+      #inspector { left: 10px; right: 10px; width: auto; top: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Delhi Urban Heat & Climate Justice</div>
+    <div class="nav-actions">
+      <button class="hdr-btn" id="toggle-3d">2D / 3D</button>
+      <a class="hdr-btn" href="#sandbox">Sandbox</a>
+      <a class="hdr-btn primary" href="./brief.pdf" target="_blank">Brief (PDF)</a>
+    </div>
+  </header>
+
+  <div id="map-stage"><div id="map"></div></div>
+
+  <div id="swipe-wrap">
+    <span>Day LST</span>
+    <input type="range" id="swipe-range" min="0" max="100" value="50" />
+    <span>Night LST</span>
+  </div>
+
+  <div id="inspector">
+    <span class="close-x" id="insp-close">×</span>
+    <div id="insp-body"></div>
+  </div>
+
+  <div id="legend">
+    <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
+    <div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #3b82f6, #fde047, #f97316, #b91c1c);"></div>
+    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div>
+    <div class="biv-wrap" id="biv-legend">
+      <div class="biv-grid">
+        <span style="background:#e8e8e8"></span><span style="background:#ace4e4"></span><span style="background:#5ac8c8"></span>
+        <span style="background:#dfb0d6"></span><span style="background:#a5add3"></span><span style="background:#5698b9"></span>
+        <span style="background:#be64ac"></span><span style="background:#8c62aa"></span><span style="background:#3b4994"></span>
+      </div>
+      <div style="font-size:0.66rem; color:var(--muted);">Heat × Vulnerability (3×3)</div>
+    </div>
+  </div>
+
+  <main id="story">
+    <section class="hero">
+      <div class="tag">Spatial Econometrics · 2022–2026</div>
+      <h1>Delhi Urban Heat & Climate Justice</h1>
+      <p>
+        An interactive 3D atlas across 1,937 H3 resolution-8 hexagons and 252 MCD wards exploring how
+        daytime surface heat, nighttime retention, canopy cover, wealth, and JJ bastis intersect.
+      </p>
+      <div class="kpis">
+        <div class="kpi"><div class="v">1,937</div><div class="l">H3-8 Hexagons</div></div>
+        <div class="kpi"><div class="v">252</div><div class="l">MCD Wards</div></div>
+        <div class="kpi"><div class="v">41.59 °C</div><div class="l">Avg. Daytime LST</div></div>
+        <div class="kpi"><div class="v">536</div><div class="l">DUSIB JJ Bastis</div></div>
+      </div>
+    </section>
+
+    <section class="step active" data-layer="day">
+      <div class="card">
+        <div class="tag">Chapter 01 · Structural Heat Island</div>
+        <h2>The Daytime Surface Trap</h2>
+        <p>
+          Pre-monsoon Landsat LST (2022–2026, 30 m) reveals that Delhi's hottest daytime surfaces sit on the
+          peri-urban west and northwest—<strong>Isapur (46.3°C)</strong>, <strong>Chhawala (44.5°C)</strong>,
+          and <strong>Kanjhawala (44.3°C)</strong>—where bare soil and sparse canopy bake under direct sun.
+        </p>
+        <div class="stat-row"><span>Global Moran's I (Day LST)</span><strong>0.834 (p = 0.001)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="night" data-swipe="true">
+      <div class="card">
+        <div class="tag">Chapter 02 · Day vs. Night Retention</div>
+        <h2>The Nighttime Flip</h2>
+        <p>
+          Use the <strong>Day / Night slider</strong> at the bottom to blend between daytime Landsat and
+          nighttime MODIS LST (1 km). Western fringes cool rapidly after sunset, while dense concrete
+          neighbourhoods hold heat overnight.
+        </p>
+        <div class="stat-row"><span>Built-Up β (Night ML_Lag)</span><strong>+0.0118 (p < 0.001)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="ndvi">
+      <div class="card">
+        <div class="tag">Chapter 03 · Green Cover Cooling</div>
+        <h2>Canopy Cuts the Peak</h2>
+        <p>
+          Leafy wards like <strong>Green Park (38.0°C)</strong> and <strong>Hauz Khas (38.2°C)</strong> stay
+          6–8°C cooler by day than bare-soil fringes. Higher NDVI and tree cover remain strong cooling levers
+          even after controlling for neighbouring hexagons.
+        </p>
+        <div class="chart-box">
+          <div class="chart-title">Spatial Lag (ML_Lag) Spillover — Day vs. Night</div>
+          <svg id="lag-svg" viewBox="0 0 320 110" width="100%"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="biv">
+      <div class="card">
+        <div class="tag">Chapter 04 · Wealth & Basti Exposure</div>
+        <h2>Double Burden & Inequality</h2>
+        <p>
+          Comparing cumulative vulnerable population (<code>u5</code> + <code>65+</code>) against excess daytime
+          heat produces a nearly diagonal Lorenz curve—largely because the agricultural fringe heats up fastest
+          by day while bastis face elevated <strong>nighttime</strong> heat retention (<em>p</em> = 0.032).
+        </p>
+        <div class="chart-box">
+          <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
+          <svg id="lorenz-svg" viewBox="0 0 260 150" width="100%"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-layer="lisa">
+      <div class="card">
+        <div class="tag">Chapter 05 · Spatial Hotspots</div>
+        <h2>LISA Cluster Regimes</h2>
+        <p>
+          Local Moran's I identifies <strong>347 High-High hotspot hexagons</strong> where heat clusters reinforce
+          across neighbouring cells, versus <strong>413 Low-Low coldspots</strong> along vegetated ridges and corridors.
+        </p>
+        <div class="stat-row"><span>ML_Lag pseudo-R² (Day)</span><strong>0.880 (ρ = 0.797)</strong></div>
+      </div>
+    </section>
+
+    <section class="step" id="sandbox" data-layer="day">
+      <div class="card">
+        <div class="tag">Chapter 06 · Policy & Free-Roam Sandbox</div>
+        <h2>Explore Your Ward</h2>
+        <p>Switch layers, jump to any of the 252 MCD wards, or simulate adding tree canopy below.</p>
+        <div class="sandbox-grid">
+          <button class="pill active" data-btn="day">Day LST</button>
+          <button class="pill" data-btn="night">Night LST</button>
+          <button class="pill" data-btn="ndvi">NDVI / Green</button>
+          <button class="pill" data-btn="built">Built-Up %</button>
+          <button class="pill" data-btn="rwi">Wealth (RWI)</button>
+          <button class="pill" data-btn="vuln">Vuln. Pop</button>
+          <button class="pill" data-btn="lisa">LISA Clusters</button>
+        </div>
+        <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
+        <div class="whatif">
+          <div style="font-size:0.75rem; font-weight:600; color:#86efac;">"What If" Tree-Canopy Slider</div>
+          <input type="range" id="canopy-slider" min="0" max="25" value="0" />
+          <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
+        </div>
+        <details class="caveats">
+          <summary>Where This Breaks (Methods & Limitations)</summary>
+          <ul>
+            <li><strong>Surface vs. air temp:</strong> LST measures skin temperature of roofs/soil, not shaded 2 m air temperature.</li>
+            <li><strong>Scale mismatch:</strong> Landsat is 30 m; MODIS night is 1 km (edge hexes median-filled).</li>
+            <li><strong>RWI coverage:</strong> Meta RWI uses nearest-point matching across 324 Delhi points.</li>
+            <li><strong>DUSIB bastis:</strong> 536 of 675 bastis had extractable coordinates in the 2022 PDF.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let is3D = true;
+    let wardsGeo = null;
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
+    });
+
+    const views = {
+      day:   { center: [77.08, 28.63], zoom: 10.2, pitch: 46, bearing: -14 },
+      night: { center: [77.20, 28.61], zoom: 10.6, pitch: 50, bearing: 16 },
+      ndvi:  { center: [77.18, 28.56], zoom: 10.5, pitch: 42, bearing: -6 },
+      biv:   { center: [77.15, 28.64], zoom: 10.2, pitch: 38, bearing: 0 },
+      lisa:  { center: [77.12, 28.64], zoom: 10.2, pitch: 34, bearing: 0 }
+    };
+
+    function setLegend(title, grad, minL, maxL, showBiv = false) {
+      document.getElementById('leg-title').innerHTML = `<strong>${title}</strong>`;
+      document.getElementById('leg-bar').style.background = grad;
+      document.getElementById('leg-min').textContent = minL;
+      document.getElementById('leg-max').textContent = maxL;
+      document.getElementById('biv-legend').style.display = showBiv ? 'block' : 'none';
+    }
+
+    function applyLayer(mode) {
+      if (!map.getLayer('h3-ext')) return;
+      document.querySelectorAll('.pill[data-btn]').forEach(p => p.classList.toggle('active', p.dataset.btn === mode));
+
+      if (mode === 'day') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'lst_day_c'], 37.5, '#3b82f6', 40.5, '#fde047', 42.5, '#f97316', 45.5, '#b91c1c']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200]);
+        setLegend('Daytime LST (°C)', 'linear-gradient(90deg,#3b82f6,#fde047,#f97316,#b91c1c)', '37°C', '46°C');
+      } else if (mode === 'night') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'modis_night_c'], 23.0, '#1e3a8a', 24.8, '#38bdf8', 25.8, '#fb923c', 26.8, '#dc2626']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'modis_night_c'], 22.5, 150, 27.5, 4200]);
+        setLegend('Nighttime LST (°C)', 'linear-gradient(90deg,#1e3a8a,#38bdf8,#fb923c,#dc2626)', '23°C', '27°C');
+      } else if (mode === 'ndvi') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'ndvi_mean'], 0.08, '#92400e', 0.25, '#fde047', 0.42, '#22c55e', 0.55, '#14532d']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'tree_pct'], 0, 100, 60, 3800]);
+        setLegend('Green Cover (NDVI)', 'linear-gradient(90deg,#92400e,#fde047,#22c55e,#14532d)', 'Bare', 'Dense');
+      } else if (mode === 'built') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'built_pct'], 0, '#1e293b', 40, '#94a3b8', 75, '#f59e0b', 95, '#ef4444']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'built_pct'], 0, 80, 100, 4000]);
+        setLegend('Built-Up Share (%)', 'linear-gradient(90deg,#1e293b,#94a3b8,#f59e0b,#ef4444)', '0%', '100%');
+      } else if (mode === 'rwi') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'rwi_mean'], -0.2, '#7c2d12', 0.7, '#eab308', 1.2, '#22c55e', 1.7, '#0ea5e9']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'rwi_mean'], -0.4, 200, 1.8, 3500]);
+        setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#7c2d12,#eab308,#22c55e,#0ea5e9)', 'Lower', 'Higher');
+      } else if (mode === 'vuln' || mode === 'biv') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, '#3b4994', 700, '#8c62aa', 1500, '#be64ac', 2800, '#f43f5e']);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
+        setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#3b4994,#8c62aa,#be64ac,#f43f5e)', '0', '3,000+', mode === 'biv');
+      } else if (mode === 'lisa') {
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', [
+          'match', ['get', 'lisa_day'],
+          'HH (Hotspot)', '#ef4444', 'LL (Coldspot)', '#3b82f6',
+          'LH (Cool Outlier)', '#38bdf8', 'HL (Heat Outlier)', '#f59e0b',
+          'rgba(148,163,184,0.32)'
+        ]);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', ['match', ['get', 'lisa_day'], 'HH (Hotspot)', 3400, 'LL (Coldspot)', 1600, 260]);
+        setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#3b82f6 0 40%,#94a3b8 40% 60%,#ef4444 60% 100%)', 'LL Cool', 'HH Hot');
+      }
+    }
+
+    function drawMiniCharts(summary) {
+      // 1. Spatial Lag Mini-Chart
+      const lagSvg = document.getElementById('lag-svg');
+      const items = [
+        { lbl: 'Day OLS R²', val: summary.models.ols_day.r2, c: '#94a3b8' },
+        { lbl: 'Day ML_Lag', val: summary.models.ml_lag_day.pr2, c: '#f97316' },
+        { lbl: 'Night OLS R²', val: summary.models.ols_night.r2, c: '#94a3b8' },
+        { lbl: 'Night ML_Lag', val: summary.models.ml_lag_night.pr2, c: '#38bdf8' }
+      ];
+      lagSvg.innerHTML = items.map((d, i) => `
+        <text x="2" y="${22 + i*24}" fill="#cbd5e1" font-size="11">${d.lbl}</text>
+        <rect x="98" y="${11 + i*24}" width="${d.val * 170}" height="13" rx="3" fill="${d.c}"></rect>
+        <text x="${104 + d.val * 170}" y="${22 + i*24}" fill="#fff" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
+      `).join('');
+
+      // 2. Lorenz Curve SVG
+      const lzSvg = document.getElementById('lorenz-svg');
+      const pts = summary.lorenz_curve.map(p => `${28 + p.cum_pop * 210},${130 - p.cum_heat * 110}`).join(' ');
+      lzSvg.innerHTML = `
+        <line x1="28" y1="130" x2="238" y2="130" stroke="rgba(255,255,255,0.25)"/>
+        <line x1="28" y1="20" x2="28" y2="130" stroke="rgba(255,255,255,0.25)"/>
+        <line x1="28" y1="130" x2="238" y2="20" stroke="#64748b" stroke-dasharray="4 3"/>
+        <polyline fill="none" stroke="#f97316" stroke-width="2.5" points="${pts}"/>
+        <text x="133" y="146" fill="#94a3b8" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+        <text x="10" y="75" fill="#94a3b8" font-size="9" transform="rotate(-90 10 75)" text-anchor="middle">Excess Heat</text>
+      `;
+    }
+
+    map.on('load', async () => {
+      const [h3Data, wardsData, summary, bastis] = await Promise.all([
+        fetch('./data/delhi_hex.geojson').then(r => r.json()),
+        fetch('./data/wards_delhi.geojson').then(r => r.json()),
+        fetch('./data/summary.json').then(r => r.json()),
+        fetch('./data/dusib_bastis.geojson').then(r => r.json())
+      ]);
+      wardsGeo = wardsData;
+      drawMiniCharts(summary);
+
+      // Populate 252-ward dropdown
+      const sel = document.getElementById('ward-select');
+      const names = [...new Set(wardsData.features.map(f => f.properties.WardName).filter(Boolean))].sort();
+      names.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n; sel.appendChild(o); });
+
+      map.addSource('h3', { type: 'geojson', data: h3Data });
+      map.addSource('wards', { type: 'geojson', data: wardsData });
+      map.addSource('bastis', { type: 'geojson', data: bastis });
+
+      map.addLayer({
+        id: 'h3-ext', type: 'fill-extrusion', source: 'h3',
+        paint: {
+          'fill-extrusion-opacity': 0.85,
+          'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'lst_day_c'], 37.5, '#3b82f6', 40.5, '#fde047', 42.5, '#f97316', 45.5, '#b91c1c'],
+          'fill-extrusion-height': ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200]
+        }
+      });
+      map.addLayer({ id: 'ward-lines', type: 'line', source: 'wards', paint: { 'line-color': 'rgba(255,255,255,0.2)', 'line-width': 0.6 } });
+      map.addLayer({ id: 'basti-pts', type: 'circle', source: 'bastis', paint: { 'circle-radius': 2.3, 'circle-color': '#facc15', 'circle-opacity': 0.7 } });
+
+      // Click Inspector Drawer
+      map.on('click', 'h3-ext', (e) => {
+        const p = e.features[0].properties;
+        document.getElementById('insp-body').innerHTML = `
+          <strong style="font-size:0.92rem;color:#fff;">${p.ward_name}</strong><br/>
+          Day LST: <b>${Number(p.lst_day_c).toFixed(2)} °C</b><br/>
+          Night LST: <b>${Number(p.modis_night_c).toFixed(2)} °C</b><br/>
+          NDVI: ${Number(p.ndvi_mean).toFixed(3)} · Tree: ${Number(p.tree_pct).toFixed(1)}%<br/>
+          Built-Up: ${Number(p.built_pct).toFixed(1)}% · RWI: ${Number(p.rwi_mean).toFixed(2)}<br/>
+          Vuln. Pop: ${Math.round(p.pop_vuln).toLocaleString()} · Bastis: ${p.basti_count}<br/>
+          LISA (Day): ${p.lisa_day}
+        `;
+        document.getElementById('inspector').style.display = 'block';
+      });
+      document.getElementById('insp-close').onclick = () => document.getElementById('inspector').style.display = 'none';
+
+      // 2D / 3D Toggle
+      document.getElementById('toggle-3d').onclick = () => {
+        is3D = !is3D;
+        map.easeTo({ pitch: is3D ? 45 : 0, bearing: is3D ? -12 : 0, duration: 700 });
+      };
+
+            // Ward Dropdown Jump
+      sel.onchange = () => {
+        const f = wardsGeo.features.find(ft => ft.properties.WardName === sel.value);
+        if (f) {
+          const p = f.properties;
+          map.flyTo({ center: [(p.xmin + p.xmax) / 2, (p.ymin + p.ymax) / 2], zoom: 12.2, duration: 1000 });
+        }
+        applyCanopyWhatIf();
+      };
+
+      // Honest "What If" cooling + high-contrast ward spotlight
+      function applyCanopyWhatIf() {
+        const pct = Number(document.getElementById('canopy-slider').value);
+        const selectedWard = document.getElementById('ward-select').value;
+        const cool = (pct * 0.0045) + (pct * 0.003 * 6.4349);
+
+        if (!map.getLayer('h3-ext')) return;
+
+        // Live Before -> After readout
+        let readout = `Add <strong>+${pct}%</strong> tree canopy citywide → est. <strong>−${cool.toFixed(2)} °C</strong> daytime cooling`;
+        if (selectedWard && typeof wardsGeo !== 'undefined') {
+          const wf = wardsGeo.features.find(ft => ft.properties.WardName === selectedWard);
+          if (wf && wf.properties.lst_day_c != null) {
+            const before = Number(wf.properties.lst_day_c);
+            const after = before - cool;
+            readout = `<strong>${selectedWard}</strong>: ${before.toFixed(2)} °C → <strong>${after.toFixed(2)} °C</strong> (−${cool.toFixed(2)} °C)`;
+          }
+        }
+        document.getElementById('canopy-res').innerHTML = readout;
+
+        const adjTemp = selectedWard
+          ? ['case', ['==', ['get', 'ward_name'], selectedWard], ['-', ['get', 'lst_day_c'], cool], ['get', 'lst_day_c']]
+          : ['-', ['get', 'lst_day_c'], cool];
+
+        const heatRamp = [
+          'interpolate', ['linear'], adjTemp,
+          37.5, '#3b82f6', 40.5, '#fde047', 42.5, '#f97316', 45.5, '#b91c1c'
+        ];
+
+        // Keep full heat colors on selected ward; mute other wards to dark slate
+        const colorExpr = selectedWard
+          ? ['case', ['==', ['get', 'ward_name'], selectedWard], heatRamp, '#334155']
+          : heatRamp;
+
+        map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.90);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-color', colorExpr);
+        map.setPaintProperty('h3-ext', 'fill-extrusion-height', [
+          'interpolate', ['linear'], adjTemp,
+          36, 120, 47, 4200
+        ]);
+      }
+
+       document.getElementById('canopy-slider').oninput = applyCanopyWhatIf;
+
+      // Day / Night Swipe Blend
+      document.getElementById('swipe-range').oninput = (e) => {
+        applyLayer(Number(e.target.value) > 50 ? 'night' : 'day');
+      };
+
+      // Layer Pills
+      document.querySelectorAll('.pill[data-btn]').forEach(btn => {
+        btn.onclick = () => applyLayer(btn.dataset.btn);
+      });
+
+      // Scrollama-style IntersectionObserver
+      const steps = document.querySelectorAll('.step');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            steps.forEach(s => s.classList.remove('active'));
+            entry.target.classList.add('active');
+            const layer = entry.target.dataset.layer;
+            applyLayer(layer);
+            document.getElementById('swipe-wrap').classList.toggle('show', entry.target.dataset.swipe === 'true');
+            if (views[layer]) map.flyTo({ ...views[layer], pitch: is3D ? views[layer].pitch : 0, duration: 1200 });
+          }
+        });
+      }, { threshold: 0.5 });
+      steps.forEach(s => obs.observe(s));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+{
+  "n_hex": 1937,
+  "n_wards": 252,
+  "total_bastis": 536,
+  "total_vuln_pop": 1967577,
+  "avg_lst_day_c": 41.59,
+  "avg_modis_night_c": 25.32,
+  "morans_i": {
+    "lst_day_c": {
+      "I": 0.8339,
+      "p_sim": 0.001
+    },
+    "modis_night_c": {
+      "I": 0.7832,
+      "p_sim": 0.001
+    },
+    "rwi_mean": {
+      "I": 0.6979,
+      "p_sim": 0.001
+    }
+  },
+  "lisa_day_counts": {
+    "Not Significant": 1172,
+    "LL (Coldspot)": 413,
+    "HH (Hotspot)": 347,
+    "LH (Cool Outlier)": 4,
+    "HL (Heat Outlier)": 1
+  },
+  "models": {
+    "ols_day": {
+      "vars": [
+        "const",
+        "ndvi_mean",
+        "tree_pct",
+        "built_pct",
+        "rwi_mean",
+        "basti_count"
+      ],
+      "betas": {
+        "const": 48.716,
+        "ndvi_mean": -19.5797,
+        "tree_pct": -0.0082,
+        "built_pct": -0.0382,
+        "rwi_mean": 0.4917,
+        "basti_count": -0.0118
+      },
+      "p_values": {
+        "const": 0.0,
+        "ndvi_mean": 0.0,
+        "tree_pct": 0.0121,
+        "built_pct": 0.0,
+        "rwi_mean": 0.0002,
+        "basti_count": 0.7895
+      },
+      "r2": 0.5633
+    },
+    "ml_lag_day": {
+      "vars": [
+        "const",
+        "ndvi_mean",
+        "tree_pct",
+        "built_pct",
+        "rwi_mean",
+        "basti_count"
+      ],
+      "betas": {
+        "const": 10.7477,
+        "ndvi_mean": -6.4349,
+        "tree_pct": -0.0045,
+        "built_pct": -0.0079,
+        "rwi_mean": 0.0069,
+        "basti_count": 0.0298
+      },
+      "p_values": {
+        "const": 0.0,
+        "ndvi_mean": 0.0,
+        "tree_pct": 0.0106,
+        "built_pct": 0.0,
+        "rwi_mean": 0.919,
+        "basti_count": 0.2002
+      },
+      "pr2": 0.8795,
+      "rho": 0.7974
+    },
+    "ols_night": {
+      "vars": [
+        "const",
+        "ndvi_mean",
+        "tree_pct",
+        "built_pct",
+        "rwi_mean",
+        "basti_count"
+      ],
+      "betas": {
+        "const": 22.8889,
+        "ndvi_mean": 0.8993,
+        "tree_pct": 0.0194,
+        "built_pct": 0.0307,
+        "rwi_mean": 0.4982,
+        "basti_count": 0.1077
+      },
+      "p_values": {
+        "const": 0.0,
+        "ndvi_mean": 0.0478,
+        "tree_pct": 0.0,
+        "built_pct": 0.0,
+        "rwi_mean": 0.0,
+        "basti_count": 0.0
+      },
+      "r2": 0.6272
+    },
+    "ml_lag_night": {
+      "vars": [
+        "const",
+        "ndvi_mean",
+        "tree_pct",
+        "built_pct",
+        "rwi_mean",
+        "basti_count"
+      ],
+      "betas": {
+        "const": 8.1479,
+        "ndvi_mean": 0.2616,
+        "tree_pct": 0.0066,
+        "built_pct": 0.0118,
+        "rwi_mean": 0.1931,
+        "basti_count": 0.0427
+      },
+      "p_values": {
+        "const": 0.0,
+        "ndvi_mean": 0.4632,
+        "tree_pct": 0.0,
+        "built_pct": 0.0,
+        "rwi_mean": 0.0011,
+        "basti_count": 0.032
+      },
+      "pr2": 0.7704,
+      "rho": 0.6428
+    }
+  },
+  "lorenz_curve": [
+    {
+      "cum_pop": 0.0,
+      "cum_heat": 0.0
+    },
+    {
+      "cum_pop": 0.009,
+      "cum_heat": 0.008
+    },
+    {
+      "cum_pop": 0.015,
+      "cum_heat": 0.015
+    },
+    {
+      "cum_pop": 0.03,
+      "cum_heat": 0.029
+    },
+    {
+      "cum_pop": 0.052,
+      "cum_heat": 0.052
+    },
+    {
+      "cum_pop": 0.077,
+      "cum_heat": 0.078
+    },
+    {
+      "cum_pop": 0.124,
+      "cum_heat": 0.126
+    },
+    {
+      "cum_pop": 0.149,
+      "cum_heat": 0.15
+    },
+    {
+      "cum_pop": 0.173,
+      "cum_heat": 0.175
+    },
+    {
+      "cum_pop": 0.21,
+      "cum_heat": 0.214
+    },
+    {
+      "cum_pop": 0.255,
+      "cum_heat": 0.259
+    },
+    {
+      "cum_pop": 0.314,
+      "cum_heat": 0.321
+    },
+    {
+      "cum_pop": 0.397,
+      "cum_heat": 0.403
+    },
+    {
+      "cum_pop": 0.462,
+      "cum_heat": 0.463
+    },
+    {
+      "cum_pop": 0.54,
+      "cum_heat": 0.536
+    },
+    {
+      "cum_pop": 0.612,
+      "cum_heat": 0.605
+    },
+    {
+      "cum_pop": 0.686,
+      "cum_heat": 0.673
+    },
+    {
+      "cum_pop": 0.755,
+      "cum_heat": 0.744
+    },
+    {
+      "cum_pop": 0.822,
+      "cum_heat": 0.811
+    },
+    {
+      "cum_pop": 0.91,
+      "cum_heat": 0.905
+    },
+    {
+      "cum_pop": 1.0,
+      "cum_heat": 1.0
+    }
+  ],
+  "top_10_hottest_wards": [
+    {
+      "ward_name": "ISAPUR",
+      "lst_day_c": 46.29,
+      "modis_night_c": 23.63,
+      "rwi_mean": 0.7,
+      "basti_count": 0,
+      "pop_vuln": 12775.9
+    },
+    {
+      "ward_name": "CHHAWALA",
+      "lst_day_c": 44.46,
+      "modis_night_c": 23.87,
+      "rwi_mean": 0.89,
+      "basti_count": 0,
+      "pop_vuln": 10786.2
+    },
+    {
+      "ward_name": "KANJHAWALA",
+      "lst_day_c": 44.26,
+      "modis_night_c": 23.88,
+      "rwi_mean": 0.74,
+      "basti_count": 0,
+      "pop_vuln": 10118.4
+    },
+    {
+      "ward_name": "NAJAFGARH",
+      "lst_day_c": 43.94,
+      "modis_night_c": 24.68,
+      "rwi_mean": 1.0,
+      "basti_count": 0,
+      "pop_vuln": 10619.9
+    },
+    {
+      "ward_name": "NANGLOI",
+      "lst_day_c": 43.88,
+      "modis_night_c": 24.59,
+      "rwi_mean": 0.97,
+      "basti_count": 0,
+      "pop_vuln": 13965.0
+    },
+    {
+      "ward_name": "AZADPUR",
+      "lst_day_c": 43.5,
+      "modis_night_c": 26.53,
+      "rwi_mean": 1.01,
+      "basti_count": 1,
+      "pop_vuln": 2719.9
+    },
+    {
+      "ward_name": "DICHAON KALAN",
+      "lst_day_c": 43.44,
+      "modis_night_c": 24.82,
+      "rwi_mean": 1.02,
+      "basti_count": 0,
+      "pop_vuln": 10602.5
+    },
+    {
+      "ward_name": "NANGAL THAKRAN",
+      "lst_day_c": 43.3,
+      "modis_night_c": 23.37,
+      "rwi_mean": 0.73,
+      "basti_count": 0,
+      "pop_vuln": 8271.2
+    },
+    {
+      "ward_name": "MAHIPALPUR",
+      "lst_day_c": 43.18,
+      "modis_night_c": 26.14,
+      "rwi_mean": 0.95,
+      "basti_count": 4,
+      "pop_vuln": 18501.4
+    },
+    {
+      "ward_name": "MUNDKA",
+      "lst_day_c": 43.01,
+      "modis_night_c": 24.75,
+      "rwi_mean": 1.04,
+      "basti_count": 0,
+      "pop_vuln": 18230.8
+    }
+  ],
+  "top_10_coolest_wards": [
+    {
+      "ward_name": "PATPAR GANJ",
+      "lst_day_c": 37.89,
+      "modis_night_c": 25.39,
+      "rwi_mean": 0.5,
+      "basti_count": 0,
+      "pop_vuln": 10497.7
+    },
+    {
+      "ward_name": "GREEN PARK",
+      "lst_day_c": 37.98,
+      "modis_night_c": 26.15,
+      "rwi_mean": 1.5,
+      "basti_count": 0,
+      "pop_vuln": 8201.6
+    },
+    {
+      "ward_name": "BRAHAM PURI",
+      "lst_day_c": 38.18,
+      "modis_night_c": 25.45,
+      "rwi_mean": 0.92,
+      "basti_count": 0,
+      "pop_vuln": 2405.7
+    },
+    {
+      "ward_name": "HAUZ KHAS",
+      "lst_day_c": 38.24,
+      "modis_night_c": 26.55,
+      "rwi_mean": 1.31,
+      "basti_count": 0,
+      "pop_vuln": 8087.1
+    },
+    {
+      "ward_name": "LADO SARAI",
+      "lst_day_c": 38.31,
+      "modis_night_c": 25.76,
+      "rwi_mean": 1.07,
+      "basti_count": 1,
+      "pop_vuln": 11846.2
+    },
+    {
+      "ward_name": "NEW ASHOK NAGAR",
+      "lst_day_c": 38.39,
+      "modis_night_c": 26.08,
+      "rwi_mean": 0.61,
+      "basti_count": 0,
+      "pop_vuln": 854.9
+    },
+    {
+      "ward_name": "CHIRAG DELHI",
+      "lst_day_c": 38.44,
+      "modis_night_c": 26.48,
+      "rwi_mean": 1.05,
+      "basti_count": 5,
+      "pop_vuln": 12304.6
+    },
+    {
+      "ward_name": "SABAPUR",
+      "lst_day_c": 38.59,
+      "modis_night_c": 25.08,
+      "rwi_mean": 0.51,
+      "basti_count": 1,
+      "pop_vuln": 5409.5
+    },
+    {
+      "ward_name": "BHAJANPURA",
+      "lst_day_c": 38.6,
+      "modis_night_c": 26.2,
+      "rwi_mean": 0.75,
+      "basti_count": 0,
+      "pop_vuln": 5011.0
+    },
+    {
+      "ward_name": "JHARODA",
+      "lst_day_c": 38.63,
+      "modis_night_c": 24.93,
+      "rwi_mean": 0.75,
+      "basti_count": 0,
+      "pop_vuln": 12183.5
+    }
+  ]
+}
