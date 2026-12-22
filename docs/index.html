@@ -1824,6 +1824,87 @@ body.c2 #c2 .card {
     padding: 8px 10px !important;
   }
 }
+
+/* === v17 Fix Night Slider Shift, Eliminate Scroll Lag & Slightly Dark Grey Mini-Maps === */
+
+/* 1. Reset left/right/transform on #swipe-wrap so it spans full width centered cleanly */
+#swipe-wrap,
+body.c2 #swipe-wrap {
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  transform: none !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 10px 16px 8px !important;
+  background: #0F0D0B !important;
+  border-top: 1px solid rgba(245, 233, 206, 0.14) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px 10px !important;
+  z-index: 6 !important;
+}
+body.c2:not(.night) #swipe-wrap {
+  background: #F5E9CE !important;
+  border-top-color: rgba(69, 14, 21, 0.12) !important;
+}
+body:not(.c2) #swipe-wrap {
+  display: none !important;
+}
+
+/* 2. Remove heavy backdrop-filter blur on chapter cards (huge mobile scroll-lag fix!) */
+#first-chapter .card,
+.step .card,
+.step.active .card,
+body.night .step .card,
+body.night .step.active .card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  will-change: auto !important;
+}
+.step .card {
+  background: rgba(245, 233, 206, 0.62) !important;
+}
+.step.active .card,
+#first-chapter.active .card {
+  background: rgba(232, 213, 174, 0.94) !important;
+}
+body.night .step .card {
+  background: rgba(15, 13, 11, 0.72) !important;
+}
+body.night .step.active .card {
+  background: rgba(10, 8, 7, 0.94) !important;
+}
+
+/* Remove backdrop-filter on hero-copy and legend too for smoother mobile scrolling */
+.cover .hero-copy {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#map-box #legend,
+#map-box #legend.open {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(255, 252, 245, 0.92) !important;
+}
+body.night #map-box #legend,
+body.night #map-box #legend.open {
+  background: rgba(12, 10, 9, 0.92) !important;
+}
+
+/* 3. Slightly dark grey mini-map cards (clean art-gallery matte feel, no white glare, no blur) */
+.cover .chapters a,
+.cover .chapters a:hover {
+  background: #524D47 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
+  padding: 5px !important;
+}
 </style>
 
 </head>
