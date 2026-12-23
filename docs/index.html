@@ -1742,6 +1742,12 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
 .ward-suggestions button{display:block;width:100%;text-align:left;white-space:normal;border:0;border-radius:0;background:var(--paper);color:var(--ink)}
 .ward-suggestions button:hover,.ward-suggestions button:focus-visible{color:var(--accent);text-decoration:underline}
 body.night .ward-suggestions button:hover,body.night .ward-suggestions button:focus-visible{color:var(--ink)}
+/* Stat values never wrap */
+.stat-row{align-items:baseline}
+.stat-row>span{flex:1 1 auto;min-width:0}
+.stat-row>strong{flex:0 0 auto;white-space:nowrap;text-align:right}
+.card p.stat-note,.sandbox-note{font-size:.72rem;line-height:1.4;color:var(--slate);opacity:.85;margin:.2rem 0 .5rem}
+@media (max-width:600px){.step .card .stat-row{font-size:.77rem;gap:.6rem;letter-spacing:-.005em}}
 </style>
 
 </head>
@@ -1752,7 +1758,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <div class="art"><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
     <div class="hero-copy">
       <h1>Who Feels Delhi’s Heat?</h1>
-      <p>Mapping daytime surface heat, warm nights, tree cover, and vulnerable neighbourhoods across 252 MCD wards (2022–2026). Average daytime surface temperature: 41.59 °C.</p>
+      <p>Mapping daytime surface heat, warm nights, tree cover, and vulnerable neighbourhoods across 252 MCD wards (2022–2026).</p>
     </div>
     <a class="scroll-cue" href="#first-chapter" aria-label="Scroll down to begin">Scroll ↓</a>
   </div>
@@ -1770,7 +1776,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
     <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div></div>
-    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more children U5 &amp; adults 65+<br>→ hotter by day<br>thirds across 1,937 cells</div></div>
+    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more children U5 &amp; adults 65+<br><span id="biv-x-label">→ hotter by day</span><br>thirds across 1,937 cells</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
@@ -1794,7 +1800,8 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           <strong>Chhawala (44.5 °C)</strong>, and <strong>Kanjhawala (44.3 °C)</strong>—where open soil and
           thin canopy take full sun.
         </p>
-        <div class="stat-row"><span>Spatial clustering (Moran's I, Day LST)</span><strong>0.834 (p = 0.001)</strong></div>
+        <div class="stat-row"><span>Spatial clustering (Moran's I, Day LST)</span><strong>0.834</strong></div>
+        <p class="stat-note">p = 0.001</p>
       </div>
     </section>
 
@@ -1805,7 +1812,8 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           Use the <strong>Day / Night slider</strong> to compare daytime Landsat with nighttime MODIS (1 km).
           Bare-soil fringes cool faster after dusk, while dense built-up areas hold heat longer.
         </p>
-        <div class="stat-row"><span>Built-up share effect (Night ML_Lag β)</span><strong>+0.0118 (p &lt; 0.001)</strong></div>
+        <div class="stat-row"><span>Built-up share effect (Night ML_Lag β)</span><strong>+0.0118</strong></div>
+        <p class="stat-note">p &lt; 0.001</p>
       </div>
     </section>
 
@@ -1834,6 +1842,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C; 291 vs. 1,646 cells).
           Baselines: 38.87 °C by day, 23.05 °C by night.
         </p>
+        <p class="stat-note">Here “vulnerable” means age only: children under 5 and adults 65+, in the two-colour map and the Lorenz curve. DUSIB JJ bastis are shown separately as yellow markers and compared in the nighttime gap figures above.</p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
           <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
@@ -1851,7 +1860,8 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         <p>
           LISA identifies <strong>347 High-High hotspot cells</strong> and <strong>413 Low-Low coldspots</strong>.
         </p>
-        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880 (ρ = 0.797 in day ML_Lag)</strong></div>
+        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880</strong></div>
+        <p class="stat-note">ρ = 0.797 in day ML_Lag</p>
         <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not directly comparable to OLS R². ρ measures neighbouring-cell spillover in the daytime model.</p>
       </div>
     </section>
@@ -1866,12 +1876,13 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           <button class="pill" data-btn="ndvi">Green cover (NDVI)</button>
           <button class="pill" data-btn="built">Built-up %</button>
           <button class="pill" data-btn="rwi">Wealth (RWI)</button>
-          <button class="pill" data-btn="vuln">U5 &amp; 65+ pop</button>
+          <button class="pill" data-btn="vuln">Young &amp; elderly pop (U5 &amp; 65+)</button>
           <button class="pill" data-btn="lisa">Hotspots (LISA)</button>
         </div>
         <input type="search" id="ward-search" class="ward-sel" placeholder="Search ward..." aria-label="Search MCD ward" autocomplete="off" />
         <div id="ward-suggestions" class="ward-suggestions" role="listbox" hidden></div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
+        <p class="sandbox-note">The young &amp; elderly layer counts residents under 5 and 65+. It is age-based only: JJ basti status (yellow markers) and relative wealth (RWI layer) are separate and not combined into it.</p>
         <div class="whatif">
           <div style="font-size:0.75rem; font-weight:600;">Estimated Effect of Adding Tree Canopy</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
@@ -1902,6 +1913,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     let is3D = true;
     let wardsGeo = null;
     const cuts = {};
+    let bivNight = false;
     const mq = window.matchMedia('(max-width: 768px)');
     const $ = id => document.getElementById(id);
     const syncSliderFill = (el) => {
@@ -2139,7 +2151,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         } else if (mode === 'biv') {
           setLegend('Heat × vulnerable population', '', '', '', true);
         } else if (mode === 'vuln') {
-          setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
+          setLegend('Young & elderly (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
         } else if (mode === 'lisa') {
           setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
         }
@@ -2170,14 +2182,14 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
       } else if (mode === 'biv') {
         const cls = (k) => ['step', ['get', k], 0, cuts[k][0], 1, cuts[k][1], 2];
-        const row = (c) => ['match', cls('lst_day_c'), 0, c[0], 1, c[1], c[2]];
+        const row = (c) => ['match', cls(bivNight ? 'modis_night_c' : 'lst_day_c'), 0, c[0], 1, c[1], c[2]];
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['match', cls('pop_vuln'), 0, row(['#e8e8e8', '#e4acac', '#c85a5a']), 1, row(['#b0d5df', '#ad9ea5', '#985356']), row(['#64acbe', '#627f8c', '#574249'])]);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
         setLegend('Heat × vulnerable population', '', '', '', true);
       } else if (mode === 'vuln') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, '#FFF7BC', 700, '#FEC44F', 1500, '#E6550D', 2800, '#800026']);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
-        setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
+        setLegend('Young & elderly (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
       } else if (mode === 'lisa') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', [
           'match', ['get', 'lisa_day'],
@@ -2234,6 +2246,9 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         const night = mode === 'night' && hasNight;
         $('lz-day').setAttribute('aria-pressed', String(!night));
         nightBtn.setAttribute('aria-pressed', String(night));
+        bivNight = night;
+        $('biv-x-label').textContent = night ? '→ hotter at night' : '→ hotter by day';
+        if (currentLayer === 'biv') applyLayer('biv');
         const curve = night ? summary.lorenz_curve_night : summary.lorenz_curve;
         const base = night ? summary.lorenz_baseline_night_c : summary.lorenz_baseline_day_c;
         const above = base != null && Number.isFinite(Number(base)) ? ` above ${Number(base).toFixed(1)} °C` : '';
@@ -2248,7 +2263,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           ${ticks}
           <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
           <polyline class="curve" points="${pts}"/>
-          <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+          <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative U5 &amp; 65+ Pop</text>
           <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">${night ? 'Excess Night Heat' : 'Excess Day Heat'}</text>
         `;
       };
@@ -2304,7 +2319,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         fetch('./data/dusib_bastis.geojson').then(r => r.json())
       ]);
       wardsGeo = wardsData;
-      ['lst_day_c', 'pop_vuln'].forEach(k => {
+      ['lst_day_c', 'modis_night_c', 'pop_vuln'].forEach(k => {
         const v = h3Data.features.map(f => f.properties[k]).filter(Number.isFinite).sort((a, b) => a - b);
         cuts[k] = [v[Math.floor(v.length / 3)], v[Math.floor(v.length * 2 / 3)]];
       });
