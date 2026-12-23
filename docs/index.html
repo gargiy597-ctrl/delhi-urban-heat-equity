@@ -1748,6 +1748,12 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
 .stat-row>strong{flex:0 0 auto;white-space:nowrap;text-align:right}
 .card p.stat-note,.sandbox-note{font-size:.72rem;line-height:1.4;color:var(--slate);opacity:.85;margin:.2rem 0 .5rem}
 @media (max-width:600px){.step .card .stat-row{font-size:.77rem;gap:.6rem;letter-spacing:-.005em}}
+/* Legend wraps instead of clipping */
+html body #legend{display:flex !important;flex-wrap:wrap !important;align-items:center;justify-content:space-between;gap:6px 12px !important;height:auto !important;max-height:none !important;overflow:visible !important}
+html body #legend>#leg-title{flex:1 1 auto;min-width:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+html body #legend #biv-legend{flex-wrap:wrap;justify-content:center;gap:6px 12px;flex:1 0 100%;order:2;min-width:0;white-space:normal}
+html body #legend .biv-grid{flex:none}
+html body #legend #biv-legend>div:last-child{min-width:0}
 </style>
 
 </head>
@@ -1776,7 +1782,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
     <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div></div>
-    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more children U5 &amp; adults 65+<br><span id="biv-x-label">→ hotter by day</span><br>thirds across 1,937 cells</div></div>
+    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more U5 &amp; 65+<br><span id="biv-x-label">→ hotter by day</span><br>thirds across 1,937 cells</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
@@ -1842,7 +1848,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C; 291 vs. 1,646 cells).
           Baselines: 38.87 °C by day, 23.05 °C by night.
         </p>
-        <p class="stat-note">Here “vulnerable” means age only: children under 5 and adults 65+, in the two-colour map and the Lorenz curve. DUSIB JJ bastis are shown separately as yellow markers and compared in the nighttime gap figures above.</p>
+        <p class="stat-note">Age-based only (under 5 &amp; 65+); JJ bastis are plotted separately.</p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
           <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
@@ -1862,7 +1868,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         </p>
         <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880</strong></div>
         <p class="stat-note">ρ = 0.797 in day ML_Lag</p>
-        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not directly comparable to OLS R². ρ measures neighbouring-cell spillover in the daytime model.</p>
+        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² isn’t directly comparable to OLS R².</p>
       </div>
     </section>
 
@@ -1882,7 +1888,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         <input type="search" id="ward-search" class="ward-sel" placeholder="Search ward..." aria-label="Search MCD ward" autocomplete="off" />
         <div id="ward-suggestions" class="ward-suggestions" role="listbox" hidden></div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
-        <p class="sandbox-note">The young &amp; elderly layer counts residents under 5 and 65+. It is age-based only: JJ basti status (yellow markers) and relative wealth (RWI layer) are separate and not combined into it.</p>
+        <p class="sandbox-note">Under-5 &amp; 65+ count/share only—bastis and wealth (RWI) are separate layers.</p>
         <div class="whatif">
           <div style="font-size:0.75rem; font-weight:600;">Estimated Effect of Adding Tree Canopy</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
@@ -2149,7 +2155,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         } else if (mode === 'rwi') {
           setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
         } else if (mode === 'biv') {
-          setLegend('Heat × vulnerable population', '', '', '', true);
+          setLegend('Heat × Age (U5 &amp; 65+)', '', '', '', true);
         } else if (mode === 'vuln') {
           setLegend('Young & elderly (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
         } else if (mode === 'lisa') {
@@ -2185,7 +2191,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         const row = (c) => ['match', cls(bivNight ? 'modis_night_c' : 'lst_day_c'), 0, c[0], 1, c[1], c[2]];
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['match', cls('pop_vuln'), 0, row(['#e8e8e8', '#e4acac', '#c85a5a']), 1, row(['#b0d5df', '#ad9ea5', '#985356']), row(['#64acbe', '#627f8c', '#574249'])]);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
-        setLegend('Heat × vulnerable population', '', '', '', true);
+        setLegend('Heat × Age (U5 &amp; 65+)', '', '', '', true);
       } else if (mode === 'vuln') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, '#FFF7BC', 700, '#FEC44F', 1500, '#E6550D', 2800, '#800026']);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
