@@ -2050,16 +2050,16 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         b.type = 'button';
         b.setAttribute('role', 'option');
         b.textContent = n;
-        b.onclick = () => { $('ward-search').blur(); chooseWard(n); };  // close the phone keyboard
+        b.onclick = () => { $('ward-search').value = n; $('ward-search').blur(); chooseWard(n); };  // close the phone keyboard
         box.appendChild(b);
       });
       box.hidden = !box.childElementCount;
     };
     $('ward-search').addEventListener('input', suggestWards);
     $('ward-search').addEventListener('search', suggestWards);
-    // Keep the search box in step with picks made here or in the dropdown
+    // Dropdown picks stay in the dropdown; resetting it also empties the search box
     $('ward-select').addEventListener('change', () => {
-      $('ward-search').value = $('ward-select').value;
+      if (!$('ward-select').value) $('ward-search').value = '';
       $('ward-suggestions').hidden = true;
     });
 
