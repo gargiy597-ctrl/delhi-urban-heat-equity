@@ -2653,7 +2653,7 @@ input[type="range"]:active,
     right: auto !important;
     bottom: auto !important;
     transform: none !important;
-    animation: none !important;
+    animation: desktopScrollBounce 1.8s ease-in-out infinite !important;
     align-self: center !important;
     margin: 0.35rem auto 0.25rem !important;
     padding: 0.25rem 0.5rem !important;
@@ -2720,6 +2720,96 @@ input[type="range"]:active,
   header.cover .hero-copy p {
     background: none !important;
     text-shadow: 0 1px 10px rgba(255, 250, 240, 0.92) !important;
+  }
+}
+
+@keyframes desktopScrollBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+@keyframes mobileScrollBounce {
+  0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
+  50% { transform: translate(-50%, 6px); opacity: 1; }
+}
+@media (max-width: 768px) {
+  .scroll-cue {
+    animation: mobileScrollBounce 1.8s ease-in-out infinite !important;
+  }
+}
+
+@media (min-width: 769px) {
+  header.cover {
+    min-height: 100dvh !important;
+    padding-top: 0 !important;
+    justify-content: flex-start !important;
+  }
+  header.cover .hero {
+    min-height: 360px !important;
+  }
+  header.cover .hero-copy {
+    top: 34px !important;
+    bottom: auto !important;
+    left: 48px !important;
+    right: 48px !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  header.cover .hero-copy h1,
+  header.cover .hero-copy p {
+    background: none !important;
+    text-shadow: 0 1px 12px rgba(255, 250, 240, 0.92) !important;
+  }
+  header.cover .chapters {
+    margin-top: -12px !important;
+    padding: 0.25rem 0 0.7rem !important;
+  }
+  header.cover .art-credit {
+    margin-bottom: 0.45rem !important;
+  }
+
+  /* Tighten vertical spacing between chapters and let muted artwork run behind */
+  #story {
+    margin-top: calc(var(--dock) - 96dvh) !important;
+    padding-bottom: 16px !important;
+    background: transparent !important;
+  }
+  .step {
+    min-height: 76dvh !important;
+    padding: 0.85rem 14px !important;
+  }
+  #sandbox.step {
+    min-height: auto !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* Consistent button spacing across #zoom and #dock controls */
+  #zoom {
+    gap: 8px !important;
+  }
+  #map-box #dock {
+    top: auto !important;
+    bottom: 66px !important;
+  }
+  #map-box #dock .tools {
+    gap: 8px !important;
+  }
+
+  /* Prevent footer from covering the legend/map at the very end */
+  #map-stage {
+    z-index: 6 !important;
+  }
+  footer {
+    position: relative !important;
+    z-index: 20 !important;
+    margin-top: 24px !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+  }
+  body.night footer {
+    background: rgba(15, 13, 11, 0.94) !important;
   }
 }
 </style>
@@ -3018,6 +3108,8 @@ input[type="range"]:active,
           .forEach((v, i) => css.setProperty(THEME[i], v));
       }
       document.body.classList.toggle('night', t > 0 && parseInt(mix('#FFFFFF', '#000000', t).slice(1, 3), 16) <= 118);
+      sel.addEventListener('input', () => { syncWardOutline(); });
+      map.on('idle', () => { if (sel && sel.value) syncWardOutline(); });
       nightMap();
     }
 
@@ -3389,6 +3481,7 @@ input[type="range"]:active,
         syncWardOutline();
         requestAnimationFrame(syncWardOutline);
         map.once('moveend', syncWardOutline);
+        try { map.triggerRepaint(); } catch (_) {}
       };
 
       // Honest "What If" cooling + ward readout
