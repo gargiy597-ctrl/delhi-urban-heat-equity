@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Delhi Urban Heat & Climate Justice</title>
   <meta property="og:title" content="Delhi Urban Heat & Climate Justice" />
-  <meta property="og:description" content="3D spatial econometrics & climate justice atlas across 1,937 H3-8 hexagons and 252 MCD wards in Delhi." />
+  <meta name="description" content="An interactive map of daytime and nighttime heat, tree cover, and heat vulnerability across 1,937 grid cells and 252 MCD wards in Delhi (2022–2026)." />
+  <meta property="og:description" content="An interactive map of daytime and nighttime heat, tree cover, and heat vulnerability across 1,937 grid cells and 252 MCD wards in Delhi (2022–2026)." />
   <meta property="og:type" content="website" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
@@ -1737,6 +1738,10 @@ body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000
 .step .card .stat-row strong{color:var(--heat) !important;opacity:1}
 .step:not(.active) .card .stat-row strong{color:rgba(188,45,41,.55) !important}
 body.night .step .card .stat-row strong{color:#FFFFFF !important}
+.ward-suggestions{max-height:180px;overflow-y:auto;margin-bottom:6px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.ward-suggestions button{display:block;width:100%;text-align:left;white-space:normal;border:0;border-radius:0;background:var(--paper);color:var(--ink)}
+.ward-suggestions button:hover,.ward-suggestions button:focus-visible{color:var(--accent);text-decoration:underline}
+body.night .ward-suggestions button:hover,body.night .ward-suggestions button:focus-visible{color:var(--ink)}
 </style>
 
 </head>
@@ -1746,12 +1751,12 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
   <div class="hero">
     <div class="art"><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
     <div class="hero-copy">
-      <h1>Delhi Urban Heat &amp; Climate Justice</h1>
-      <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p>
+      <h1>Who Feels Delhi’s Heat?</h1>
+      <p>Mapping daytime surface heat, warm nights, tree cover, and vulnerable neighbourhoods across 252 MCD wards (2022–2026). Average daytime surface temperature: 41.59 °C.</p>
     </div>
     <a class="scroll-cue" href="#first-chapter" aria-label="Scroll down to begin">Scroll ↓</a>
   </div>
-  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Daytime trap</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Nighttime flip</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>Canopy cooling</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Double burden</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Hotspots</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Your ward</b></a></nav>
+  <nav class="chapters" aria-label="Chapters"><a href="#first-chapter"><canvas class="thumb t-first-chapter" aria-hidden="true"></canvas><b>Where it heats up</b></a><a href="#c2"><canvas class="thumb t-c2" aria-hidden="true"></canvas><b>Where it stays warm</b></a><a href="#c3"><canvas class="thumb t-c3" aria-hidden="true"></canvas><b>What cools it down</b></a><a href="#c4"><canvas class="thumb t-c4" aria-hidden="true"></canvas><b>Who bears the brunt</b></a><a href="#c5"><canvas class="thumb t-c5" aria-hidden="true"></canvas><b>Where heat clusters</b></a><a href="#sandbox"><canvas class="thumb t-sandbox" aria-hidden="true"></canvas><b>Look up your ward</b></a></nav>
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
 <div id="dock">
@@ -1765,7 +1770,7 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
     <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div></div>
-    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
+    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more children U5 &amp; adults 65+<br>→ hotter by day<br>thirds across 1,937 cells</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
@@ -1782,38 +1787,38 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
   <main id="story">
     <section id="first-chapter" class="step active" data-layer="day">
       <div class="card">
-        <h2>The Daytime Surface Trap</h2>
+        <h2>By Day, the Outer Edges Heat Up First</h2>
         <p>
-          Pre-monsoon Landsat LST (2022–2026, 30 m) reveals that Delhi's hottest daytime surfaces sit on the
-          peri-urban west and northwest—<strong>Isapur (46.3°C)</strong>, <strong>Chhawala (44.5°C)</strong>,
-          and <strong>Kanjhawala (44.3°C)</strong>—where bare soil and sparse canopy bake under direct sun.
+          Between 2022 and 2026, pre-monsoon Landsat readings (30 m) show Delhi's highest daytime surface
+          temperatures on the western and northwestern fringes—<strong>Isapur (46.3 °C)</strong>,
+          <strong>Chhawala (44.5 °C)</strong>, and <strong>Kanjhawala (44.3 °C)</strong>—where open soil and
+          thin canopy take full sun.
         </p>
-        <div class="stat-row"><span>Global Moran's I (Day LST)</span><strong>0.834 (p = 0.001)</strong></div>
+        <div class="stat-row"><span>Spatial clustering (Moran's I, Day LST)</span><strong>0.834 (p = 0.001)</strong></div>
       </div>
     </section>
 
     <section id="c2" class="step" data-layer="night" data-swipe="true">
       <div class="card">
-        <h2>The Nighttime Flip</h2>
+        <h2>After Sunset, the Map Flips</h2>
         <p>
-          Use the <strong>Day / Night slider</strong> to blend between daytime Landsat and
-          nighttime MODIS LST (1 km). Western fringes cool rapidly after sunset, while dense concrete
-          neighbourhoods hold heat overnight.
+          Use the <strong>Day / Night slider</strong> to compare daytime Landsat with nighttime MODIS (1 km).
+          Bare-soil fringes cool faster after dusk, while dense built-up areas hold heat longer.
         </p>
-        <div class="stat-row"><span>Built-Up β (Night ML_Lag)</span><strong>+0.0118 (p < 0.001)</strong></div>
+        <div class="stat-row"><span>Built-up share effect (Night ML_Lag β)</span><strong>+0.0118 (p &lt; 0.001)</strong></div>
       </div>
     </section>
 
     <section id="c3" class="step" data-layer="ndvi">
       <div class="card">
-        <h2>Canopy Cuts the Peak</h2>
+        <h2>Trees Lower the Daytime Peak</h2>
         <p>
-          Leafy wards like <strong>Green Park (38.0°C)</strong> and <strong>Hauz Khas (38.2°C)</strong> stay
-          6–8°C cooler by day than bare-soil fringes. Higher NDVI and tree cover remain strong cooling levers
-          even after controlling for neighbouring hexagons.
+          Greener wards like <strong>Green Park (38.0 °C)</strong> and <strong>Hauz Khas (38.2 °C)</strong>
+          run cooler by day than bare fringes; vegetation and canopy stay linked to lower LST after
+          accounting for neighbours.
         </p>
         <div class="chart-box">
-          <div class="chart-title">Spatial Lag (ML_Lag) Spillover — Day vs. Night</div>
+          <div class="chart-title">Model Fit &amp; Neighbouring-Cell Spillover (Day vs. Night)</div>
           <svg id="lag-svg" viewBox="0 0 320 110" width="100%"></svg>
           <p class="lag-note" id="lag-note"></p>
         </div>
@@ -1822,13 +1827,12 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
 
     <section id="c4" class="step" data-layer="biv">
       <div class="card">
-        <h2>Double Burden & Inequality</h2>
+        <h2>At Night, Heat Hits Informal Settlements Harder</h2>
         <p>
-          Comparing cumulative vulnerable population (<code>u5</code> + <code>65+</code>) against excess daytime
-          heat (dark hexagons on the map are in the top third on both) produces a nearly diagonal Lorenz curve, largely because the agricultural fringe heats up fastest by day.
-          At night the gap is clear: hexagons with JJ bastis are <strong>+1.45 °C</strong> warmer on average
-          (median +1.18 °C; Cohen's d = 1.08; ward-clustered 95% CI 0.99 to 1.83 °C; 291 vs. 1,646 hexagons).
-          Excess heat is measured above the 10th-percentile baseline: 38.87 °C by day, 23.05 °C by night.
+          Daytime excess heat looks flatter across vulnerable groups because peri-urban edges drive daytime
+          peaks. At night, JJ basti cells average <strong>+1.45 °C</strong> warmer (median +1.18 °C;
+          Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C; 291 vs. 1,646 cells).
+          Baselines: 38.87 °C by day, 23.05 °C by night.
         </p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
@@ -1843,53 +1847,54 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
 
     <section id="c5" class="step" data-layer="lisa">
       <div class="card">
-        <h2>LISA Cluster Regimes</h2>
+        <h2>Heat Doesn’t Stop at Ward Boundaries</h2>
         <p>
-          Local Moran's I identifies <strong>347 High-High hotspot hexagons</strong> where heat clusters reinforce
-          across neighbouring cells, versus <strong>413 Low-Low coldspots</strong> along vegetated ridges and corridors.
+          LISA identifies <strong>347 High-High hotspot cells</strong> and <strong>413 Low-Low coldspots</strong>.
         </p>
-        <div class="stat-row"><span>ML_Lag pseudo-R² (Day)</span><strong>0.880 (ρ = 0.797)</strong></div>
-        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not comparable to OLS R². ρ is the spatial spillover term in the day ML_Lag model.</p>
+        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880 (ρ = 0.797 in day ML_Lag)</strong></div>
+        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not directly comparable to OLS R². ρ measures neighbouring-cell spillover in the daytime model.</p>
       </div>
     </section>
 
     <section class="step" id="sandbox" data-layer="day">
       <div class="card">
-        <h2>Explore Your Ward</h2>
+        <h2>Check Your Ward</h2>
         <p>Switch layers, jump to any of the 252 MCD wards, or simulate adding tree canopy below.</p>
         <div class="sandbox-grid">
-          <button class="pill active" data-btn="day">Day LST</button>
-          <button class="pill" data-btn="night">Night LST</button>
-          <button class="pill" data-btn="ndvi">NDVI / Green</button>
-          <button class="pill" data-btn="built">Built-Up %</button>
+          <button class="pill active" data-btn="day">Day heat</button>
+          <button class="pill" data-btn="night">Night heat</button>
+          <button class="pill" data-btn="ndvi">Green cover (NDVI)</button>
+          <button class="pill" data-btn="built">Built-up %</button>
           <button class="pill" data-btn="rwi">Wealth (RWI)</button>
-          <button class="pill" data-btn="vuln">Vuln. Pop</button>
-          <button class="pill" data-btn="lisa">LISA Clusters</button>
+          <button class="pill" data-btn="vuln">U5 &amp; 65+ pop</button>
+          <button class="pill" data-btn="lisa">Hotspots (LISA)</button>
         </div>
         <input type="search" id="ward-search" class="ward-sel" placeholder="Search ward..." aria-label="Search MCD ward" autocomplete="off" />
+        <div id="ward-suggestions" class="ward-suggestions" role="listbox" hidden></div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
         <div class="whatif">
-          <div style="font-size:0.75rem; font-weight:600;">"What If" Tree-Canopy Slider</div>
+          <div style="font-size:0.75rem; font-weight:600;">Estimated Effect of Adding Tree Canopy</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
-          <div style="font-size:0.68rem; color:var(--slate); margin-bottom:.25rem;">Illustrative linear estimate · Daytime LST only · Correlational, not causal</div>
-          <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
+          <div style="font-size:0.68rem; color:var(--slate); margin-bottom:.25rem;">Illustrative linear estimate · Daytime surface heat only · Correlational, not causal</div>
+          <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>−0.00 °C</strong> daytime surface temp</div>
         </div>
         <details class="caveats">
-          <summary>Where This Breaks (Methods & Limitations)</summary>
+          <summary>Data limits &amp; methods</summary>
           <ul>
-            <li><strong>Surface vs. air temp:</strong> LST measures outdoor roof and ground skin temperature, not 2 m air temperature, humidity or indoor heat stress.</li>
-            <li><strong>Scale mismatch:</strong> Landsat is 30 m; MODIS night is 1 km (edge hexes median-filled). The 1 km smoothing likely flattens local peaks, so night differences may be conservative, though this is not proven.</li>
-            <li><strong>Canopy caps:</strong> Ward limits on the slider reflect how much open space is available.</li>
-            <li><strong>RWI coverage:</strong> Meta RWI uses nearest-point matching across 324 Delhi points.</li>
-            <li><strong>DUSIB bastis:</strong> 536 of 675 bastis had extractable coordinates in the 2022 PDF.</li>
+            <li><strong>Surface vs. air:</strong> LST measures outdoor roof and ground skin temperature, not 2 m air temperature, humidity, or indoor heat.</li>
+            <li><strong>Resolutions:</strong> Landsat 30 m; MODIS night 1 km (edge cells median-filled). Coarse smoothing likely attenuates localized peaks (a conservative tendency, not certain).</li>
+            <li><strong>Canopy limits:</strong> Caps reflect ward open-space availability, not permissions or utility constraints.</li>
+            <li><strong>Wealth index (RWI):</strong> Nearest-point matching across 324 Delhi points.</li>
+            <li><strong>JJ bastis:</strong> 536 of 675 bastis in the 2022 DUSIB list had usable coordinates.</li>
           </ul>
         </details>
       </div>
     </section>
   </main>
   <footer>
-    <p><a href="./brief.pdf" target="_blank">Read the linked PDF for full methodology and policy context</a></p>
-    <p class="cites">Sources: Landsat land surface temperature, 2022–2026 (30 m); MODIS night land surface temperature (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
+    <p><a href="./brief.pdf" target="_blank">Read the policy &amp; methods brief (PDF)</a></p>
+    <p>Screening tool for planning and research only; not a substitute for local air-temperature monitoring or clinical heat-risk advice.</p>
+    <p class="cites">Sources: Landsat daytime LST, 2022–2026 (30 m); MODIS nighttime LST (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
   </footer>
 
 
@@ -1981,20 +1986,42 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
     $('zoom-in').onclick = () => { hideHint(); map.zoomIn(); };
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
-    // Ward search: rebuild the dropdown to match (hidden <option>s are unreliable on iOS)
-    let allWardOptions = [];
-    const filterWards = () => {
-      const sel = $('ward-select');
-      // Ward names load asynchronously, so keep the fullest list seen
-      if (sel.options.length - 1 > allWardOptions.length) allWardOptions = [...sel.options].slice(1);
-      const q = $('ward-search').value.trim().toLowerCase(), current = sel.value;
-      // The selected ward stays listed so the map and dropdown never disagree
-      const keep = allWardOptions.filter(o => o.value === current || o.value.toLowerCase().includes(q));
-      sel.replaceChildren(sel.options[0], ...keep);
-      sel.value = current;
+    // Ward search: suggestions, then hand off to the dropdown's change handler
+    const chooseWard = name => {
+      $('ward-select').value = name;
+      $('ward-select').dispatchEvent(new Event('change'));
     };
-    $('ward-search').addEventListener('input', filterWards);
-    $('ward-search').addEventListener('search', filterWards);
+    const suggestWards = () => {
+      const q = $('ward-search').value.trim().toLowerCase(), box = $('ward-suggestions'), sel = $('ward-select');
+      box.replaceChildren();
+      box.hidden = true;
+      if (!q) { if (sel.value) chooseWard(''); return; }
+      const names = [...sel.options].slice(1).map(o => o.value);
+      const exact = names.find(n => n.toLowerCase() === q);
+      if (exact) {
+        if (sel.value !== exact) chooseWard(exact);
+        $('ward-search').value = exact;
+        return;
+      }
+      const starts = names.filter(n => n.toLowerCase().startsWith(q));
+      const within = names.filter(n => !starts.includes(n) && n.toLowerCase().includes(q));
+      [...starts, ...within].slice(0, 8).forEach(n => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('role', 'option');
+        b.textContent = n;
+        b.onclick = () => chooseWard(n);
+        box.appendChild(b);
+      });
+      box.hidden = !box.childElementCount;
+    };
+    $('ward-search').addEventListener('input', suggestWards);
+    $('ward-search').addEventListener('search', suggestWards);
+    // Keep the search box in step with picks made here or in the dropdown
+    $('ward-select').addEventListener('change', () => {
+      $('ward-search').value = $('ward-select').value;
+      $('ward-suggestions').hidden = true;
+    });
 
     document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => {
       e.preventDefault();
@@ -2192,7 +2219,7 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
         <text x="${104 + d.val * 170}" y="${22 + i*24}" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
       `).join('');
       const rho = summary?.models?.ml_lag_day?.rho ?? 0.797;
-      document.getElementById('lag-note').textContent = `Pseudo-R² includes spatial spillover (ρ = ${Number(rho).toFixed(3)} in day ML_Lag) and is not directly comparable to OLS R².`;
+      document.getElementById('lag-note').textContent = `Pseudo-R² accounts for neighbouring-cell spillover (ρ = ${Number(rho).toFixed(3)} in the daytime spatial-lag model), so it should not be compared directly with OLS R².`;
 
       // 2. Lorenz Curve SVG
       const lzSvg = document.getElementById('lorenz-svg');
@@ -2398,7 +2425,7 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
         if (!map.getLayer('h3-ext')) return;
 
         // Live Before -> After readout
-        let readout = `Add <strong>+${pct}%</strong> tree canopy citywide → est. <strong>−${cool.toFixed(2)} °C</strong> daytime cooling`;
+        let readout = `Add <strong>+${pct}%</strong> tree canopy → est. <strong>−${cool.toFixed(2)} °C</strong> daytime surface temp`;
         if (selectedWard && typeof wardsGeo !== 'undefined') {
           const wf = wardsGeo.features.find(ft => ft.properties.WardName === selectedWard);
           if (wf && wf.properties.lst_day_c != null) {
