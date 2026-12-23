@@ -11,139 +11,80 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
 <style>
-:root{--paper:#FFFFFF;--surface:#F5E9CE;--line:#E5DEC9;--ink:#450E15;--slate:#6B5E62;--accent:#432E6F;--heat:#BC2D29;--dock:72px;--serif:'Merriweather',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+:root{--paper:#FFFFFF;--surface:#F5E9CE;--line:#E5DEC9;--ink:#450E15;--slate:#6B5E62;--accent:#432E6F;--heat:#BC2D29;--serif:'Montserrat',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
 button,select,input{font:inherit}code{font:inherit}a{color:var(--accent)}
 h1,h2{font-family:var(--serif);line-height:1.2}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.cover{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.art{height:50vh;margin:12px 12px 0;background:linear-gradient(transparent 55%,var(--paper)),#F2EFE9;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1rem;color:var(--slate);font-size:.8rem}
-.cover-text,.chapters{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.art{margin:12px 12px 0;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;padding:1rem;color:var(--slate);font-size:.8rem}
+.chapters{margin-inline:auto}
 .cover h1{font-size:clamp(1.8rem,3.8vw,3rem);margin:1.2rem 0 .5rem}
-.cover-text p{color:var(--slate);max-width:68ch}
-.chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:1.4rem 0}
-.chapters a{color:var(--ink);text-decoration:none;border-top:2px solid var(--line);padding-top:.5rem;font-size:.8rem;line-height:1.4}
-.chapters a:hover{border-color:var(--heat)}
+.chapters a{color:var(--ink);text-decoration:none;border-top:2px solid var(--line);padding-top:.5rem}
 .chapters b{display:block;font:700 .86rem/1.35 var(--serif);margin-bottom:.25rem}
-.chapters span{color:var(--slate)}
-#map-stage{position:sticky;top:0;height:calc(100dvh - var(--dock));z-index:1}
-#map{width:100%;height:100%}
-#story{position:relative;z-index:2;margin-top:calc(var(--dock) - 100dvh);padding-bottom:var(--dock);pointer-events:none}
-.step{min-height:calc(100dvh - var(--dock));display:flex;align-items:center;padding:1.5rem 3vw;scroll-margin:0}
-.card{width:380px;max-width:100%;background:var(--paper);border:1px solid var(--line);padding:1.5rem;pointer-events:auto}
+#map-stage{position:sticky;top:0;height:calc(100dvh - var(--dock))}
+#story{margin-top:calc(var(--dock) - 100dvh);pointer-events:none}
+.step{min-height:calc(100dvh - var(--dock));display:flex;align-items:center;scroll-margin:0}
+.card{max-width:100%;pointer-events:auto}
 .card h2{font-size:1.4rem;margin-bottom:.7rem}
 .card p{font-size:.93rem;margin-bottom:.8rem}
-.stat-row{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.6rem;font-size:.82rem;color:var(--slate)}
-.stat-row strong{color:var(--ink)}
-.chart-box,details.caveats,.whatif{border-top:1px solid var(--line);padding-top:.7rem;margin-top:.7rem;font-size:.82rem}
+.stat-row{display:flex;justify-content:space-between;gap:1rem;padding-top:.6rem;font-size:.82rem;color:var(--slate)}
+.chart-box,details.caveats,.whatif{padding-top:.7rem;margin-top:.7rem;font-size:.82rem}
 .chart-title{color:var(--slate);margin-bottom:.4rem}
 summary{cursor:pointer;color:var(--accent)}details ul{padding-left:1.1rem}
 .sandbox-grid{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.6rem}
 button,.btn,select{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:.35rem .65rem;font-size:.8rem;cursor:pointer;text-decoration:none;white-space:nowrap}
-.pill.active,[aria-current=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 select.ward-sel{width:100%}
 .whatif input{width:100%;accent-color:var(--accent)}.whatif strong{color:var(--accent)}
-#dock{position:fixed;left:0;right:0;bottom:0;z-index:20;min-height:var(--dock);background:var(--paper);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:6px 16px calc(6px + env(safe-area-inset-bottom));transition:transform .25s}
-body.on-cover #dock{transform:translateY(110%);visibility:hidden}
-#dock nav,.tools{display:flex;gap:4px;align-items:center}
-#legend{width:230px;font-size:.75rem;line-height:1.3}
-.grad-bar{height:8px;margin:4px 0 2px}.leg-labels{display:flex;justify-content:space-between;color:var(--slate)}
+#dock{position:fixed;z-index:20;background:var(--paper);display:flex;align-items:center}
+.tools{display:flex;gap:4px;align-items:center}
 .biv-wrap{display:none;gap:8px;align-items:center;font-size:.66rem;line-height:1.25}.biv-grid{display:grid;grid-template-columns:repeat(3,12px);grid-auto-rows:12px;gap:1px}
-#zoom{position:absolute;right:14px;bottom:calc(100% + 14px);display:flex;gap:4px}
-#swipe-wrap{display:none;align-items:center;gap:6px;font-size:.75rem}#swipe-wrap.show{display:flex}#swipe-range{width:100px;accent-color:var(--accent)}
-#key-btn,#layer-select{display:none}
-#hint{position:absolute;top:14px;left:60%;transform:translateX(-50%);z-index:3;background:#FDFCFA;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.3rem .9rem;font-size:.78rem;white-space:nowrap;pointer-events:none;transition:opacity .6s}
-#hint.gone{opacity:0}
-#inspector{display:none;position:absolute;top:14px;right:14px;z-index:4;width:250px;background:var(--paper);border:1px solid var(--line);padding:.9rem 1rem;font-size:.82rem}
-.close-x{float:right;cursor:pointer;padding:0 6px}
-.ncr{font:400 10px var(--sans);color:var(--slate);opacity:.6;pointer-events:none}
-@media(max-width:1100px){.chapters{grid-template-columns:repeat(3,1fr)}}
+#zoom{gap:4px}
+#swipe-wrap{font-size:.75rem}#swipe-wrap.show{display:flex}#swipe-range{width:100px;accent-color:var(--accent)}
+#hint{position:absolute;z-index:3;border-radius:99px;white-space:nowrap;pointer-events:none}
+#inspector{display:none}
+.ncr{font:400 10px var(--sans);pointer-events:none}
 @media(max-width:768px){
-:root{--dock:112px}
-.art{aspect-ratio:auto;height:48vh}
-.chapters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:1rem 1.25rem}
+.art{aspect-ratio:auto}
+.chapters{overflow-x:auto;scroll-snap-type:x mandatory}
 .chapters a{flex:0 0 62%;scroll-snap-align:start}
-#map-stage{height:50dvh;border-bottom:1px solid var(--line);z-index:3}
+#map-stage{border-bottom:1px solid var(--line)}
 #story{margin-top:0}
-.step{min-height:calc(50dvh - var(--dock));align-items:flex-start;padding:12px;scroll-margin-top:50dvh}
-.card{width:100%}.sandbox-grid{display:none}
-#dock{flex-direction:column;justify-content:center;gap:6px;padding-inline:8px}
+.step{align-items:flex-start}
+#dock{padding-inline:8px}
 .tools{width:100%;justify-content:space-between}
-.tools>*{min-height:40px}.tools .btn{display:flex;align-items:center}
-#key-btn{display:block}#zoom{position:static}#zoom button{min-height:40px;min-width:34px}#dock .pdf{display:none}#layer-select{display:block;min-width:0;flex:1;font-size:16px}
-#sandbox-link{display:none}
-#legend{display:none;position:absolute;bottom:100%;left:0;width:100%;background:var(--paper);border-top:1px solid var(--line);padding:10px 14px}
-#legend.open{display:block}
-#dock nav button{padding:.15rem .8rem}
-#hint{left:50%;font-size:.72rem}
-#inspector{position:fixed;top:auto;bottom:var(--dock);left:8px;right:8px;width:auto}
+.tools>*{min-height:40px}.tools .btn{display:flex;align-items:center}#dock .pdf{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Cover */
-.cover{height:100vh;height:100dvh;min-height:560px}
+.cover{height:100vh;height:100dvh}
 .hero{position:relative;flex:1;min-height:0;display:flex}
 .art{flex:1;height:auto;background:linear-gradient(transparent 55%,var(--paper)),var(--surface)}
 .hero h1{position:absolute;left:max(1.25rem,(100% - 1180px)/2);right:1.25rem;bottom:.4rem;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1.4rem,3.4vw,2.7rem);text-shadow:0 0 12px var(--paper)}
-.cover-text{padding-top:.6rem}
-.chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:.9rem 0 1.1rem}
-.chapters a{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px;font-size:.72rem;line-height:1.3}
-.chapters a:hover{border-color:var(--accent)}
-.chapters b{font-size:.76rem}
-.thumb{display:block;aspect-ratio:2/1;max-height:3vh;width:100%;border-radius:3px;margin-bottom:5px}
+.chapters a{line-height:1.3}
 /* Surfaces and buttons */
-.card,#inspector{background:var(--surface)}
 .stat-row strong{color:var(--heat)}
-.pill.active,[aria-current=true],#toggle-3d:active{background:var(--accent);border-color:var(--accent);color:#fff}
+.pill.active,#toggle-3d:active{background:var(--accent);border-color:var(--accent);color:#fff}
 .chart-box svg text{fill:var(--ink)}
 /* Legend strip under the map — compact & aligned */
 #map-stage{display:flex;flex-direction:column}
-#map{flex:1;min-height:0;height:auto}
-#legend{
-  width:100%;
-  min-height:48px;
-  background:var(--surface);
-  border-top:1px solid var(--line);
-  padding:8px 20px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:8px 16px;
-  font-size:.78rem;
-}
-#legend>#leg-title{width:auto;font-weight:700;color:var(--ink)}
+#map{flex:1;min-height:0}
+#legend>#leg-title{font-weight:700;color:var(--ink)}
 #leg-bar,.leg-labels{width:180px;flex:0 0 180px}
 .grad-bar{height:8px;border-radius:4px;margin:0}
 .leg-labels{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--slate)}
 .basti-key{display:flex;align-items:center;gap:5px;padding-left:12px;border-left:1px solid var(--line)}
-.basti-key i{width:8px;height:8px;border-radius:50%;background:#FFD23F;border:1px solid #7A5C00}
+.basti-key i{width:8px;height:8px;border-radius:50%;border:1px solid #7A5C00}
 #dock{
-  left:50%;
-  right:auto;
   transform:translateX(-50%);
-  bottom:12px;
-  min-height:auto;
-  padding:6px 10px;
-  border:1px solid var(--line);
-  border-radius:99px;
   justify-content:center;
-  box-shadow:0 4px 16px rgba(0,0,0,.08);
 }
 body.on-cover #dock{transform:translate(-50%, 130%);visibility:hidden}
-#zoom{bottom:calc(100% + 72px)}
 .ncr{color:#6B5E62;opacity:.35}
-#hint{color:#450E15;display:none}
-.maplibregl-ctrl-attrib{font:10px/1.4 var(--sans)}
-.maplibregl-ctrl-attrib.maplibregl-compact{min-height:18px;margin:6px;padding-right:20px}
-.maplibregl-ctrl-attrib-button{width:18px;height:18px;background:#fff!important;border:1px solid #E5DEC9}
-.maplibregl-ctrl-attrib-button::after{content:"i";display:block;text-align:center;font:500 11px/16px var(--sans);color:#6B5E62}
-footer{position:relative;z-index:4;background:var(--paper);text-align:center;padding:1.5rem 1.25rem calc(var(--dock) + 1rem);border-top:1px solid var(--line);font-size:.88rem}
+footer{position:relative;z-index:4}
 .cites{color:var(--slate);font-size:.75rem;max-width:80ch;margin:.4rem auto 0}
-@media(min-width:769px){#dock nav{display:none}}
 
 /* Night chapter */
 body,.card,#legend,#dock,footer,button,.btn,select,#inspector{transition:background-color .15s,color .15s,transform .25s}
@@ -152,57 +93,38 @@ body.night a:not(.btn),body.night summary{color:#FFFFFF}
 body.night .stat-row strong{color:#FFFFFF}
 body.night .whatif input{accent-color:#F5E9CE}
 @media(max-width:768px){
-.cover{min-height:600px}
-.chapters{display:grid;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr));width:calc(100% - 1.5rem);padding:.6rem 0 .8rem;gap:6px}
-.cover-text p{font-size:.85rem;line-height:1.45}
-.chapters a{font-size:.66rem;padding:5px}.chapters b{font-size:.7rem}.thumb{max-height:6vh}
 .sandbox-grid{display:flex}
-#legend,#legend.open{display:flex;position:static;padding:5px 12px;min-height:54px;gap:2px 10px}
 #leg-bar,.leg-labels{width:190px}
-#zoom{bottom:auto}
-#hint{display:block}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Floating two-button bar */
 :root{--dock:54px;--col:min(400px,36vw)}
-#dock{left:0;right:0;margin:0 auto;width:max-content;bottom:calc(8px + env(safe-area-inset-bottom));min-height:0;flex-direction:row;padding:4px;gap:0;border:1px solid var(--line);border-radius:99px;transition:opacity .4s,transform .25s,visibility .4s}
+#dock{left:0;right:0;margin:0 auto;width:max-content;bottom:calc(8px + env(safe-area-inset-bottom));min-height:0;flex-direction:row;padding:4px;gap:0;border:1px solid var(--line);transition:opacity .4s,transform .25s,visibility .4s}
 #dock .tools{width:auto;gap:4px}
 #dock .tools>*{min-height:34px;border-radius:99px;display:flex;align-items:center;padding:0 .9rem}
-#dock nav,#layer-select{display:none!important}
 #sandbox-link{display:flex}
 body.at-end #dock{opacity:0;visibility:hidden}
-footer{padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom))}
 /* Framed map: controls inside, legend joined underneath */
 #map-stage{padding:10px 10px 0 var(--col)}
-#map-box{position:relative;flex:1;min-height:0;border:1px solid var(--line)}
+#map-box{position:relative;flex:1;min-height:0}
 #map{position:absolute;inset:0;width:100%;height:100%}
-#legend{border:1px solid var(--line);border-top:0;padding:5px 14px;min-height:52px}
+#legend{border-top:0}
 #legend>#leg-title{width:auto}
 #zoom{position:absolute;left:8px;top:8px;right:auto;bottom:auto;display:flex;flex-direction:column;z-index:3}
-#swipe-wrap{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+#swipe-wrap{white-space:nowrap}
 .step{padding:1.5rem 0 1.5rem 16px}
 .card{width:calc(var(--col) - 30px)}
 body.night .ncr{color:#F5E9CE}
 /* Gallery strip */
-.chapters{gap:16px}
-.chapters a,.chapters a:hover{background:none;border:0;padding:0}
-.thumb{aspect-ratio:16/10;height:auto;max-height:none;border-radius:2px;box-shadow:0 0 0 1px rgba(69,14,21,.07);margin-bottom:6px}
-.chapters a:hover .thumb{box-shadow:0 0 0 1px var(--accent)}
-@media(min-width:769px){#dock{left:var(--col)}}
+.thumb{margin-bottom:6px}
 @media(max-width:768px){
-:root{--dock:54px}
-#map-stage{height:52dvh;padding:0;background:var(--paper)}
+#map-stage{padding:0}
 #map-box{border-width:0}
 #legend{border-width:1px 0}
-.step{min-height:calc(48dvh - var(--dock));padding:12px;scroll-margin-top:52dvh}
+.step{scroll-margin-top:52dvh}
 .card{width:100%}
 #zoom button{min-height:32px;min-width:32px}
-.cover{min-height:520px}
-.hero h1{bottom:1.4rem}
-.chapters{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.chapters a{font-size:.55rem}.chapters b{font-size:.55rem;line-height:1.25;overflow-wrap:anywhere}
-.chapters span{display:none}
-.thumb{aspect-ratio:9/16;max-height:none}
+.hero h1{bottom:1.4rem}.chapters b{overflow-wrap:anywhere}
 }
 
 /* 1 legend: labels stacked under a compact bar */
@@ -212,7 +134,7 @@ body.night .ncr{color:#F5E9CE}
 .basti-key i{background:rgba(255,210,63,.7);border-color:rgba(122,92,0,.5)}
 /* 6 flat editorial dock */
 #dock{border-radius:2px}
-#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--ink)}
+#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{border-bottom:2px solid transparent}
 #dock .tools>#toggle-3d:hover,#dock .tools>#sandbox-link:hover{border-bottom-color:var(--line)}
 #dock .tools>#toggle-3d:active,#dock .tools>#sandbox-link.on{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
 /* 7 chart colours */
@@ -220,35 +142,27 @@ body{--s1:#432E6F;--s2:#BC2D29}
 .chart-box svg .s1{fill:var(--s1)}.chart-box svg .s2{fill:var(--s2)}
 .chart-box svg text.t2{fill:var(--slate)}
 .axis{stroke:var(--ink);stroke-width:1.2}.diag{stroke:var(--slate);stroke-dasharray:4 3}.curve{fill:none;stroke:var(--s2);stroke-width:2.5}
-/* 3 attribution */
-.maplibregl-ctrl-attrib-button{cursor:pointer}
-body.night .maplibregl-ctrl.maplibregl-ctrl-attrib{background:rgba(0,0,0,.7);color:#CFC3AD}
-body.night .maplibregl-ctrl-attrib a{color:#CFC3AD}
-body.night .maplibregl-ctrl-attrib-button{background:rgba(245,233,206,.12)!important;border-color:transparent}
-body.night .maplibregl-ctrl-attrib-button::after{color:#F5E9CE}
 /* 2 night without boxes */
 body.night{--s1:#CFC3AD;--s2:#F5E9CE}
-body.night .card,body.night #inspector{background:#0F0D0B;border-color:transparent}
 body.night #map-box,body.night #legend,body.night #dock{border-color:transparent;box-shadow:none}
 body.night #zoom button{border-color:transparent;background:rgba(245,233,206,.1)}
 body.night .basti-key{border-left-color:transparent}
 body.night #dock .tools>#toggle-3d:active,body.night #dock .tools>#sandbox-link.on{color:#F5E9CE;border-bottom-color:#F5E9CE}
 /* 4 day/night slider */
-body.night #swipe-wrap{display:flex;background:rgba(15,13,11,.92);border-color:transparent;color:#F5E9CE}
+body.night #swipe-wrap{display:flex;background:rgba(15,13,11,.92);border-color:transparent}
 body.night #swipe-range{accent-color:#F5E9CE;width:120px}
 body.night #hint{display:none}
 
 /* Nighttime Flip: theme and slider follow the reader */
-body.c2 #swipe-wrap{display:flex;flex-wrap:wrap;justify-content:center;width:272px;max-width:calc(100% - 90px);border-radius:10px;padding:5px 8px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+body.c2 #swipe-wrap{color:var(--ink)}
 body.c2 #swipe-range{accent-color:var(--ink);width:120px}
-#swipe-wrap small{flex-basis:100%;text-align:center;white-space:normal;font-size:.66rem;line-height:1.3;color:var(--slate)}
+#swipe-wrap small{flex-basis:100%;text-align:center;white-space:normal;line-height:1.3;color:var(--slate)}
 body.c2 #hint{display:none}
-body.night .card,body.night #inspector{background:var(--surface);border-color:var(--line)}
+body.night .card,body.night #inspector{border-color:var(--line)}
 body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 button,body.c2 .btn,body.c2 select,body.c2 #inspector{transition:background-color .15s,color .15s,transform .25s}
-#ramp{transition:opacity .25s}#scale-note{display:none;font-size:.66rem;text-align:center;color:var(--slate)}body.c2 #scale-note{display:block;min-height:1.3em}
+#ramp{transition:opacity .25s}
 /* Cover: map-only previews in one tight row */
-.chapters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;overflow:visible;padding:.6rem 0}
-.chapters a,.chapters a:hover{background:none;border:0;padding:0;font-size:.6rem;text-align:center}
+.chapters a,.chapters a:hover{font-size:.6rem;text-align:center}
 .chapters b{font-size:.62rem;line-height:1.3;margin:0;white-space:nowrap}
 .thumb,.chapters a:hover .thumb{display:block;aspect-ratio:auto;width:100%;height:auto;max-height:none;margin:0;border-radius:0;box-shadow:none}
 .chapters a:hover .thumb{opacity:.75}
@@ -282,149 +196,71 @@ body.c2,body.c2 .card,body.c2 #legend,body.c2 #dock,body.c2 footer,body.c2 butto
 }
 
 /* Cover cards */
-.cover{margin-bottom:48px;border-bottom:1px solid var(--line)}
 .cover .chapters{gap:14px;padding:.8rem 0 1.4rem}
-.cover .chapters a,.cover .chapters a:hover{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;aspect-ratio:auto;height:clamp(180px,30vh,250px);padding:0;overflow:hidden;border:1px solid rgba(69,14,21,.08);border-radius:16px;background:var(--surface);box-shadow:0 12px 28px rgba(0,0,0,.10);text-align:left}
-.cover .chapters a .thumb{flex:1 1 0;min-height:0;width:100%;height:0;object-fit:contain;padding:8px 8px 0;opacity:1}
-.cover .chapters a b{font:700 .74rem/1.3 var(--serif);white-space:normal;padding:6px 10px 0;margin:0;background:linear-gradient(transparent,rgba(255,255,255,.75))}
-.cover .chapters a span{display:block;font-size:.66rem;line-height:1.3;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 10px 6px;background:rgba(255,255,255,.75)}
-.cover .chapters a em{display:block;font:700 .72rem/1 var(--sans);text-align:center;color:var(--accent);background:#fff;margin:0 6px 6px;padding:8px;border-radius:10px}
+.cover .chapters a,.cover .chapters a:hover{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;aspect-ratio:auto;overflow:hidden;text-align:left}
+.cover .chapters a .thumb{flex:1 1 0;min-height:0;width:100%;height:0;object-fit:contain;opacity:1}
+.cover .chapters a b{font:700 .74rem/1.3 var(--serif);white-space:normal;margin:0}
 @media(hover:hover) and (min-width:769px){
 .cover .chapters a{transition:transform .2s,box-shadow .2s}
-.cover .chapters a:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,.14)}
+.cover .chapters a:hover{transform:translateY(-4px)}
 }
 @media(max-width:768px){
 :root{--dock:64px}
-.cover{height:auto;min-height:0;margin-bottom:32px}
-.cover .hero{flex:none;height:52vh;height:52dvh;min-height:280px}
-.cover .chapters{display:flex;flex-direction:column;width:68%;margin:0 auto 0 .75rem;padding:.6rem 0 24px;gap:12px;overflow:visible}
-.cover .chapters a,.cover .chapters a:hover{flex:none;height:190px}
-.cover .chapters a b{font-size:.85rem}.cover .chapters a span{font-size:.72rem}
+.cover .chapters{overflow:visible}
 /* Full-width bottom bar */
-#dock{left:0;right:0;bottom:0;width:100%;transform:none;height:calc(var(--dock) + env(safe-area-inset-bottom));padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+#dock{left:0;right:0;bottom:0;width:100%;transform:none;height:calc(var(--dock) + env(safe-area-inset-bottom));padding:8px 12px calc(8px + env(safe-area-inset-bottom));border:0;border-radius:0}
 body.on-cover #dock{transform:translateY(130%)}
 body.night #dock{border-top-color:var(--line)}
 #dock .tools{width:100%}
-#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{flex:1;justify-content:center;min-height:44px}
-#story{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
-#story .step{padding-bottom:80px}
-#zoom{display:none}
 /* Steady legend */
-#legend,#legend.open{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;height:76px;min-height:76px;overflow:hidden;padding:4px 10px;gap:2px 8px;font-size:.7rem;line-height:1.2}
-#legend>#leg-title{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#legend .basti-key{grid-area:1/2;border:0;padding:0;white-space:nowrap}
-#legend .ramp,#legend .biv-wrap{grid-row:2;grid-column:1/-1;justify-self:center;width:min(220px,100%)}
+#legend{grid-template-columns:minmax(0,1fr) auto;align-content:center;overflow:hidden}
+#legend>#leg-title{grid-area:1/1;overflow:hidden;text-overflow:ellipsis}
+#legend .basti-key{grid-area:1/2;border:0;padding:0}
+#legend .ramp,#legend .biv-wrap{grid-row:2;grid-column:1/-1;justify-self:center}
 #legend .biv-wrap{width:auto;font-size:.62rem}
 #legend .biv-grid{grid-template-columns:repeat(3,10px);grid-auto-rows:10px}
-#legend .leg-labels,#scale-note{font-size:.64rem}
 #c4:not(.active) #lorenz-svg .x-title{visibility:hidden}
-#swipe-wrap{top:8px;left:50%;transform:translateX(-50%)}
-body.c2 #swipe-wrap{max-width:calc(100% - 24px)}
 }
-/* Day/Night slider exists only inside Chapter 2 */
-body:not(.c2) #swipe-wrap{display:none!important}
 
 /* Gallery prints */
-.cover .chapters a,.cover .chapters a:hover{height:clamp(170px,28vh,230px);padding:8px 8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper);box-shadow:0 10px 26px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06)}
+.cover .chapters a,.cover .chapters a:hover{height:clamp(170px,28vh,230px)}
 .cover .chapters a .thumb{padding:0}
 .cover .chapters a b{background:none;padding:8px 0 0;text-align:center}
 /* 2D / 3D toggle */
 #dock .tools>#toggle-3d.flat,#dock .tools>#toggle-3d.flat:hover,#dock .tools>#toggle-3d.flat:active{background:#450E15;border:1px solid #450E15;border-radius:3px;color:#FBF5E9}
-body.night #dock .tools>#toggle-3d.flat{background:#F5E9CE;border-color:#F5E9CE;color:#450E15}
 @media(max-width:768px){
-.cover .hero{order:1}
-.cover .hero h1{bottom:72px}
-.cover .chapters{order:2;position:relative;z-index:1;width:60%;margin:-56px auto 0 .75rem;padding-top:0}
-.cover .cover-text{order:3;padding-bottom:24px}
-.cover .chapters a,.cover .chapters a:hover{flex:none;height:180px}
+.cover .chapters{order:2;padding-top:0}
 /* Editorial bottom bar */
-#dock{background:color-mix(in srgb,var(--surface) 45%,var(--paper));border-top:1px solid var(--line)}
+#dock{background:color-mix(in srgb,var(--surface) 45%,var(--paper))}
 #dock .tools{gap:8px}
-#dock .tools>#toggle-3d,#dock .tools>#sandbox-link{border:1px solid var(--line);border-radius:3px;padding:0 1rem;letter-spacing:.04em}
-#dock .tools>#sandbox-link.on{border-color:var(--accent)}
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-#zoom,#reset-view,.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out{display:none!important}
+#zoom,#reset-view{display:none!important}
 }
 
 /* Mobile cover: cards overlaid on the artwork */
 @media(max-width:768px){
-.cover{display:flex;flex-direction:column;position:relative;height:auto;min-height:0;padding:0}
-.cover .hero{order:1;flex:none;flex-direction:column;height:auto;min-height:0}
-.cover .art{position:relative;flex:none;height:auto;min-height:566px;margin:0;padding:1rem 1rem 1rem 108px}
-.cover .hero h1{position:static;margin:.9rem 1.25rem 0;font-size:clamp(1.4rem,7vw,2rem)}
-.cover .cover-text{order:2;width:min(1180px,100% - 2.5rem);margin-inline:auto;padding:.5rem 0 24px}
-.cover .chapters{position:absolute;left:10px;top:10px;z-index:2;display:flex;flex-direction:column;gap:6px;width:88px;margin:0;padding:0}
-.cover .chapters a,.cover .chapters a:hover{flex:none;width:100%;height:86px;padding:4px}
-.cover .chapters a b{font-size:10px;line-height:1.2;padding:3px 0 0}
-}
-
-/* 1. Soften stark white mini-map cards on cover */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: rgba(255, 250, 240, 0.84);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(120, 95, 70, 0.16);
+.cover{height:auto;padding:0}
+.cover .hero{order:1}
+.cover .chapters{z-index:2;margin:0;padding:0}
+.cover .chapters a b{line-height:1.2;padding:3px 0 0}
 }
 
 /* 2. Day/Night slider in its own clean strip below the legend (never over the map) */
 #swipe-wrap {
-  position: static;
-  transform: none;
-  width: 100%;
-  max-width: none;
-  border-radius: 0;
-  border: 0;
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  padding: 6px 14px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-body.c2 #swipe-wrap {
-  display: flex;
-  width: 100%;
-  max-width: none;
-  border-radius: 0;
-  padding: 6px 14px;
 }
 
 /* 3. Tighten unnecessary white space on mobile */
 @media (max-width: 768px) {
-  .cover {
-    margin-bottom: 20px;
-  }
-  .cover .cover-text {
-    padding: 0.4rem 0 14px;
-  }
   .step {
     min-height: auto;
     padding: 10px 12px 14px;
   }
-  #story {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
-  }
   #story .step {
     padding-bottom: 16px;
   }
-  #legend, #legend.open {
-    height: 62px;
-    min-height: 62px;
-    padding: 4px 10px;
-  }
-  footer {
-    padding: 1.25rem 1rem calc(78px + env(safe-area-inset-bottom));
-  }
 }
-
-/* === v3 Polish === */
 /* 1. Minimalist cover: title & subtitle sit gracefully over the painting, letting it shine */
-.cover {
-  border-bottom: 1px solid var(--line);
-}
-.cover .hero {
-  position: relative;
-}
 .cover .art {
   position: relative;
 }
@@ -443,43 +279,16 @@ body.c2 #swipe-wrap {
   z-index: 2;
   pointer-events: none;
 }
-.cover .cover-text {
-  position: relative;
-  z-index: 2;
-  padding: 0.5rem 0 0.75rem;
-}
-.cover .cover-text p {
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: var(--slate);
-}
 
 /* 2. Remove the separate chunky legend strip — float a tiny, quiet legend inside the bottom of the map */
-#legend, #legend.open {
-  position: absolute !important;
+#legend {
   left: 8px;
   right: 8px;
   bottom: 8px;
   z-index: 3;
-  width: auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 4px 10px !important;
-  background: rgba(255, 252, 245, 0.82) !important;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(120, 95, 70, 0.14) !important;
-  border-radius: 4px;
-  display: flex !important;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 10px;
-  font-size: 0.68rem;
   line-height: 1.15;
 }
-body.night #legend, body.night #legend.open {
-  background: rgba(15, 13, 11, 0.80) !important;
+body.night #legend {
   border-color: rgba(245, 233, 206, 0.16) !important;
 }
 #legend > #leg-title {
@@ -498,21 +307,11 @@ body.night #legend, body.night #legend.open {
   font-size: 0.6rem;
 }
 #legend .basti-key {
-  padding-left: 8px;
   font-size: 0.65rem;
   white-space: nowrap;
 }
-#scale-note {
-  display: none !important;
-}
 
 /* 3. Distinct shaded footer for "Read the linked PDF" & sources */
-footer {
-  background: #EFE7D4 !important;
-  border-top: 1px solid #DFD5BE !important;
-  color: var(--ink);
-  padding: 1.5rem 1.25rem calc(1.5rem + var(--dock) + env(safe-area-inset-bottom)) !important;
-}
 body.night footer {
   background: #14110E !important;
   border-top-color: #2C2620 !important;
@@ -528,13 +327,6 @@ body.night footer {
 }
 
 @media (max-width: 768px) {
-  .cover {
-    margin-bottom: 14px !important;
-  }
-  .cover .art {
-    min-height: 490px !important;
-    padding: 1rem 1rem 4.8rem 102px !important;
-  }
   .cover .hero h1 {
     position: absolute !important;
     left: 102px !important;
@@ -545,27 +337,10 @@ body.night footer {
     line-height: 1.2 !important;
     text-align: left !important;
   }
-  .cover .cover-text {
-    padding: 0.45rem 0 0.7rem !important;
-  }
-  .cover .chapters {
-    top: 10px !important;
-    left: 8px !important;
-    width: 82px !important;
-    gap: 5px !important;
-  }
-  .cover .chapters a, .cover .chapters a:hover {
-    height: 76px !important;
-    padding: 3px !important;
-  }
   .cover .chapters a b {
     font-size: 9.5px !important;
   }
-  #map-stage {
-    height: 50dvh !important;
-  }
-  #legend, #legend.open {
-    padding: 4px 8px !important;
+  #legend {
     gap: 6px !important;
   }
   #legend .ramp {
@@ -573,8 +348,6 @@ body.night footer {
     flex: 0 1 90px;
   }
   #swipe-wrap {
-    padding: 6px 12px !important;
-    background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
   #story {
@@ -582,22 +355,11 @@ body.night footer {
   }
   #story .step {
     min-height: auto !important;
-    padding: 10px 12px !important;
-  }
-  #story .step:last-child {
-    padding-bottom: 18px !important;
-  }
-  footer {
-    padding: 1.25rem 1rem calc(74px + env(safe-area-inset-bottom)) !important;
   }
 }
 
-/* === v4 Clean Editorial Polish === */
-
 /* Remove unnecessary borders & hairlines */
 .cover {
-  border-bottom: 0 !important;
-  margin-bottom: 0 !important;
   min-height: 100vh !important;
   min-height: 100dvh !important;
   display: flex;
@@ -616,44 +378,26 @@ body.night footer {
   min-height: 100dvh !important;
   margin: 0 !important;
   border: 0 !important;
-  padding: 1.5rem 1.5rem 7rem 112px !important;
-  background: linear-gradient(transparent 60%, rgba(245, 233, 206, 0.92)), var(--surface) !important;
 }
 
 /* Title + subtitle together directly on the artwork */
-.cover .hero-copy {
-  position: absolute;
-  left: 112px;
-  right: 20px;
-  bottom: 48px;
-  z-index: 2;
-  pointer-events: none;
-}
 .cover .hero-copy h1 {
   position: static !important;
   margin: 0 0 6px !important;
   font-size: clamp(1.2rem, 2.8vw, 2.1rem) !important;
   font-weight: 700 !important;
   line-height: 1.18 !important;
-  letter-spacing: 0.01em !important;
-  text-transform: none !important;
-  color: var(--ink) !important;
-  text-shadow: 0 1px 12px rgba(255, 250, 240, 0.95) !important;
 }
 .cover .hero-copy p {
   margin: 0 !important;
   font-size: clamp(0.76rem, 1.4vw, 0.9rem) !important;
   line-height: 1.4 !important;
-  color: #4F4347 !important;
   max-width: 58ch;
-  text-shadow: 0 1px 10px rgba(255, 250, 240, 0.9) !important;
 }
 
 /* Minimal scroll-down cue on the cover */
 .scroll-cue {
   position: absolute;
-  right: 20px;
-  bottom: 14px;
   z-index: 3;
   font: 500 0.72rem/1 var(--sans);
   letter-spacing: 0.06em;
@@ -668,14 +412,11 @@ body.night footer {
 }
 
 /* Legend: compact, borderless band directly BELOW the map — never overlapping Delhi */
-#legend, #legend.open {
+#legend {
   position: static !important;
   width: 100% !important;
   height: auto !important;
   min-height: 0 !important;
-  padding: 6px 14px !important;
-  background: var(--surface) !important;
-  border: 0 !important;
   border-radius: 0 !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -686,7 +427,7 @@ body.night footer {
   gap: 8px 12px;
   font-size: 0.72rem;
 }
-body.night #legend, body.night #legend.open {
+body.night #legend {
   background: #0F0D0B !important;
 }
 #legend .basti-key {
@@ -694,24 +435,12 @@ body.night #legend, body.night #legend.open {
   padding-left: 0 !important;
 }
 
-/* Swipe wrap: clean, borderless */
-#swipe-wrap {
-  border: 0 !important;
-  padding: 6px 14px 8px !important;
-}
-
 /* Remove harsh borders on cards, map box, and dock */
 #map-box {
   border: 0 !important;
 }
-.card, #inspector {
-  border: 0 !important;
-}
 
 /* Make 2D and Sandbox buttons match identically in style, border, and active state */
-#dock {
-  border-top: 1px solid rgba(120, 95, 70, 0.14) !important;
-}
 #dock .tools > #toggle-3d,
 #dock .tools > #sandbox-link {
   flex: 1;
@@ -768,45 +497,14 @@ footer .cites {
 
 /* Mobile refinements */
 @media (max-width: 768px) {
-  .cover {
-    margin-bottom: 0 !important;
-  }
   .cover .hero,
   .cover .art {
     min-height: 100dvh !important;
     height: 100dvh !important;
   }
-  .cover .hero-copy {
-    left: 102px !important;
-    right: 14px !important;
-    bottom: 44px !important;
-  }
-  .cover .hero-copy h1 {
-    font-size: clamp(1.12rem, 4.8vw, 1.38rem) !important;
-  }
-  .cover .hero-copy p {
-    font-size: 0.74rem !important;
-    line-height: 1.38 !important;
-  }
-  .scroll-cue {
-    left: 102px !important;
-    right: auto !important;
-    bottom: 12px !important;
-  }
-  .cover .chapters {
-    top: 12px !important;
-    left: 8px !important;
-    width: 82px !important;
-    gap: 5px !important;
-  }
-  .cover .chapters a, .cover .chapters a:hover {
-    height: 76px !important;
-    padding: 3px !important;
-  }
   /* Generous clean break before the map section starts */
   #map-stage {
     height: 52dvh !important;
-    padding-top: 16px !important;
   }
   #story .step {
     padding: 12px !important;
@@ -816,30 +514,11 @@ footer .cites {
   }
 }
 
-/* === v5 Minimalist Refinement === */
-
 /* 1. Cover: 6 mini-maps stretch cleanly down the entire left edge (no empty bottom gap) */
 @media (max-width: 768px) {
-  .cover .chapters {
-    top: 10px !important;
-    bottom: 10px !important;
-    left: 8px !important;
-    width: 82px !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    gap: 6px !important;
-  }
   .cover .chapters a,
   .cover .chapters a:hover {
-    flex: 1 1 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 4px !important;
-    display: flex !important;
     flex-direction: column !important;
-    justify-content: center !important;
   }
   .cover .chapters a .thumb {
     flex: 1 1 0 !important;
@@ -847,11 +526,6 @@ footer .cites {
   }
 
   /* Title & subtitle float slightly up on the artwork, not pushed to the very bottom */
-  .cover .hero-copy {
-    left: 104px !important;
-    right: 16px !important;
-    bottom: 14% !important;
-  }
   .cover .hero-copy h1 {
     font-size: clamp(1.18rem, 5vw, 1.45rem) !important;
     margin-bottom: 6px !important;
@@ -863,54 +537,19 @@ footer .cites {
 
   /* Subtle centered scroll-down cue with gentle bounce animation */
   .scroll-cue {
-    left: 50% !important;
-    right: auto !important;
-    bottom: 14px !important;
-    transform: translateX(-50%) !important;
     font-size: 0.72rem !important;
     letter-spacing: 0.08em !important;
-    animation: gentleBounce 2.2s ease-in-out infinite;
     white-space: nowrap;
   }
 }
 
-@keyframes gentleBounce {
-  0%, 100% { transform: translate(-50%, 0); opacity: 0.55; }
-  50% { transform: translate(-50%, 5px); opacity: 0.95; }
-}
-@media (min-width: 769px) {
-  .scroll-cue {
-    left: 50% !important;
-    right: auto !important;
-    bottom: 18px !important;
-    transform: translateX(-50%) !important;
-    animation: gentleBounce 2.2s ease-in-out infinite;
-  }
-}
-
 /* 2. Remove boxy/lined feel on chapters — soft, borderless editorial flow */
-.card {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  padding: 1.25rem 0.5rem !important;
-}
-.stat-row,
-.chart-box,
-details.caveats,
-.whatif {
-  border-top: 0 !important;
-}
 #story .step {
   border-bottom: 0 !important;
 }
-#swipe-wrap {
-  background: transparent !important;
-  border: 0 !important;
-}
 
 /* 3. Quiet, inline legend right below the map with zero extra strip look */
-#legend, #legend.open {
+#legend {
   background: transparent !important;
   border: 0 !important;
   padding: 6px 12px 4px !important;
@@ -977,60 +616,14 @@ body.night #inspector {
 /* 5. Always-subtle tap/click cue right at the top of the map */
 #hint {
   display: block !important;
-  opacity: 0.88 !important;
   top: 8px !important;
   left: 50% !important;
   transform: translateX(-50%) !important;
-  font-size: 0.66rem !important;
   padding: 3px 10px !important;
-  background: rgba(255, 252, 245, 0.85) !important;
-  backdrop-filter: blur(4px);
-  border: 0 !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 body.night #hint {
   background: rgba(15, 13, 11, 0.82) !important;
   color: #F5E9CE !important;
-}
-
-/* === v6 Glass Cards & Inline Legend === */
-
-/* Keep map stage strictly opaque */
-#map-stage,
-#map-box,
-#map {
-  background: var(--paper) !important;
-  opacity: 1 !important;
-}
-
-/* Slim, quiet legend sitting inside the bottom of #map-box (camera padded above it) */
-#map-box #legend,
-#map-box #legend.open {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  z-index: 3 !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 5px 12px !important;
-  background: rgba(255, 252, 245, 0.78) !important;
-  backdrop-filter: blur(8px) saturate(1.1);
-  -webkit-backdrop-filter: blur(8px) saturate(1.1);
-  border: 0 !important;
-  border-radius: 0 !important;
-  display: flex !important;
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  font-size: 0.68rem;
-  line-height: 1.15;
-}
-body.night #map-box #legend,
-body.night #map-box #legend.open {
-  background: rgba(12, 10, 9, 0.78) !important;
 }
 
 /* Frosted-glass colored chapter boxes (not solid flat cream) */
@@ -1050,29 +643,9 @@ body.night .card {
 }
 
 /* Slightly soften cover mini-map glass frames too so the artwork breathes behind them */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: rgba(255, 250, 240, 0.72) !important;
-  backdrop-filter: blur(8px) !important;
-  -webkit-backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.6) !important;
-}
-
-/* === v7 Subtle Scroll Animations === */
 
 /* Smooth reveal for frosted-glass chapter cards as you scroll */
-.step .card {
-  opacity: 0.72;
-  transform: translateY(18px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.2s,
-    box-shadow 0.35s ease;
-  will-change: opacity, transform;
-}
 .step.active .card {
-  opacity: 1;
   transform: translateY(0);
 }
 
@@ -1081,12 +654,6 @@ body.night .card {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  animation: gentleBounce 2.2s ease-in-out infinite !important;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-body:not(.on-cover) .scroll-cue {
-  opacity: 0 !important;
-  pointer-events: none;
 }
 
 
@@ -1094,11 +661,8 @@ body:not(.on-cover) .scroll-cue {
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .step .card,
-  .scroll-cue,
-  #dock::before {
+.scroll-cue {
     animation: none !important;
-    transition: none !important;
-    transform: none !important;
     opacity: 1 !important;
   }
 }
@@ -1112,32 +676,14 @@ body:not(.on-cover) .scroll-cue {
   display: none !important;
 }
 
-/* === v9 Minimalist Clutter-Free & Glass Fix === */
-
 /* Ensure #first-chapter (and all .step .card) render with identical frosted-glass texture */
 #first-chapter .card,
 .step .card {
-  background: rgba(245, 233, 206, 0.72) !important;
-  backdrop-filter: blur(12px) saturate(1.15) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.15) !important;
-  border: 1px solid rgba(255, 255, 255, 0.55) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 8px 28px rgba(69, 14, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
   opacity: 1 !important;
   transform: translateY(0) !important;
 }
-body.night .step .card {
-  background: rgba(20, 17, 14, 0.74) !important;
-  border: 1px solid rgba(245, 233, 206, 0.16) !important;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4) !important;
-}
 
 /* Remove progress line / extra hairline clutter */
-#dock::before,
-#bar {
-  display: none !important;
-  content: none !important;
-}
 #dock {
   border-top: 0 !important;
   box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.05) !important;
@@ -1163,8 +709,6 @@ details.caveats,
   color: var(--ink) !important;
 }
 
-/* === v10 Artwork, Subtle Credit, Hint Auto-Hide, Glass Depth & Mobile Spacing === */
-
 /* Hint fades out smoothly after a few seconds */
 #hint {
   transition: opacity 0.6s ease !important;
@@ -1178,38 +722,9 @@ details.caveats,
 .cover .art {
   overflow: hidden !important;
   padding: 0 !important;
-  background: var(--surface) !important;
-}
-.cover .art .hero-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 0;
-}
-/* Subtle bottom-right credit — never sitting in the middle of the artwork */
-.art-credit {
-  position: absolute;
-  right: 12px;
-  bottom: 10px;
-  z-index: 2;
-  font: 400 0.62rem/1.2 var(--sans);
-  letter-spacing: 0.03em;
-  color: rgba(69, 14, 21, 0.58);
-  text-shadow: 0 1px 6px rgba(255, 250, 240, 0.9);
-  pointer-events: none;
 }
 
 /* Gentle bounce on the centered Scroll ↓ cue */
-@keyframes scrollBounce {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 6px); }
-}
-.scroll-cue {
-  animation: scrollBounce 1.8s ease-in-out infinite !important;
-}
 
 /* More prominent frosted-glass chapter cards, slightly smaller so artwork shows behind */
 #first-chapter .card,
@@ -1217,53 +732,11 @@ details.caveats,
   width: min(350px, 92%) !important;
   padding: 1rem 1.15rem !important;
   background: rgba(245, 233, 206, 0.56) !important;
-  backdrop-filter: blur(18px) saturate(1.35) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.35) !important;
-  border: 1px solid rgba(255, 255, 255, 0.68) !important;
   border-radius: 12px !important;
-  box-shadow: 0 10px 32px rgba(69, 14, 21, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
-}
-body.night .step .card {
-  background: rgba(20, 17, 14, 0.58) !important;
-  backdrop-filter: blur(18px) saturate(1.2) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
-  border: 1px solid rgba(245, 233, 206, 0.22) !important;
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* Mobile: square mini-maps with breathing room from the left edge and between each card */
 @media (max-width: 768px) {
-  .cover .chapters {
-    top: 16px !important;
-    bottom: auto !important;
-    left: 16px !important;
-    width: 68px !important;
-    gap: 10px !important;
-    justify-content: flex-start !important;
-  }
-  .cover .chapters a,
-  .cover .chapters a:hover {
-    flex: none !important;
-    width: 68px !important;
-    height: 68px !important;
-    aspect-ratio: 1 / 1 !important;
-    padding: 4px !important;
-    background: rgba(255, 250, 240, 0.68) !important;
-    backdrop-filter: blur(12px) saturate(1.2) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.72) !important;
-    border-radius: 6px !important;
-  }
-  .cover .hero-copy {
-    left: 102px !important;
-    right: 16px !important;
-    bottom: 14% !important;
-  }
-  .art-credit {
-    right: 10px;
-    bottom: 8px;
-    font-size: 0.58rem;
-  }
   #first-chapter .card,
   .step .card {
     width: 92% !important;
@@ -1271,8 +744,6 @@ body.night .step .card {
     padding: 0.95rem 1.05rem !important;
   }
 }
-
-/* === v11 Full-Height Evenly-Spaced Mini-Maps, Higher Overlay Title, Professional Credit === */
 
 /* Subtle, professional credit in the bottom-right corner */
 .art-credit {
@@ -1294,43 +765,11 @@ body.night .step .card {
   right: 24px !important;
   bottom: 22% !important;
   z-index: 2 !important;
-  background: transparent !important;
-  padding: 0 !important;
   pointer-events: none;
 }
 
 /* Mobile: 6 square mini-maps span the full screen height with consistent gaps */
 @media (max-width: 768px) {
-  .cover .chapters {
-    position: absolute !important;
-    top: 14px !important;
-    bottom: 14px !important;
-    left: 14px !important;
-    width: auto !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-    gap: 10px !important;
-  }
-  .cover .chapters a,
-  .cover .chapters a:hover {
-    flex: 1 1 0 !important;
-    height: auto !important;
-    min-height: 0 !important;
-    width: auto !important;
-    aspect-ratio: 1 / 1 !important;
-    max-width: 78px !important;
-    padding: 4px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-  .cover .hero-copy {
-    left: 108px !important;
-    right: 16px !important;
-    bottom: 24% !important;
-  }
   .art-credit {
     right: 12px;
     bottom: 10px;
@@ -1342,45 +781,15 @@ body.night .step .card {
 @media (max-width: 768px) {
   .cover .chapters {
     position: absolute !important;
-    top: 14px !important;
-    bottom: 14px !important;
-    left: 14px !important;
-    width: 72px !important;
-    height: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
     align-items: center !important;
-    gap: 8px !important;
   }
   .cover .chapters a,
   .cover .chapters a:hover {
-    flex: 0 0 72px !important;
-    width: 72px !important;
-    height: 72px !important;
-    min-width: 72px !important;
-    min-height: 72px !important;
-    max-width: 72px !important;
-    max-height: 72px !important;
-    aspect-ratio: 1 / 1 !important;
-    padding: 4px !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
   }
-  .cover .chapters a .thumb {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-  }
-  .cover .hero-copy {
-    left: 104px !important;
-    right: 16px !important;
-    bottom: 24% !important;
-  }
 }
-
-/* === v13 Persistent Background Artwork, Shadowed Mini-Maps, Darker Active Glass, Clean Sliders === */
 
 /* 1. Fixed background artwork behind cover & chapters (softened behind chapters so it never steals focus) */
 #bg-artwork {
@@ -1413,9 +822,6 @@ body.night #bg-artwork img {
 .cover .art {
   background: transparent !important;
 }
-.cover .art .hero-img {
-  opacity: 0 !important;
-}
 
 /* Keep story/footer transparent enough for the muted background artwork to peek behind glass cards */
 #story {
@@ -1430,15 +836,6 @@ body.night #bg-artwork img {
 }
 
 /* 2. Mini-maps: clean shadow effect (NO glass effect), stretched evenly across the full screen without huge gaps */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: #FFFFFF !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 0 !important;
-  border-radius: 6px !important;
-  box-shadow: 0 8px 20px rgba(69, 14, 21, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
-}
 @media (max-width: 768px) {
   .cover .chapters {
     top: 12px !important;
@@ -1461,7 +858,6 @@ body.night #bg-artwork img {
     min-height: 0 !important;
     max-height: none !important;
     aspect-ratio: auto !important;
-    padding: 5px !important;
   }
   .cover .chapters a .thumb {
     width: 100% !important;
@@ -1470,66 +866,18 @@ body.night #bg-artwork img {
   }
 }
 
-/* 3. Chapters: glass & text get darker/crisper as you reach each chapter; last chapter slightly faded */
-.step .card {
-  background: rgba(245, 233, 206, 0.42) !important;
-  color: rgba(69, 14, 21, 0.72) !important;
-  backdrop-filter: blur(14px) saturate(1.2) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  transition: background-color 0.45s ease, color 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease !important;
-}
-.step.active .card {
-  background: rgba(235, 218, 180, 0.78) !important;
-  color: #450E15 !important;
-  box-shadow: 0 12px 34px rgba(69, 14, 21, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
-}
-#sandbox.step .card {
-  opacity: 0.82 !important;
-}
-#sandbox.step.active .card {
-  opacity: 0.88 !important;
-}
-body.night .step .card {
-  background: rgba(15, 13, 11, 0.55) !important;
-  color: rgba(245, 233, 206, 0.72) !important;
-}
-body.night .step.active .card {
-  background: rgba(10, 8, 7, 0.86) !important;
-  color: #F5E9CE !important;
-}
-
-/* 4. Remove outline/focus border from tree canopy slider & Day/Night slider */
-#canopy-slider,
-#swipe-range,
-#canopy-slider:focus,
-#swipe-range:focus,
-#canopy-slider:focus-visible,
-#swipe-range:focus-visible {
-  outline: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
 /* 5. Scroll cue bounces gently on BOTH mobile and laptop, fades out when leaving cover */
-@keyframes scrollBounce {
-  0%, 100% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 7px); }
-}
 .scroll-cue {
   left: 50% !important;
   right: auto !important;
   bottom: 16px !important;
   transform: translateX(-50%) !important;
-  animation: scrollBounce 1.7s ease-in-out infinite !important;
   transition: opacity 0.35s ease !important;
 }
 body:not(.on-cover) .scroll-cue {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-
-/* === v14 No Glowing Borders & Crisp, Darker Active Chapters === */
 
 /* Remove the white/glowing borders and inset highlights from ALL chapter cards */
 #first-chapter .card,
@@ -1548,18 +896,14 @@ body.night .step.active .card {
 
 /* Inactive chapters: softer, lighter, more translucent */
 .step .card {
-  background: rgba(245, 233, 206, 0.38) !important;
   color: rgba(69, 14, 21, 0.58) !important;
   opacity: 0.72 !important;
-  backdrop-filter: blur(10px) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
   transition: background-color 0.35s ease, color 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease !important;
 }
 
 /* Active chapter: noticeably darker, richer glass and crisp, full-contrast text */
 .step.active .card,
 #first-chapter.active .card {
-  background: rgba(226, 205, 162, 0.90) !important;
   color: #36090F !important;
   opacity: 1 !important;
   backdrop-filter: blur(14px) !important;
@@ -1577,19 +921,11 @@ body.night .step.active .card {
 
 /* Keep night chapter crisp and dark when active */
 body.night .step .card {
-  background: rgba(15, 13, 11, 0.45) !important;
   color: rgba(245, 233, 206, 0.55) !important;
   opacity: 0.7 !important;
 }
 body.night .step.active .card {
-  background: rgba(10, 8, 7, 0.92) !important;
-  color: #F5E9CE !important;
   opacity: 1 !important;
-}
-body.night .step.active .card h2,
-body.night .step.active .card p,
-body.night .step.active .card strong {
-  color: #F5E9CE !important;
 }
 
 /* Ensure the last chapter (#sandbox) also stays crisp when active, slightly softer when not */
@@ -1600,22 +936,8 @@ body.night .step.active .card strong {
   opacity: 0.94 !important;
 }
 
-/* === v15 Continuity, Mini-Map Glass, Readable Subtitle, Night Contrast & Slider Cleanup === */
-
-/* 1. Mini-maps: warm tinted frosted glass that blends with the terracotta/cream artwork (no stark white, no glow) */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: rgba(69, 14, 21, 0.14) !important;
-  backdrop-filter: blur(10px) saturate(1.1) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(1.1) !important;
-  border: 0 !important;
-  border-radius: 6px !important;
-  box-shadow: 0 6px 16px rgba(69, 14, 21, 0.16) !important;
-}
-
 /* 2. Seamless transition from cover to map (remove the white break so the artwork feels continuous) */
 #map-stage {
-  background: transparent !important;
   padding-top: 0 !important;
 }
 #map-box {
@@ -1631,19 +953,7 @@ body.night .step.active .card strong {
 @media (max-width: 768px) {
   #map-stage {
     padding-top: 0 !important;
-    background: transparent !important;
   }
-}
-
-/* 3. Readable intro title & subtitle using deep burgundy/ink from your palette */
-.cover .hero-copy h1 {
-  color: #36090F !important;
-  text-shadow: 0 1px 10px rgba(245, 233, 206, 0.92), 0 0 18px rgba(255, 250, 240, 0.8) !important;
-}
-.cover .hero-copy p {
-  color: #450E15 !important;
-  font-weight: 500 !important;
-  text-shadow: 0 1px 8px rgba(245, 233, 206, 0.95), 0 0 14px rgba(255, 250, 240, 0.9) !important;
 }
 
 /* 4. Remove ALL outlines / borders / focus rings from sliders */
@@ -1653,9 +963,6 @@ input[type="range"]:focus-visible,
 input[type="range"]:active,
 #canopy-slider,
 #swipe-range {
-  outline: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
@@ -1735,45 +1042,11 @@ body.night footer .cites {
   color: #DFD5C2 !important;
 }
 
-/* === v16 Gallery Mini-Maps, Non-Overlapping Night Slider & Readable Hero Copy === */
-
-/* 1. Mini-maps: crisp art-gallery print feel (warm off-white matte card, subtle shadow, zero heavy glass blur) */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: #FAF6EE !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: 1px solid rgba(69, 14, 21, 0.08) !important;
-  border-radius: 4px !important;
-  box-shadow: 0 6px 18px rgba(45, 22, 18, 0.14), 0 1px 4px rgba(0, 0, 0, 0.06) !important;
-  padding: 5px !important;
-}
-
 /* 2. Day/Night slider: opaque, solid strip tucked cleanly below the map so chapter cards never bleed through or overlap */
 #swipe-wrap,
 body.c2 #swipe-wrap {
-  position: relative !important;
-  z-index: 6 !important;
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
   border-radius: 0 !important;
   border: 0 !important;
-  border-top: 1px solid rgba(245, 233, 206, 0.12) !important;
-  padding: 10px 16px 8px !important;
-  background: #0F0D0B !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 4px 10px !important;
-}
-body.c2:not(.night) #swipe-wrap {
-  background: #F5E9CE !important;
-  border-top-color: rgba(69, 14, 21, 0.1) !important;
-}
-body:not(.c2) #swipe-wrap {
-  display: none !important;
 }
 #swipe-wrap small {
   margin-top: 2px !important;
@@ -1804,8 +1077,6 @@ body.c2 #c2 .card {
   ) !important;
   padding: 10px 14px 10px 12px !important;
   border-radius: 6px !important;
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
 }
 .cover .hero-copy h1 {
   color: #2D070C !important;
@@ -1824,8 +1095,6 @@ body.c2 #c2 .card {
     padding: 8px 10px !important;
   }
 }
-
-/* === v17 Fix Night Slider Shift, Eliminate Scroll Lag & Slightly Dark Grey Mini-Maps === */
 
 /* 1. Reset left/right/transform on #swipe-wrap so it spans full width centered cleanly */
 #swipe-wrap,
@@ -1885,28 +1154,8 @@ body.night .step.active .card {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-#map-box #legend,
-#map-box #legend.open {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: rgba(255, 252, 245, 0.92) !important;
-}
-body.night #map-box #legend,
-body.night #map-box #legend.open {
-  background: rgba(12, 10, 9, 0.92) !important;
-}
 
 /* 3. Slightly dark grey mini-map cards (clean art-gallery matte feel, no white glare, no blur) */
-.cover .chapters a,
-.cover .chapters a:hover {
-  background: #524D47 !important;
-  border: 0 !important;
-  border-radius: 4px !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22) !important;
-  padding: 5px !important;
-}
-
-/* === v18 Warm Translucent Mini-Maps & Filled Slider Progress === */
 
 /* 1. Mini-maps: warm cream wash matching the title backing, slightly translucent */
 .cover .chapters a,
@@ -1997,132 +1246,16 @@ body.night #canopy-slider::-moz-range-track {
   ) !important;
 }
 
-#swipe-range,
-#swipe-range:focus,
-#swipe-range:focus-visible,
-#canopy-slider,
-#canopy-slider:focus,
-#canopy-slider:focus-visible {
-  outline: none !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-
 /* === v21 Desktop Layout Restore (Mobile Untouched) === */
 @media (min-width: 769px) {
-  .cover {
-    position: relative !important;
-    height: 100dvh !important;
-    min-height: 600px !important;
-    display: flex !important;
-    flex-direction: column !important;
-  }
-  .cover .hero {
-    position: relative !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    height: auto !important;
-  }
-  .cover .art {
-    position: relative !important;
-    flex: 1 1 auto !important;
-    height: 100% !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-  .cover .hero-copy {
-    position: absolute !important;
-    left: 48px !important;
-    right: 48px !important;
-    bottom: 116px !important;
-    max-width: 760px !important;
-    z-index: 3 !important;
-  }
-  .cover .chapters {
-    position: relative !important;
-    z-index: 3 !important;
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-    width: min(1180px, 100% - 3rem) !important;
-    margin: 0 auto !important;
-    padding: 0.75rem 0 1.1rem !important;
-  }
   .cover .chapters a,
   .cover .chapters a:hover {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    height: 92px !important;
-    padding: 6px !important;
-  }
-  .cover .chapters a .thumb {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
   }
 
   /* Restore two-column editorial story layout on desktop */
-  #map-stage {
-    position: sticky !important;
-    top: 0 !important;
-    height: calc(100dvh - var(--dock)) !important;
-    padding: 12px 12px 0 var(--col) !important;
-    display: flex !important;
-    flex-direction: column !important;
-    z-index: 1 !important;
-  }
-  #map-box {
-    position: relative !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    width: 100% !important;
-  }
-  #map {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-  }
-  #story {
-    position: relative !important;
-    z-index: 2 !important;
-    margin-top: calc(var(--dock) - 100dvh) !important;
-    padding-bottom: var(--dock) !important;
-    pointer-events: none !important;
-  }
-  .step {
-    min-height: calc(100dvh - var(--dock)) !important;
-    display: flex !important;
-    align-items: center !important;
-    padding: 1.5rem 0 1.5rem 16px !important;
-  }
-  .card {
-    width: calc(var(--col) - 28px) !important;
-    max-width: 380px !important;
-    pointer-events: auto !important;
-  }
-  #zoom {
-    position: absolute !important;
-    left: 10px !important;
-    top: 10px !important;
-    right: auto !important;
-    bottom: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    z-index: 4 !important;
-  }
-  #dock {
-    position: fixed !important;
-    left: var(--col) !important;
-    right: 0 !important;
-    margin: 0 auto !important;
-    width: max-content !important;
-    bottom: 12px !important;
-    z-index: 20 !important;
-  }
 }
 
 /* === v22 Desktop Background Artwork & Shared Design Polish (Mobile Untouched) === */
@@ -2133,7 +1266,6 @@ body.night #canopy-slider::-moz-range-track {
     z-index: 0 !important;
   }
   #bg-artwork img {
-    opacity: 0.18 !important;
     filter: saturate(0.75) !important;
   }
   body.on-cover #bg-artwork img {
@@ -2146,18 +1278,6 @@ body.night #canopy-slider::-moz-range-track {
   }
 
   /* Let the artwork show through the cover & story columns while keeping the map stage opaque */
-  .cover {
-    position: relative !important;
-    z-index: 2 !important;
-    background: transparent !important;
-  }
-  .cover .art {
-    background: transparent !important;
-  }
-  #story,
-  footer {
-    background: transparent !important;
-  }
   #map-stage,
   #map-box,
   #map {
@@ -2166,25 +1286,6 @@ body.night #canopy-slider::-moz-range-track {
   }
 
   /* Keep the 6 mini-maps in a clean horizontal gallery strip on desktop (no vertical phone stack) */
-  .cover .chapters {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    flex-direction: row !important;
-    gap: 14px !important;
-    width: min(1180px, 100% - 3rem) !important;
-    height: auto !important;
-  }
-  .cover .chapters a,
-  .cover .chapters a:hover {
-    flex: 1 1 0 !important;
-    width: auto !important;
-    height: 92px !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    background: rgba(250, 245, 234, 0.76) !important;
-    border: 0 !important;
-    box-shadow: 0 6px 16px rgba(45, 22, 18, 0.14) !important;
-  }
 
   /* Progressive darkening & crisp contrast on active chapter cards (matching mobile UX) */
   .step .card {
@@ -2217,24 +1318,7 @@ body.night #canopy-slider::-moz-range-track {
   }
 
   /* Keep legend tucked cleanly inside the bottom of #map-box on desktop */
-  #map-box #legend,
-  #map-box #legend.open {
-    position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    background: rgba(255, 252, 245, 0.92) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-  }
-  body.night #map-box #legend,
-  body.night #map-box #legend.open {
-    background: rgba(12, 10, 9, 0.92) !important;
-  }
 }
-
-/* === v23 Desktop Slider Border Cleanup & Shared Mobile Polish === */
 
 /* Remove slider borders/outlines/focus rings across both desktop and mobile */
 input[type="range"],
@@ -2254,12 +1338,6 @@ input[type="range"]:active,
 
 @media (min-width: 769px) {
   /* Remove dock/progress clutter and hint pills on desktop to match mobile minimalism */
-  #dock::before,
-  #bar,
-  #scale-note {
-    display: none !important;
-    content: none !important;
-  }
   #dock {
     border-top: 0 !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
@@ -2288,32 +1366,12 @@ input[type="range"]:active,
   }
 
   /* Keep desktop-specific navigability intact */
-  .cover .chapters {
-    display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
-    flex-direction: row !important;
-    gap: 14px !important;
-    width: min(1180px, 100% - 3rem) !important;
-    height: auto !important;
-  }
-  .cover .chapters a,
-  .cover .chapters a:hover {
-    flex: 1 1 0 !important;
-    width: auto !important;
-    height: 92px !important;
-    min-width: 0 !important;
-    max-width: none !important;
-  }
-  #zoom {
-    display: flex !important;
-  }
 }
 
 /* === v24 Consolidated Desktop Layout (Mobile Untouched) === */
 @media (min-width: 769px) {
   :root {
     --col: clamp(310px, 32vw, 400px);
-    --dock: 64px;
   }
 
   /* Cover: full viewport with artwork behind and a clean 6-card horizontal strip at the bottom */
@@ -2345,11 +1403,8 @@ input[type="range"]:active,
     position: absolute !important;
     left: 48px !important;
     right: 48px !important;
-    bottom: 92px !important;
     max-width: 740px !important;
     z-index: 3 !important;
-    background: linear-gradient(90deg, rgba(250, 245, 234, 0.86) 0%, rgba(250, 245, 234, 0.70) 75%, rgba(250, 245, 234, 0.2) 100%) !important;
-    padding: 12px 16px !important;
     border-radius: 6px !important;
   }
   .cover .chapters {
@@ -2388,20 +1443,10 @@ input[type="range"]:active,
 
   /* Two-column story + sticky map stage */
   #map-stage {
-    position: sticky !important;
-    top: 0 !important;
-    height: calc(100dvh - var(--dock)) !important;
-    padding: 12px 12px 0 var(--col) !important;
     display: flex !important;
     flex-direction: column !important;
-    background: var(--paper) !important;
-    z-index: 1 !important;
   }
   #map-box {
-    position: relative !important;
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    width: 100% !important;
     background: var(--paper) !important;
   }
   #map {
@@ -2410,56 +1455,21 @@ input[type="range"]:active,
     width: 100% !important;
     height: 100% !important;
   }
-  #map-box #legend,
-  #map-box #legend.open {
-    position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    background: rgba(255, 252, 245, 0.94) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    z-index: 3 !important;
-  }
-  body.night #map-box #legend,
-  body.night #map-box #legend.open {
-    background: rgba(12, 10, 9, 0.94) !important;
-  }
 
   #story {
-    position: relative !important;
-    z-index: 2 !important;
-    margin-top: calc(var(--dock) - 100dvh) !important;
-    padding-bottom: 24px !important;
     pointer-events: none !important;
     background: transparent !important;
   }
   .step {
-    min-height: calc(100dvh - var(--dock)) !important;
     display: flex !important;
     align-items: center !important;
-    padding: 1.5rem 0 1.5rem 16px !important;
   }
   .card {
-    width: calc(var(--col) - 28px) !important;
-    max-width: 380px !important;
     pointer-events: auto !important;
     border: 0 !important;
   }
 
   /* Controls & dock clearance */
-  #zoom {
-    position: absolute !important;
-    left: 10px !important;
-    top: 10px !important;
-    right: auto !important;
-    bottom: auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    z-index: 4 !important;
-  }
   #dock {
     position: fixed !important;
     left: var(--col) !important;
@@ -2469,12 +1479,6 @@ input[type="range"]:active,
     bottom: 12px !important;
     z-index: 20 !important;
   }
-  footer {
-    position: relative !important;
-    z-index: 4 !important;
-    background: transparent !important;
-    padding: 1.5rem 1.5rem calc(var(--dock) + 28px) !important;
-  }
 }
 
 /* === v25 Desktop Legend Containment, Chapter Clearance & Footer Break (Mobile Untouched) === */
@@ -2483,7 +1487,6 @@ input[type="range"]:active,
     position: sticky !important;
     top: 0 !important;
     height: calc(100dvh - var(--dock)) !important;
-    padding: 12px 12px 0 var(--col) !important;
     overflow: hidden !important;
     z-index: 1 !important;
   }
@@ -2494,31 +1497,10 @@ input[type="range"]:active,
     width: 100% !important;
     overflow: hidden !important;
   }
-  #map-box #legend,
-  #map-box #legend.open {
-    position: absolute !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 6px 14px !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    z-index: 4 !important;
-    box-sizing: border-box !important;
-  }
-  #zoom {
-    left: auto !important;
-    right: 12px !important;
-    top: 12px !important;
-    bottom: auto !important;
-  }
   #story {
     position: relative !important;
     z-index: 2 !important;
     margin-top: calc(var(--dock) - 100dvh) !important;
-    padding-bottom: 56px !important;
   }
   .step {
     padding: 1.5rem 14px 1.5rem 14px !important;
@@ -2533,18 +1515,11 @@ input[type="range"]:active,
     margin-top: 32px !important;
     background: var(--paper) !important;
     border-top: 1px solid var(--line) !important;
-    padding: 1.75rem 1.5rem calc(var(--dock) + 24px) !important;
-  }
-  body.at-end #map-stage {
-    z-index: 0 !important;
   }
 }
 
 /* === v26 Desktop Map-Side 2D & Sandbox Controls (Mobile Untouched) === */
 @media (min-width: 769px) {
-  #map-stage {
-    padding: 12px 12px 12px var(--col) !important;
-  }
   #zoom {
     position: absolute !important;
     left: auto !important;
@@ -2553,7 +1528,6 @@ input[type="range"]:active,
     bottom: auto !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 4px !important;
     z-index: 5 !important;
   }
   #zoom button {
@@ -2561,7 +1535,6 @@ input[type="range"]:active,
     border: 1px solid var(--line) !important;
     color: var(--ink) !important;
     border-radius: 4px !important;
-    padding: 0.35rem 0.65rem !important;
     font-size: 0.8rem !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
   }
@@ -2569,10 +1542,8 @@ input[type="range"]:active,
     position: absolute !important;
     left: auto !important;
     right: 12px !important;
-    top: 118px !important;
     bottom: auto !important;
     margin: 0 !important;
-    width: auto !important;
     min-height: 0 !important;
     padding: 0 !important;
     background: transparent !important;
@@ -2587,7 +1558,6 @@ input[type="range"]:active,
   #map-box #dock .tools {
     display: flex !important;
     flex-direction: column !important;
-    gap: 4px !important;
     align-items: stretch !important;
   }
   #map-box #dock .tools > #toggle-3d,
@@ -2597,7 +1567,6 @@ input[type="range"]:active,
     background: rgba(255, 252, 245, 0.92) !important;
     border: 1px solid var(--line) !important;
     border-radius: 4px !important;
-    padding: 0.35rem 0.65rem !important;
     font: 400 0.8rem/1.4 var(--sans) !important;
     letter-spacing: normal !important;
     color: var(--ink) !important;
@@ -2623,9 +1592,6 @@ input[type="range"]:active,
     border-color: #F5E9CE !important;
     color: #450E15 !important;
   }
-  footer {
-    padding: 1.75rem 1.5rem 2.25rem !important;
-  }
 }
 
 /* === v27 Desktop Scroll Cue & Artwork Credit Below Mini-Maps (Mobile Untouched) === */
@@ -2633,13 +1599,10 @@ input[type="range"]:active,
   header.cover {
     display: flex !important;
     flex-direction: column !important;
-    min-height: 100dvh !important;
-    height: auto !important;
   }
   header.cover .hero {
     position: relative !important;
     flex: 1 1 auto !important;
-    min-height: 460px !important;
   }
   header.cover .chapters {
     order: 2 !important;
@@ -2653,7 +1616,6 @@ input[type="range"]:active,
     right: auto !important;
     bottom: auto !important;
     transform: none !important;
-    animation: desktopScrollBounce 1.8s ease-in-out infinite !important;
     align-self: center !important;
     margin: 0.35rem auto 0.25rem !important;
     padding: 0.25rem 0.5rem !important;
@@ -2667,7 +1629,6 @@ input[type="range"]:active,
     bottom: auto !important;
     align-self: flex-end !important;
     width: min(1180px, 100% - 3rem) !important;
-    margin: 0 auto 0.9rem !important;
     text-align: right !important;
     pointer-events: auto !important;
     z-index: 3 !important;
@@ -2675,13 +1636,6 @@ input[type="range"]:active,
 }
 
 /* === v29 Desktop Legend Fix Only === */
-@media (min-width: 769px) {
-  #map-box #legend,
-  #map-box #legend.open {
-    display: flex !important;
-    z-index: 6 !important;
-  }
-}
 
 /* === v31 Mobile Cover Polish (Desktop Untouched) === */
 @media (max-width: 768px) {
@@ -2723,94 +1677,46 @@ input[type="range"]:active,
   }
 }
 
-@keyframes desktopScrollBounce {
-  0%, 100% { transform: translateY(0); opacity: 0.65; }
-  50% { transform: translateY(6px); opacity: 1; }
-}
-@keyframes mobileScrollBounce {
-  0%, 100% { transform: translate(-50%, 0); opacity: 0.6; }
-  50% { transform: translate(-50%, 6px); opacity: 1; }
-}
-@media (max-width: 768px) {
-  .scroll-cue {
-    animation: mobileScrollBounce 1.8s ease-in-out infinite !important;
-  }
-}
+/* Headings and subheadings */
+.cover .hero-copy p{font-family:var(--serif)}
+/* Scroll cue bounce (uses translate, so it works alongside the centring transform) */
+.scroll-cue{animation:cueBounce 1.6s ease-in-out infinite}
+@keyframes cueBounce{0%,100%{translate:0 0}50%{translate:0 6px}}
 
 @media (min-width: 769px) {
-  header.cover {
-    min-height: 100dvh !important;
-    padding-top: 0 !important;
-    justify-content: flex-start !important;
-  }
-  header.cover .hero {
-    min-height: 360px !important;
-  }
-  header.cover .hero-copy {
-    top: 34px !important;
-    bottom: auto !important;
-    left: 48px !important;
-    right: 48px !important;
-    background: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-  }
-  header.cover .hero-copy h1,
-  header.cover .hero-copy p {
-    background: none !important;
-    text-shadow: 0 1px 12px rgba(255, 250, 240, 0.92) !important;
-  }
-  header.cover .chapters {
-    margin-top: -12px !important;
-    padding: 0.25rem 0 0.7rem !important;
-  }
-  header.cover .art-credit {
-    margin-bottom: 0.45rem !important;
-  }
+  :root{--dock:0px}
 
-  /* Tighten vertical spacing between chapters and let muted artwork run behind */
-  #story {
-    margin-top: calc(var(--dock) - 96dvh) !important;
-    padding-bottom: 16px !important;
-    background: transparent !important;
-  }
-  .step {
-    min-height: 76dvh !important;
-    padding: 0.85rem 14px !important;
-  }
-  #sandbox.step {
-    min-height: auto !important;
-    padding-bottom: 1.5rem !important;
-  }
+  /* Title directly on the light part of the painting */
+  .cover .hero-copy{top:8% !important;bottom:auto !important;background:none !important;padding:0 !important}
 
-  /* Consistent button spacing across #zoom and #dock controls */
-  #zoom {
-    gap: 8px !important;
-  }
-  #map-box #dock {
-    top: auto !important;
-    bottom: 66px !important;
-  }
-  #map-box #dock .tools {
-    gap: 8px !important;
-  }
+  /* Cover fits one screen, mini-maps sit a little higher */
+  header.cover{height:100dvh !important;min-height:480px !important}
+  header.cover .hero{min-height:0 !important}
+  header.cover .art-credit{margin:0 auto 2.5rem !important}
+  body:not(.on-cover) header.cover .scroll-cue{opacity:0 !important}
 
-  /* Prevent footer from covering the legend/map at the very end */
-  #map-stage {
-    z-index: 6 !important;
-  }
-  footer {
-    position: relative !important;
-    z-index: 20 !important;
-    margin-top: 24px !important;
-    background: rgba(255, 255, 255, 0.94) !important;
-  }
-  body.night footer {
-    background: rgba(15, 13, 11, 0.94) !important;
-  }
+  /* Faint painting beside the chapters only, no strip under the map */
+  #bg-artwork img{opacity:0.14 !important}
+  #map-stage{background:linear-gradient(90deg,transparent var(--col),var(--paper) var(--col)) !important;padding:12px 12px 0 var(--col) !important}
+  #legend{background:var(--paper) !important}
+
+  /* Tighter chapters */
+  .step{min-height:64dvh !important;scroll-margin-top:18dvh}
+  #story #first-chapter{align-items:flex-end !important;scroll-margin-top:0}
+  #story #sandbox{scroll-margin-top:0}
+  #story{padding-bottom:24px !important}
+
+  /* Footer stays in the chapter column, clear of the map legend */
+  footer{width:var(--col) !important;margin:0 !important;padding:1.25rem 1rem !important}
+  #inspector{bottom:64px !important}
+
+  /* Even spacing: +, −, Reset view, 2D, Sandbox */
+  #zoom{width:92px;gap:6px !important}
+  #zoom button{height:32px;padding:0 !important}
+  #map-box #dock{top:126px !important;width:92px !important}
+  #map-box #dock .tools{gap:6px !important;width:100%}
+  #map-box #dock .tools > #toggle-3d,
+  #map-box #dock .tools > #sandbox-link{height:32px;padding:0 !important}
 }
 </style>
 
@@ -2819,7 +1725,7 @@ input[type="range"]:active,
 <div id="bg-artwork" aria-hidden="true"><img src="./artwork.jpg" alt="" onerror="this.style.display='none'" /></div>
 <header class="cover" id="cover">
   <div class="hero">
-    <div class="art"><img src="./artwork.jpg" alt="Artwork by Arpan Khatri" class="hero-img" onerror="this.style.display='none'" /><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
+    <div class="art"><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
     <div class="hero-copy">
       <h1>Delhi Urban Heat &amp; Climate Justice</h1>
       <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p>
@@ -2830,10 +1736,8 @@ input[type="range"]:active,
 </header>
 <div id="map-stage"><div id="map-box"><div id="map"></div><div id="zoom"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="reset-view">Reset view</button></div>
 <div id="dock">
-<nav aria-label="Jump to chapter"><button data-go="cover" aria-label="Back to cover">↑</button><button data-go="first-chapter" aria-label="Chapter 1: Daytime trap">1</button><button data-go="c2" aria-label="Chapter 2: Nighttime flip">2</button><button data-go="c3" aria-label="Chapter 3: Canopy cooling">3</button><button data-go="c4" aria-label="Chapter 4: Double burden">4</button><button data-go="c5" aria-label="Chapter 5: Hotspots">5</button><button data-go="sandbox" aria-label="Chapter 6: Your ward">6</button></nav>
 <div class="tools">
   
-  <select id="layer-select" aria-label="Map layer"></select>
   <button id="toggle-3d" aria-pressed="false" aria-label="Switch to 2D view">2D</button>
   <a class="btn" id="sandbox-link" href="#sandbox">Sandbox</a>
 </div></div>
@@ -2841,7 +1745,7 @@ input[type="range"]:active,
   <div id="legend">
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
-    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div><div id="scale-note" aria-live="polite"></div></div>
+    <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div></div>
     <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more vulnerable people<br>→ hotter by day<br>thirds of all hexagons</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
@@ -2980,6 +1884,14 @@ input[type="range"]:active,
       center: [77.14, 28.64], zoom: 10.1, pitch: 44, bearing: -12, antialias: true
     });
 
+    // Shared by applyLayer() and the load handler
+    let lastHeightExpr = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
+    const origSetPaint = map.setPaintProperty.bind(map);
+    function setExtrusionHeight(expr) {
+      lastHeightExpr = expr;
+      origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? expr : 0);
+    }
+
     const BOUNDS = [[76.83, 28.40], [77.35, 28.89]];
     let currentLayer = 'day';
     // Zoom until the whole Delhi outline (with tilt and rotation) just fits the map
@@ -3023,16 +1935,6 @@ input[type="range"]:active,
       new maplibregl.Marker({ element: el }).setLngLat([x, y]).addTo(map);
     });
 
-    // Show the map credits for a few seconds once the map is in view, then leave only the "i"
-    new IntersectionObserver((es, o) => {
-      if (!es[0].isIntersecting) return;
-      o.disconnect();
-      setTimeout(() => {
-        const el = document.querySelector('.maplibregl-ctrl-attrib');
-        if (el) { el.classList.remove('maplibregl-compact-show'); el.removeAttribute('open'); }
-      }, 4000);
-    }, { threshold: 0.6 }).observe($('map'));
-
     // Controls that work before the data loads
     const hideHint = () => { const h = $('hint'); if (h) h.classList.add('gone'); };
     if (mq.matches) $('hint').textContent = 'Tap any ward for details · two fingers to move & zoom'; else $('hint').textContent = 'Click any ward for details · drag to move · Ctrl + scroll to zoom';
@@ -3050,7 +1952,6 @@ input[type="range"]:active,
     $('zoom-in').onclick = () => { hideHint(); map.zoomIn(); };
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
-    document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
     document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => {
       e.preventDefault();
       if (a.id === 'sandbox-link' && a.classList.contains('on')) {
@@ -3065,8 +1966,6 @@ input[type="range"]:active,
       go(a.hash.slice(1));
     });
     $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
-    document.querySelectorAll('.pill[data-btn]').forEach(p => $('layer-select').add(new Option(p.textContent, p.dataset.btn)));
-    $('layer-select').onchange = e => applyLayer(e.target.value);
     // Darken only the basemap; data layers keep their colours
     let mapIsNight = false;
     const dayPaint = [];
@@ -3108,8 +2007,6 @@ input[type="range"]:active,
           .forEach((v, i) => css.setProperty(THEME[i], v));
       }
       document.body.classList.toggle('night', t > 0 && parseInt(mix('#FFFFFF', '#000000', t).slice(1, 3), 16) <= 118);
-      sel.addEventListener('input', () => { syncWardOutline(); });
-      map.on('idle', () => { if (sel && sel.value) syncWardOutline(); });
       nightMap();
     }
 
@@ -3119,7 +2016,7 @@ input[type="range"]:active,
       document.body.classList.toggle('at-end', document.querySelector('footer').getBoundingClientRect().top < innerHeight - 4);
       const sb = $('sandbox').getBoundingClientRect();
       $('sandbox-link').classList.toggle('on', sb.top < innerHeight * 0.65 && sb.bottom > 0);
-      const onCover = $('cover').getBoundingClientRect().bottom > innerHeight * 0.4;
+      const onCover = $('cover').getBoundingClientRect().bottom > innerHeight * (mq.matches ? 0.4 : 0.85);
       document.body.classList.toggle('on-cover', onCover);
       if (onCover) {
         const inspEl = $('inspector');
@@ -3152,7 +2049,6 @@ input[type="range"]:active,
       document.getElementById('leg-max').textContent = maxL;
       $('biv-legend').style.display = showBiv ? 'flex' : 'none';
       $('ramp').style.opacity = 1;
-      $('scale-note').textContent = '';
       $('ramp').style.display = showBiv ? 'none' : '';
     }
 
@@ -3177,7 +2073,6 @@ input[type="range"]:active,
           setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
         }
       } catch (err) { console.warn('Legend update error:', err); }
-      $('layer-select').value = mode;
       if (mode === 'day' || mode === 'night') { $('swipe-range').value = mode === 'night' ? 100 : 0; syncSliderFill($('swipe-range')); }
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.9);
       document.querySelectorAll('.pill[data-btn]').forEach(p => p.classList.toggle('active', p.dataset.btn === mode));
@@ -3236,7 +2131,6 @@ input[type="range"]:active,
         map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
       });
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', ward ? 0.75 : 0.9);
-      if (typeof syncWardOutline === 'function') syncWardOutline();
     }
 
     function drawMiniCharts(summary) {
@@ -3351,9 +2245,6 @@ input[type="range"]:active,
       map.addLayer({ id: 'hex-lines', type: 'line', source: 'h3', layout: hidden, paint: { 'line-color': 'rgba(30,30,28,0.16)', 'line-width': 0.5 } });
       map.addLayer({ id: 'sel-glow', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#FFF8E7', 'line-width': 6, 'line-blur': 4, 'line-opacity': 0.75 } });
       map.addLayer({ id: 'sel-line', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#432E6F', 'line-width': 1.4, 'line-opacity': 0.65 } });
-      map.addSource('selected-ward', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
-      map.addLayer({ id: 'sel-ward-glow', type: 'line', source: 'selected-ward', layout: hidden, paint: { 'line-color': '#FFF8E7', 'line-width': 7, 'line-blur': 3, 'line-opacity': 0.95 } });
-      map.addLayer({ id: 'sel-ward-line', type: 'line', source: 'selected-ward', layout: hidden, paint: { 'line-color': '#432E6F', 'line-width': 3, 'line-opacity': 1 } });
 
       map.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => map.moveLayer(l.id));
 
@@ -3394,14 +2285,6 @@ input[type="range"]:active,
       };
 
       // 2D / 3D Toggle (flattens extrusion heights completely in 2D)
-      let lastHeightExpr = ['interpolate', ['linear'], ['get', 'lst_day_c'], 36, 120, 47, 4200];
-
-      const origSetPaint = map.setPaintProperty.bind(map);
-      function setExtrusionHeight(expr) {
-        lastHeightExpr = expr;
-        origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? expr : 0);
-      }
-
       document.getElementById('toggle-3d').onclick = () => {
         is3D = !is3D;
         const b = $('toggle-3d');
@@ -3416,47 +2299,6 @@ input[type="range"]:active,
       };
 
             // Ward Dropdown Jump
-      const syncWardOutline = () => {
-        const ward = (sel.value || '').trim();
-        const wardLower = ward.toLowerCase();
-        const matchedNames = ward && wardsGeo
-          ? wardsGeo.features
-              .map(ft => ft.properties && ft.properties.WardName)
-              .filter(n => n && String(n).trim().toLowerCase() === wardLower)
-          : [];
-        const filterNames = matchedNames.length ? [...new Set(matchedNames)] : (ward ? [ward] : []);
-        const src = map.getSource('selected-ward');
-        if (src) {
-          const feats = ward && wardsGeo
-            ? wardsGeo.features.filter(ft => ft.properties && String(ft.properties.WardName || '').trim().toLowerCase() === wardLower)
-            : [];
-          src.setData({ type: 'FeatureCollection', features: feats });
-        }
-        ['sel-glow', 'sel-line'].forEach(id => {
-          if (!map.getLayer(id)) return;
-          map.setFilter(id, filterNames.length ? ['in', ['get', 'WardName'], ['literal', filterNames]] : ['==', ['get', 'WardName'], '']);
-          map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
-          try { map.moveLayer(id); } catch (_) {}
-        });
-        if (map.getLayer('sel-ward-glow')) {
-          map.setLayoutProperty('sel-ward-glow', 'visibility', ward ? 'visible' : 'none');
-          try { map.moveLayer('sel-ward-glow'); } catch (_) {}
-        }
-        if (map.getLayer('sel-ward-line')) {
-          map.setLayoutProperty('sel-ward-line', 'visibility', ward ? 'visible' : 'none');
-          try { map.moveLayer('sel-ward-line'); } catch (_) {}
-        }
-        if (ward) {
-          if (map.getLayer('sel-glow')) {
-            map.setPaintProperty('sel-glow', 'line-opacity', 0.95);
-            map.setPaintProperty('sel-glow', 'line-width', 7);
-          }
-          if (map.getLayer('sel-line')) {
-            map.setPaintProperty('sel-line', 'line-opacity', 1);
-            map.setPaintProperty('sel-line', 'line-width', 3);
-          }
-        }
-      };
       sel.onchange = () => {
         const f = wardsGeo.features.find(ft => ft.properties.WardName === sel.value);
         if (f) {
@@ -3472,16 +2314,12 @@ input[type="range"]:active,
           // Deselected ward: auto-reset map view & close inspector
           const inspEl = document.getElementById('inspector');
           if (inspEl) { inspEl.style.display = 'none'; inspEl.classList.remove('collapsed'); }
-          map.flyTo({ ...camera($('layer-select').value || currentLayer), duration: 700 });
+          map.flyTo({ ...camera(currentLayer), duration: 700 });
         }
         applyCanopyWhatIf();
         // With the slider at 0, keep whichever layer the reader was viewing
-        if (!Number($('canopy-slider').value)) applyLayer($('layer-select').value || 'day');
+        if (!Number($('canopy-slider').value)) applyLayer(currentLayer);
         spotlight();
-        syncWardOutline();
-        requestAnimationFrame(syncWardOutline);
-        map.once('moveend', syncWardOutline);
-        try { map.triggerRepaint(); } catch (_) {}
       };
 
       // Honest "What If" cooling + ward readout
@@ -3515,7 +2353,6 @@ input[type="range"]:active,
 
         map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', 0.90);
         setLegend('Daytime LST (°C)', 'linear-gradient(90deg,#FFF3B0,#FEC44F,#F46D1B,#99001C)', '37°C', '46°C');
-        $('layer-select').value = 'day';
         document.querySelectorAll('.pill[data-btn]').forEach(p => p.classList.toggle('active', p.dataset.btn === 'day'));
         currentLayer = 'day';
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', heatRamp);
@@ -3550,7 +2387,6 @@ input[type="range"]:active,
           origSetPaint('h3-ext', 'fill-extrusion-height', is3D ? hExpr : 0);
         }
         $('ramp').style.opacity = t > 0 && t < 1 ? (0.5 + 0.5 * Math.abs(2 * t - 1)) : 1;
-        $('scale-note').textContent = t > 0 && t < 1 ? `${mode === 'day' ? 'Daytime' : 'Nighttime'} scale shown · switches at 50%` : '';
         syncTheme();
       };
 
@@ -3576,7 +2412,6 @@ input[type="range"]:active,
             const layer = step.dataset.layer;
             applyLayer(layer);
             currentLayer = layer;
-            document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-current', b.dataset.go === step.id));
             syncTheme();
             map.flyTo({ ...camera(layer), duration: 1000 });
           }
