@@ -1754,6 +1754,20 @@ html body #legend>#leg-title{flex:1 1 auto;min-width:0;white-space:normal !impor
 html body #legend #biv-legend{flex-wrap:wrap;justify-content:center;gap:6px 12px;flex:1 0 100%;order:2;min-width:0;white-space:normal}
 html body #legend .biv-grid{flex:none}
 html body #legend #biv-legend>div:last-child{min-width:0}
+@media (max-width: 768px) {
+  :root { --dock: 50px; }
+  #dock {
+    height: calc(var(--dock) + env(safe-area-inset-bottom)) !important;
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom)) !important;
+  }
+  #dock .tools > #toggle-3d,
+  #dock .tools > #sandbox-link {
+    min-height: 36px !important;
+  }
+  footer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+  }
+}
 </style>
 
 </head>
