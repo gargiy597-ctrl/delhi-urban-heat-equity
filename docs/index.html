@@ -1728,6 +1728,15 @@ input[type="range"]:active,
 body.night .lz-toggle{background:var(--paper);border-color:var(--line)}
 body.night .lz-toggle .lz-btn{color:var(--slate)}
 body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000000}
+/* Ward search */
+#ward-search{display:block;width:100%;margin-bottom:6px;font:inherit;font-size:.8rem;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:.35rem .65rem}
+#ward-search::placeholder{color:var(--slate)}
+@media (pointer:coarse){#ward-search{font-size:16px}} /* stops iOS zooming on focus */
+
+/* Stat values stay red; they soften on inactive chapters */
+.step .card .stat-row strong{color:var(--heat) !important;opacity:1}
+.step:not(.active) .card .stat-row strong{color:rgba(188,45,41,.55) !important}
+body.night .step .card .stat-row strong{color:#FFFFFF !important}
 </style>
 
 </head>
@@ -1816,8 +1825,10 @@ body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000
         <h2>Double Burden & Inequality</h2>
         <p>
           Comparing cumulative vulnerable population (<code>u5</code> + <code>65+</code>) against excess daytime
-          heat (dark hexagons on the map are in the top third on both) produces a nearly diagonal Lorenz curve—largely because the agricultural fringe heats up fastest
-          by day while bastis face elevated <strong>nighttime</strong> heat retention (<em>p</em> = 0.032).
+          heat (dark hexagons on the map are in the top third on both) produces a nearly diagonal Lorenz curve, largely because the agricultural fringe heats up fastest by day.
+          At night the gap is clear: hexagons with JJ bastis are <strong>+1.45 °C</strong> warmer on average
+          (median +1.18 °C; Cohen's d = 1.08; ward-clustered 95% CI 0.99 to 1.83 °C; 291 vs. 1,646 hexagons).
+          Excess heat is measured above the 10th-percentile baseline: 38.87 °C by day, 23.05 °C by night.
         </p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
@@ -1838,6 +1849,7 @@ body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000
           across neighbouring cells, versus <strong>413 Low-Low coldspots</strong> along vegetated ridges and corridors.
         </p>
         <div class="stat-row"><span>ML_Lag pseudo-R² (Day)</span><strong>0.880 (ρ = 0.797)</strong></div>
+        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not comparable to OLS R². ρ is the spatial spillover term in the day ML_Lag model.</p>
       </div>
     </section>
 
@@ -1854,18 +1866,20 @@ body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000
           <button class="pill" data-btn="vuln">Vuln. Pop</button>
           <button class="pill" data-btn="lisa">LISA Clusters</button>
         </div>
+        <input type="search" id="ward-search" class="ward-sel" placeholder="Search ward..." aria-label="Search MCD ward" autocomplete="off" />
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
         <div class="whatif">
           <div style="font-size:0.75rem; font-weight:600;">"What If" Tree-Canopy Slider</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
-          <div style="font-size:0.68rem; color:var(--slate); margin-bottom:.25rem;">Models daytime cooling only</div>
+          <div style="font-size:0.68rem; color:var(--slate); margin-bottom:.25rem;">Illustrative linear estimate · Daytime LST only · Correlational, not causal</div>
           <div class="res" id="canopy-res">Add <strong>+0%</strong> tree canopy → est. <strong>0.00 °C</strong> daytime cooling</div>
         </div>
         <details class="caveats">
           <summary>Where This Breaks (Methods & Limitations)</summary>
           <ul>
-            <li><strong>Surface vs. air temp:</strong> LST measures skin temperature of roofs/soil, not shaded 2 m air temperature.</li>
-            <li><strong>Scale mismatch:</strong> Landsat is 30 m; MODIS night is 1 km (edge hexes median-filled).</li>
+            <li><strong>Surface vs. air temp:</strong> LST measures outdoor roof and ground skin temperature, not 2 m air temperature, humidity or indoor heat stress.</li>
+            <li><strong>Scale mismatch:</strong> Landsat is 30 m; MODIS night is 1 km (edge hexes median-filled). The 1 km smoothing likely flattens local peaks, so night differences may be conservative, though this is not proven.</li>
+            <li><strong>Canopy caps:</strong> Ward limits on the slider reflect how much open space is available.</li>
             <li><strong>RWI coverage:</strong> Meta RWI uses nearest-point matching across 324 Delhi points.</li>
             <li><strong>DUSIB bastis:</strong> 536 of 675 bastis had extractable coordinates in the 2022 PDF.</li>
           </ul>
@@ -1967,6 +1981,21 @@ body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000
     $('zoom-in').onclick = () => { hideHint(); map.zoomIn(); };
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
+    // Ward search: rebuild the dropdown to match (hidden <option>s are unreliable on iOS)
+    let allWardOptions = [];
+    const filterWards = () => {
+      const sel = $('ward-select');
+      // Ward names load asynchronously, so keep the fullest list seen
+      if (sel.options.length - 1 > allWardOptions.length) allWardOptions = [...sel.options].slice(1);
+      const q = $('ward-search').value.trim().toLowerCase(), current = sel.value;
+      // The selected ward stays listed so the map and dropdown never disagree
+      const keep = allWardOptions.filter(o => o.value === current || o.value.toLowerCase().includes(q));
+      sel.replaceChildren(sel.options[0], ...keep);
+      sel.value = current;
+    };
+    $('ward-search').addEventListener('input', filterWards);
+    $('ward-search').addEventListener('search', filterWards);
+
     document.querySelectorAll('a[href^="#"]').forEach(a => a.onclick = e => {
       e.preventDefault();
       if (a.id === 'sandbox-link' && a.classList.contains('on')) {
