@@ -1808,6 +1808,23 @@ body.night footer .copyright { color:inherit; }
 /* 2D / Sandbox fade out while the footer is on screen */
 #dock { transition:opacity .25s ease, visibility .25s ease, transform .25s ease !important; }
 body.footer-in-view #dock, body.footer-in-view #map-box #dock { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+/* Chapter buttons: one-time entrance + quiet hover / press feedback */
+html body header.cover nav.chapters a { opacity:0; animation:chapterIn .4s cubic-bezier(0.22,1,0.36,1) both; transition:transform .2s ease, filter .2s ease; -webkit-tap-highlight-color:transparent; }
+html body header.cover nav.chapters a:nth-child(1) { animation-delay:.1s; }
+html body header.cover nav.chapters a:nth-child(2) { animation-delay:.15s; }
+html body header.cover nav.chapters a:nth-child(3) { animation-delay:.2s; }
+html body header.cover nav.chapters a:nth-child(4) { animation-delay:.25s; }
+html body header.cover nav.chapters a:nth-child(5) { animation-delay:.3s; }
+html body header.cover nav.chapters a:nth-child(6) { animation-delay:.35s; }
+@keyframes chapterIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+/* !important lets these win over the finished animation's held transform */
+@media (hover: hover) {
+  html body header.cover nav.chapters a:hover { transform:scale(1.04) !important; filter:drop-shadow(0 3px 8px rgba(0,0,0,0.14)); }
+}
+html body header.cover nav.chapters a:active { transform:scale(0.96) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body header.cover nav.chapters a { animation:none; transition:none !important; opacity:1; }
+}
 </style>
 
 </head>
