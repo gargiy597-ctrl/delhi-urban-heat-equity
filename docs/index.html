@@ -1718,6 +1718,16 @@ input[type="range"]:active,
   #map-box #dock .tools > #toggle-3d,
   #map-box #dock .tools > #sandbox-link{height:32px;padding:0 !important}
 }
+/* Lorenz day / night toggle */
+.lz-toggle{display:inline-flex;gap:2px;padding:2px;margin-bottom:.4rem;background:var(--paper);border:1px solid var(--line);border-radius:99px}
+.lz-toggle .lz-btn{width:28px;height:24px;display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:99px;color:var(--slate);cursor:pointer}
+.lz-toggle .lz-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lz-toggle .lz-btn[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+.lz-toggle .lz-btn:disabled{opacity:.35;cursor:not-allowed}
+.chart-box .lag-note{margin:.35rem 0 0;font-size:.72rem;line-height:1.4;color:var(--slate)}
+body.night .lz-toggle{background:var(--paper);border-color:var(--line)}
+body.night .lz-toggle .lz-btn{color:var(--slate)}
+body.night .lz-toggle .lz-btn[aria-pressed="true"]{background:#F5E9CE;color:#000000}
 </style>
 
 </head>
@@ -1796,6 +1806,7 @@ input[type="range"]:active,
         <div class="chart-box">
           <div class="chart-title">Spatial Lag (ML_Lag) Spillover — Day vs. Night</div>
           <svg id="lag-svg" viewBox="0 0 320 110" width="100%"></svg>
+          <p class="lag-note" id="lag-note"></p>
         </div>
       </div>
     </section>
@@ -1810,6 +1821,10 @@ input[type="range"]:active,
         </p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
+          <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
+            <button type="button" class="lz-btn" id="lz-day" aria-pressed="true" aria-label="Daytime Lorenz curve" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+            <button type="button" class="lz-btn" id="lz-night" aria-pressed="false" aria-label="Nighttime Lorenz curve" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+          </div>
           <svg id="lorenz-svg" viewBox="0 0 260 150" width="100%"></svg>
         </div>
       </div>
@@ -2138,32 +2153,52 @@ input[type="range"]:active,
       const lagSvg = document.getElementById('lag-svg');
       const items = [
         { lbl: 'Day OLS R²', val: summary.models.ols_day.r2, c: 's1' },
-        { lbl: 'Day ML_Lag', val: summary.models.ml_lag_day.pr2, c: 's2' },
+        { lbl: 'Day Pseudo-R²', val: summary.models.ml_lag_day.pr2, c: 's2' },
         { lbl: 'Night OLS R²', val: summary.models.ols_night.r2, c: 's1' },
-        { lbl: 'Night ML_Lag', val: summary.models.ml_lag_night.pr2, c: 's2' }
+        { lbl: 'Night Pseudo-R²', val: summary.models.ml_lag_night.pr2, c: 's2' }
       ];
       lagSvg.innerHTML = items.map((d, i) => `
         <text x="2" y="${22 + i*24}" class="t2" font-size="11">${d.lbl}</text>
         <rect x="98" y="${11 + i*24}" width="${d.val * 170}" height="13" class="${d.c}"></rect>
         <text x="${104 + d.val * 170}" y="${22 + i*24}" font-size="11" font-weight="600">${d.val.toFixed(3)}</text>
       `).join('');
+      const rho = summary?.models?.ml_lag_day?.rho ?? 0.797;
+      document.getElementById('lag-note').textContent = `Pseudo-R² includes spatial spillover (ρ = ${Number(rho).toFixed(3)} in day ML_Lag) and is not directly comparable to OLS R².`;
 
       // 2. Lorenz Curve SVG
       const lzSvg = document.getElementById('lorenz-svg');
       const x = v => 38 + v * 210, y = v => 126 - v * 110;
-      const pts = summary.lorenz_curve.map(p => `${x(p.cum_pop)},${y(p.cum_heat)}`).join(' ');
-      const ticks = [0, 0.5, 1].map(v => `
-        <line class="axis" x1="${x(v)}" y1="126" x2="${x(v)}" y2="130"/><text x="${x(v)}" y="138" font-size="8.5" text-anchor="middle">${v * 100}%</text>
-        <line class="axis" x1="34" y1="${y(v)}" x2="38" y2="${y(v)}"/><text x="32" y="${y(v) + 3}" font-size="8.5" text-anchor="end">${v * 100}%</text>`).join('');
-      lzSvg.innerHTML = `
-        <line class="axis" x1="38" y1="126" x2="248" y2="126"/>
-        <line class="axis" x1="38" y1="16" x2="38" y2="126"/>
-        ${ticks}
-        <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
-        <polyline class="curve" points="${pts}"/>
-        <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
-        <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">Excess Heat</text>
-      `;
+      const hasNight = Array.isArray(summary.lorenz_curve_night) && summary.lorenz_curve_night.length > 0;
+      const nightBtn = $('lz-night');
+      nightBtn.disabled = !hasNight;
+      nightBtn.setAttribute('aria-disabled', String(!hasNight));
+      nightBtn.title = hasNight ? 'Night' : 'Night data unavailable';
+      const lzTitle = document.querySelector('#c4 .chart-title');
+      const renderLorenz = mode => {
+        const night = mode === 'night' && hasNight;
+        $('lz-day').setAttribute('aria-pressed', String(!night));
+        nightBtn.setAttribute('aria-pressed', String(night));
+        const curve = night ? summary.lorenz_curve_night : summary.lorenz_curve;
+        const base = night ? summary.lorenz_baseline_night_c : summary.lorenz_baseline_day_c;
+        const above = base != null && Number.isFinite(Number(base)) ? ` above ${Number(base).toFixed(1)} °C` : '';
+        lzTitle.textContent = `Inline Lorenz Curve (Pop vs. Excess ${night ? 'Night' : 'Day'} Heat${above})`;
+        const pts = curve.map(p => `${x(p.cum_pop)},${y(p.cum_heat)}`).join(' ');
+        const ticks = [0, 0.5, 1].map(v => `
+          <line class="axis" x1="${x(v)}" y1="126" x2="${x(v)}" y2="130"/><text x="${x(v)}" y="138" font-size="8.5" text-anchor="middle">${v * 100}%</text>
+          <line class="axis" x1="34" y1="${y(v)}" x2="38" y2="${y(v)}"/><text x="32" y="${y(v) + 3}" font-size="8.5" text-anchor="end">${v * 100}%</text>`).join('');
+        lzSvg.innerHTML = `
+          <line class="axis" x1="38" y1="126" x2="248" y2="126"/>
+          <line class="axis" x1="38" y1="16" x2="38" y2="126"/>
+          ${ticks}
+          <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
+          <polyline class="curve" points="${pts}"/>
+          <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+          <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">${night ? 'Excess Night Heat' : 'Excess Day Heat'}</text>
+        `;
+      };
+      $('lz-day').onclick = () => renderLorenz('day');
+      nightBtn.onclick = () => renderLorenz('night');
+      renderLorenz('day');
     }
 
     // Miniature of each chapter's screen, in laptop or phone layout
@@ -2218,6 +2253,7 @@ input[type="range"]:active,
         cuts[k] = [v[Math.floor(v.length / 3)], v[Math.floor(v.length * 2 / 3)]];
       });
       drawMiniCharts(summary);
+      window._summary = summary;
       map.jumpTo(camera(currentLayer));
 
       // Populate 252-ward dropdown
@@ -2324,8 +2360,10 @@ input[type="range"]:active,
 
       // Honest "What If" cooling + ward readout
       function applyCanopyWhatIf() {
-        syncSliderFill(document.getElementById('canopy-slider')); const pct = Number(document.getElementById('canopy-slider').value);
+        syncSliderFill(document.getElementById('canopy-slider')); const rawPct = Number(document.getElementById('canopy-slider').value);
         const selectedWard = document.getElementById('ward-select').value;
+        const cap = selectedWard ? (window._summary?.ward_canopy_cap_pct?.[selectedWard] ?? 25) : 25;
+        const pct = Math.min(rawPct, cap);
         const cool = (pct * 0.0045) + (pct * 0.003 * 6.4349);
 
         if (!map.getLayer('h3-ext')) return;
@@ -2340,6 +2378,7 @@ input[type="range"]:active,
             readout = `<strong>${selectedWard}</strong>: ${before.toFixed(2)} °C → <strong>${after.toFixed(2)} °C</strong> (−${cool.toFixed(2)} °C)`;
           }
         }
+        if (rawPct > cap) readout += ` (capped at +${cap}% open land)`;
         document.getElementById('canopy-res').innerHTML = readout;
 
         const adjTemp = selectedWard
