@@ -1843,12 +1843,13 @@ html body #legend #biv-legend>div:last-child{min-width:0}
       <div class="card">
         <h2>At Night, Heat Hits Informal Settlements Harder</h2>
         <p>
-          Daytime excess heat looks flatter across vulnerable groups because peri-urban edges drive daytime
-          peaks. At night, JJ basti cells average <strong>+1.45 °C</strong> warmer (median +1.18 °C;
+          By day, a near-diagonal curve means only that excess surface heat is spread roughly in proportion to
+          where under-5s and over-65s live citywide. It does not mean those on hot peri-urban fringes face low heat.
+          At night, a separate measure: JJ basti cells average <strong>+1.45 °C</strong> warmer (median +1.18 °C;
           Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C; 291 vs. 1,646 cells).
           Baselines: 38.87 °C by day, 23.05 °C by night.
         </p>
-        <p class="stat-note">Age-based only (under 5 &amp; 65+); JJ bastis are plotted separately.</p>
+        <p class="stat-note">Chart &amp; two-colour map: age only (U5 &amp; 65+). JJ bastis: separate yellow markers.</p>
         <div class="chart-box">
           <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
           <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
@@ -1866,7 +1867,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         <p>
           LISA identifies <strong>347 High-High hotspot cells</strong> and <strong>413 Low-Low coldspots</strong>.
         </p>
-        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880</strong></div>
+        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.879</strong></div>
         <p class="stat-note">ρ = 0.797 in day ML_Lag</p>
         <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² isn’t directly comparable to OLS R².</p>
       </div>
@@ -2330,6 +2331,9 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         cuts[k] = [v[Math.floor(v.length / 3)], v[Math.floor(v.length * 2 / 3)]];
       });
       drawMiniCharts(summary);
+      // #c5 value: same source and rounding as the #c3 bar chart
+      const c5R2 = document.querySelector('#c5 .stat-row strong');
+      if (c5R2) c5R2.textContent = summary.models.ml_lag_day.pr2.toFixed(3);
       window._summary = summary;
       map.jumpTo(camera(currentLayer));
 
