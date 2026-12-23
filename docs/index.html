@@ -1768,6 +1768,35 @@ html body #legend #biv-legend>div:last-child{min-width:0}
     padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
   }
 }
+/* Mobile intro: title column on the left, hexagon mini-maps on the right */
+@media (max-width: 640px) {
+  html body header.cover { display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:flex-start !important; box-sizing:border-box !important; height:auto !important; min-height:100dvh !important; padding:28px 20px 80px !important; position:relative; }
+  html body header.cover .hero { order:1; position:static !important; flex:0 1 68% !important; max-width:68% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; }
+  html body header.cover .art { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; }
+  html body header.cover .art-credit { position:absolute !important; left:0 !important; right:0 !important; top:auto !important; bottom:58px !important; margin:0 !important; text-align:center; }
+  html body header.cover .scroll-cue { position:absolute !important; left:50% !important; right:auto !important; top:auto !important; bottom:74px !important; margin:0 !important; translate:-50% 0; transform:none; }
+  html body header.cover .hero-copy { position:static !important; margin:0 !important; text-align:left !important; }
+  html body header.cover .hero-copy h1,
+  html body header.cover .hero-copy p { margin-left:0 !important; margin-right:0 !important; text-align:left !important; }
+  html body header.cover .hero-copy h1 { margin-top:0 !important; }
+  html body header.cover nav.chapters { order:2; position:static !important; display:flex !important; flex-direction:column !important; flex:0 0 62px !important; width:62px !important; height:auto !important; gap:8px !important; margin:0 !important; padding:0 !important; filter:drop-shadow(0 2px 4px rgba(40,30,20,.14)); }
+  html body header.cover nav.chapters a,
+  html body header.cover nav.chapters a:hover { box-sizing:border-box; flex:0 0 auto !important; width:62px !important; min-width:62px !important; max-width:62px !important; height:auto !important; min-height:0 !important; max-height:none !important; aspect-ratio:1 / .866 !important; padding:7px 11px !important; border:0 !important; border-radius:0 !important; -webkit-clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); background:rgba(246,242,233,.84) !important; -webkit-backdrop-filter:blur(4px) !important; backdrop-filter:blur(4px) !important; box-shadow:none !important; }
+  html body header.cover nav.chapters a .thumb { border-radius:0 !important; }
+}
+
+/* Copyright line, set apart from the disclaimer and sources */
+footer .copyright { margin:.9rem 0 0 !important; padding:.6rem 0 0; border-top:1px solid rgba(120,95,70,.16); font-size:11px; color:var(--slate); }
+body.night footer .copyright { color:inherit; }
+
+/* Mobile scroll cue: visible without waiting for the page script */
+@media (max-width: 640px) {
+  html body header.cover .hero a.scroll-cue { opacity:.85 !important; pointer-events:auto !important; }
+}
+
+/* 2D / Sandbox fade out while the footer is on screen */
+#dock { transition:opacity .25s ease, visibility .25s ease, transform .25s ease !important; }
+body.footer-in-view #dock, body.footer-in-view #map-box #dock { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
 </style>
 
 </head>
@@ -1924,6 +1953,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
     <p><a href="./brief.pdf" target="_blank">Read the policy &amp; methods brief (PDF)</a></p>
     <p>Screening tool for planning and research only; not a substitute for local air-temperature monitoring or clinical heat-risk advice.</p>
     <p class="cites">Sources: Landsat daytime LST, 2022–2026 (30 m); MODIS nighttime LST (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
+    <p class="copyright">© 2026 Gargi Yadav. All rights reserved.</p>
   </footer>
 
 
@@ -2602,6 +2632,10 @@ html body #legend #biv-legend>div:last-child{min-width:0}
     };
     syncCoverFooterOrder();
     window.addEventListener('resize', syncCoverFooterOrder, { passive: true });
+  </script>
+  <script>
+    new IntersectionObserver(([entry]) => document.body.classList.toggle('footer-in-view', entry.isIntersecting))
+      .observe(document.querySelector('footer'));
   </script>
 </body>
 </html>
