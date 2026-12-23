@@ -2027,9 +2027,12 @@ html body #legend #biv-legend>div:last-child{min-width:0}
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
     // Ward search: suggestions, then hand off to the dropdown's change handler
+    let syncingFromSearch = false;  // true while the search box is driving the dropdown
     const chooseWard = name => {
       $('ward-select').value = name;
+      syncingFromSearch = true;
       $('ward-select').dispatchEvent(new Event('change'));
+      syncingFromSearch = false;
     };
     const suggestWards = () => {
       const q = $('ward-search').value.trim().toLowerCase(), box = $('ward-suggestions'), sel = $('ward-select');
@@ -2057,9 +2060,9 @@ html body #legend #biv-legend>div:last-child{min-width:0}
     };
     $('ward-search').addEventListener('input', suggestWards);
     $('ward-search').addEventListener('search', suggestWards);
-    // Dropdown picks stay in the dropdown; resetting it also empties the search box
+    // A pick made in the dropdown itself clears any leftover search text
     $('ward-select').addEventListener('change', () => {
-      if (!$('ward-select').value) $('ward-search').value = '';
+      if (!syncingFromSearch) $('ward-search').value = '';
       $('ward-suggestions').hidden = true;
     });
 
