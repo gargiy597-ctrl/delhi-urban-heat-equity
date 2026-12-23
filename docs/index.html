@@ -3144,6 +3144,7 @@ input[type="range"]:active,
         map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
       });
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', ward ? 0.75 : 0.9);
+      if (typeof syncWardOutline === 'function') syncWardOutline();
     }
 
     function drawMiniCharts(summary) {
@@ -3258,6 +3259,9 @@ input[type="range"]:active,
       map.addLayer({ id: 'hex-lines', type: 'line', source: 'h3', layout: hidden, paint: { 'line-color': 'rgba(30,30,28,0.16)', 'line-width': 0.5 } });
       map.addLayer({ id: 'sel-glow', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#FFF8E7', 'line-width': 6, 'line-blur': 4, 'line-opacity': 0.75 } });
       map.addLayer({ id: 'sel-line', type: 'line', source: 'wards', layout: hidden, paint: { 'line-color': '#432E6F', 'line-width': 1.4, 'line-opacity': 0.65 } });
+      map.addSource('selected-ward', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({ id: 'sel-ward-glow', type: 'line', source: 'selected-ward', layout: hidden, paint: { 'line-color': '#FFF8E7', 'line-width': 7, 'line-blur': 3, 'line-opacity': 0.95 } });
+      map.addLayer({ id: 'sel-ward-line', type: 'line', source: 'selected-ward', layout: hidden, paint: { 'line-color': '#432E6F', 'line-width': 3, 'line-opacity': 1 } });
 
       map.getStyle().layers.filter(l => l.type === 'symbol').forEach(l => map.moveLayer(l.id));
 
@@ -3321,18 +3325,44 @@ input[type="range"]:active,
 
             // Ward Dropdown Jump
       const syncWardOutline = () => {
-        const ward = sel.value || '';
-        if (!map.getLayer('sel-line')) return;
+        const ward = (sel.value || '').trim();
+        const wardLower = ward.toLowerCase();
+        const matchedNames = ward && wardsGeo
+          ? wardsGeo.features
+              .map(ft => ft.properties && ft.properties.WardName)
+              .filter(n => n && String(n).trim().toLowerCase() === wardLower)
+          : [];
+        const filterNames = matchedNames.length ? [...new Set(matchedNames)] : (ward ? [ward] : []);
+        const src = map.getSource('selected-ward');
+        if (src) {
+          const feats = ward && wardsGeo
+            ? wardsGeo.features.filter(ft => ft.properties && String(ft.properties.WardName || '').trim().toLowerCase() === wardLower)
+            : [];
+          src.setData({ type: 'FeatureCollection', features: feats });
+        }
         ['sel-glow', 'sel-line'].forEach(id => {
           if (!map.getLayer(id)) return;
-          map.setFilter(id, ['==', ['get', 'WardName'], ward]);
+          map.setFilter(id, filterNames.length ? ['in', ['get', 'WardName'], ['literal', filterNames]] : ['==', ['get', 'WardName'], '']);
           map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
           try { map.moveLayer(id); } catch (_) {}
         });
+        if (map.getLayer('sel-ward-glow')) {
+          map.setLayoutProperty('sel-ward-glow', 'visibility', ward ? 'visible' : 'none');
+          try { map.moveLayer('sel-ward-glow'); } catch (_) {}
+        }
+        if (map.getLayer('sel-ward-line')) {
+          map.setLayoutProperty('sel-ward-line', 'visibility', ward ? 'visible' : 'none');
+          try { map.moveLayer('sel-ward-line'); } catch (_) {}
+        }
         if (ward) {
-          map.setPaintProperty('sel-glow', 'line-opacity', 0.9);
-          map.setPaintProperty('sel-line', 'line-opacity', 1);
-          map.setPaintProperty('sel-line', 'line-width', 2.6);
+          if (map.getLayer('sel-glow')) {
+            map.setPaintProperty('sel-glow', 'line-opacity', 0.95);
+            map.setPaintProperty('sel-glow', 'line-width', 7);
+          }
+          if (map.getLayer('sel-line')) {
+            map.setPaintProperty('sel-line', 'line-opacity', 1);
+            map.setPaintProperty('sel-line', 'line-width', 3);
+          }
         }
       };
       sel.onchange = () => {
