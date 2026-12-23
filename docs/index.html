@@ -3320,6 +3320,21 @@ input[type="range"]:active,
       };
 
             // Ward Dropdown Jump
+      const syncWardOutline = () => {
+        const ward = sel.value || '';
+        if (!map.getLayer('sel-line')) return;
+        ['sel-glow', 'sel-line'].forEach(id => {
+          if (!map.getLayer(id)) return;
+          map.setFilter(id, ['==', ['get', 'WardName'], ward]);
+          map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
+          try { map.moveLayer(id); } catch (_) {}
+        });
+        if (ward) {
+          map.setPaintProperty('sel-glow', 'line-opacity', 0.9);
+          map.setPaintProperty('sel-line', 'line-opacity', 1);
+          map.setPaintProperty('sel-line', 'line-width', 2.6);
+        }
+      };
       sel.onchange = () => {
         const f = wardsGeo.features.find(ft => ft.properties.WardName === sel.value);
         if (f) {
@@ -3341,6 +3356,9 @@ input[type="range"]:active,
         // With the slider at 0, keep whichever layer the reader was viewing
         if (!Number($('canopy-slider').value)) applyLayer($('layer-select').value || 'day');
         spotlight();
+        syncWardOutline();
+        requestAnimationFrame(syncWardOutline);
+        map.once('moveend', syncWardOutline);
       };
 
       // Honest "What If" cooling + ward readout
