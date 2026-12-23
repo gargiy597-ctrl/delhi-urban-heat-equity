@@ -1847,14 +1847,14 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         </p>
         <p class="stat-note">The curve below measures age (U5 &amp; 65+) only; JJ bastis are plotted separately as yellow dots on the map.</p>
         <div class="chart-box">
-          <div class="chart-title">Age vs. Excess Day Heat (above 38.9 °C)</div>
+          <div class="chart-title">Age vs. Excess Day Heat above 38.9 °C</div>
           <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
             <button type="button" class="lz-btn" id="lz-day" aria-pressed="true" aria-label="Daytime Lorenz curve" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
             <button type="button" class="lz-btn" id="lz-night" aria-pressed="false" aria-label="Nighttime Lorenz curve" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
           </div>
           <svg id="lorenz-svg" viewBox="0 0 260 150" width="100%"></svg>
         </div>
-        <p class="stat-note">Night JJ basti gap: median +1.18 °C; Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C. Baselines: 38.87 °C day, 23.05 °C night.</p>
+        <p class="stat-note">Night JJ basti gap: median +1.18 °C; Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C. Baselines: 38.9 °C day, 23.1 °C night.</p>
       </div>
     </section>
 
@@ -2256,7 +2256,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         const curve = night ? summary.lorenz_curve_night : summary.lorenz_curve;
         const base = night ? summary.lorenz_baseline_night_c : summary.lorenz_baseline_day_c;
         const above = base != null && Number.isFinite(Number(base)) ? ` above ${Number(base).toFixed(1)} °C` : '';
-        lzTitle.textContent = `Age vs. Excess ${night ? 'Night' : 'Day'} Heat${above})`;
+        lzTitle.textContent = `Age vs. Excess ${night ? 'Night' : 'Day'} Heat${above}`;
         const pts = curve.map(p => `${x(p.cum_pop)},${y(p.cum_heat)}`).join(' ');
         const ticks = [0, 0.5, 1].map(v => `
           <line class="axis" x1="${x(v)}" y1="126" x2="${x(v)}" y2="130"/><text x="${x(v)}" y="138" font-size="8.5" text-anchor="middle">${v * 100}%</text>
