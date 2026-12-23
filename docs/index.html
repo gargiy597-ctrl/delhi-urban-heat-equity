@@ -2682,6 +2682,46 @@ input[type="range"]:active,
     z-index: 6 !important;
   }
 }
+
+/* === v31 Mobile Cover Polish (Desktop Untouched) === */
+@media (max-width: 768px) {
+  header.cover .chapters a,
+  header.cover .chapters a:hover {
+    flex: 0 0 64px !important;
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    padding: 6px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background: rgba(250, 245, 234, 0.88) !important;
+    box-shadow: 0 6px 16px rgba(45, 22, 18, 0.16) !important;
+  }
+  header.cover .chapters a .thumb {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border-radius: 50% !important;
+  }
+  header.cover .hero-copy {
+    top: 28px !important;
+    bottom: auto !important;
+    left: 96px !important;
+    right: 16px !important;
+    padding: 0 !important;
+    background: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  header.cover .hero-copy h1,
+  header.cover .hero-copy p {
+    background: none !important;
+    text-shadow: 0 1px 10px rgba(255, 250, 240, 0.92) !important;
+  }
+}
 </style>
 
 </head>
@@ -2689,7 +2729,7 @@ input[type="range"]:active,
 <div id="bg-artwork" aria-hidden="true"><img src="./artwork.jpg" alt="" onerror="this.style.display='none'" /></div>
 <header class="cover" id="cover">
   <div class="hero">
-    <div class="art"><img src="./artwork.jpg" alt="Artwork by Arpan Khatri" class="hero-img" onerror="this.style.display='none'" /><span class="art-credit">Illustration by Arpan Khatri</span></div>
+    <div class="art"><img src="./artwork.jpg" alt="Artwork by Arpan Khatri" class="hero-img" onerror="this.style.display='none'" /><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
     <div class="hero-copy">
       <h1>Delhi Urban Heat &amp; Climate Justice</h1>
       <p>How daytime heat, warm nights, canopy, wealth and JJ bastis intersect across 1,937 hexagons and 252 MCD wards, 2022–2026. Average daytime surface temperature: 41.59 °C.</p>
@@ -3096,8 +3136,8 @@ input[type="range"]:active,
     // Runs after a layer is painted; leaves colours alone
     function spotlight() {
       if (!map.getLayer('sel-line')) return;
-      const inSandbox = $('sandbox').classList.contains('active');
-      const ward = inSandbox ? $('ward-select').value : '';
+      const ward = $('ward-select').value;
+      const inSandbox = $('sandbox').classList.contains('active') || Boolean(ward);
       map.setLayoutProperty('hex-lines', 'visibility', inSandbox ? 'visible' : 'none');
       ['sel-glow', 'sel-line'].forEach(id => {
         map.setFilter(id, ['==', ['get', 'WardName'], ward]);
