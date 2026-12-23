@@ -1958,6 +1958,16 @@ html body #legend #biv-legend>div:last-child{min-width:0}
 
     const BOUNDS = [[76.83, 28.40], [77.35, 28.89]];
     let currentLayer = 'day';
+    let clickedWard = '';
+    // Outline follows the dropdown ward first, then the clicked ward while the inspector is open
+    function syncWardOutline() {
+      if (!map.getLayer('sel-line')) return;
+      const ward = $('ward-select').value || ($('inspector').style.display === 'block' ? clickedWard : '');
+      ['sel-glow', 'sel-line'].forEach(id => {
+        map.setFilter(id, ['==', ['get', 'WardName'], ward]);
+        map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
+      });
+    }
     // Zoom until the whole Delhi outline (with tilt and rotation) just fits the map
     function camera(layer) {
       const m = mq.matches, v = views[layer] || views.day, bearing = m ? 0 : v.bearing, pitch = is3D ? (m ? 30 : v.pitch) : 0;
@@ -2040,7 +2050,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         b.type = 'button';
         b.setAttribute('role', 'option');
         b.textContent = n;
-        b.onclick = () => chooseWard(n);
+        b.onclick = () => { $('ward-search').blur(); chooseWard(n); };  // close the phone keyboard
         box.appendChild(b);
       });
       box.hidden = !box.childElementCount;
@@ -2066,7 +2076,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
       }
       go(a.hash.slice(1));
     });
-    $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
+    $('reset-view').onclick = () => { clickedWard = ''; $('inspector').style.display = 'none'; syncWardOutline(); map.flyTo(camera(currentLayer)); };
     // Darken only the basemap; data layers keep their colours
     let mapIsNight = false;
     const dayPaint = [];
@@ -2232,6 +2242,7 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
       });
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', ward ? 0.75 : 0.9);
+      if (!ward) syncWardOutline();
     }
 
     function drawMiniCharts(summary) {
@@ -2399,11 +2410,19 @@ html body #legend #biv-legend>div:last-child{min-width:0}
         inspEl.style.display = 'block';
         inspEl.classList.remove('collapsed');
         document.getElementById('insp-min').textContent = '–';
+        clickedWard = p.ward_name || p.WardName || '';
+        if (clickedWard && map.getLayer('sel-line')) {
+          ['sel-glow', 'sel-line'].forEach(id => {
+            map.setFilter(id, ['==', ['get', 'WardName'], clickedWard]);
+            map.setLayoutProperty(id, 'visibility', 'visible');
+          });
+        }
       });
       document.getElementById('insp-close').onclick = () => {
         const el = document.getElementById('inspector');
         el.style.display = 'none';
         el.classList.remove('collapsed');
+        syncWardOutline();
       };
       document.getElementById('insp-min').onclick = () => {
         const el = document.getElementById('inspector');
@@ -2444,9 +2463,14 @@ html body #legend #biv-legend>div:last-child{min-width:0}
           if (inspEl) { inspEl.style.display = 'none'; inspEl.classList.remove('collapsed'); }
           map.flyTo({ ...camera(currentLayer), duration: 700 });
         }
-        applyCanopyWhatIf();
-        // With the slider at 0, keep whichever layer the reader was viewing
-        if (!Number($('canopy-slider').value)) applyLayer(currentLayer);
+        // Only a non-zero what-if repaints the map; at 0 the reader's layer stays as is
+        if (Number($('canopy-slider').value) > 0) applyCanopyWhatIf();
+        else {
+          const t = Number(f?.properties.lst_day_c ?? NaN);
+          $('canopy-res').innerHTML = Number.isFinite(t)
+            ? `<strong>${sel.value}</strong>: ${t.toFixed(2)} °C → <strong>${t.toFixed(2)} °C</strong> (−0.00 °C)`
+            : 'Add <strong>+0%</strong> tree canopy → est. <strong>−0.00 °C</strong> daytime surface temp';
+        }
         spotlight();
       };
 
