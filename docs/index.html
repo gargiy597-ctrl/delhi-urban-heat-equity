@@ -1796,7 +1796,8 @@ body.night footer .copyright { color:inherit; }
 
 /* Mobile intro: plain subtitle, corner credit, fade on scroll */
 @media (max-width: 640px) {
-  html body header.cover .hero-copy p { background:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; padding:0 !important; text-shadow:none !important; }
+  html body header.cover .hero-copy,
+  html body header.cover .hero-copy p { background:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; padding:0 !important; border-radius:0 !important; text-shadow:none !important; }
   html body header.cover .art-credit { left:auto !important; right:16px !important; bottom:16px !important; text-align:right; font-size:10.5px !important; color:var(--ink) !important; opacity:.65 !important; background:none !important; padding:0 !important; box-shadow:none !important; text-shadow:none !important; }
   html body header.cover .art-credit,
   html body header.cover .hero a.scroll-cue { transition:opacity .3s ease !important; }
