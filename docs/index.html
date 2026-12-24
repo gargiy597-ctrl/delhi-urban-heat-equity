@@ -1829,16 +1829,15 @@ html body header.cover nav.chapters a:active { transform:scale(0.96) !important;
 /* Mobile only: 2D / Sandbox sit on the map, top right */
 @media (max-width: 768px) {
   :root { --dock: 0px; }
-  html body #map-box #dock { position:absolute !important; top:10px !important; right:10px !important; left:auto !important; bottom:auto !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:3px !important; transform:none !important; z-index:6 !important; background:#F1F1EE !important; border:1px solid #DCDCD8 !important; border-radius:10px !important; box-shadow:0 1px 4px rgba(0,0,0,.08) !important; }
+  html body #map-box #dock { position:absolute !important; top:10px !important; right:10px !important; left:auto !important; bottom:auto !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:3px !important; transform:none !important; z-index:6 !important; background:#F1F1EE !important; border:1px solid rgba(0,0,0,.04) !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(0,0,0,.04) !important; }
   html body #map-box #dock .tools { width:auto !important; gap:2px !important; }
   html body #map-box #dock .tools > #toggle-3d,
   html body #map-box #dock .tools > #sandbox-link { flex:none !important; display:flex !important; align-items:center; justify-content:center; gap:6px; height:28px; min-height:0 !important; padding:0 !important; border:0 !important; border-radius:7px !important; background:transparent !important; color:#62625F !important; box-shadow:none !important; font:500 13.5px/1 var(--sans) !important; letter-spacing:normal !important; }
   html body #map-box #dock .tools > #toggle-3d { width:60px; }
   html body #map-box #dock .tools > #sandbox-link { width:96px; }
-  /* White raised segment: 2D by default, Sandbox when it is open */
-  html body #map-box #dock .tools > #toggle-3d,
+  /* White raised segment: only for the button that is switched on */
+  html body #map-box #dock .tools > #toggle-3d.flat,
   html body #map-box #dock .tools > #sandbox-link.on { background:#FFFFFF !important; color:#1F1F1F !important; box-shadow:0 1px 3px rgba(0,0,0,.14) !important; }
-  html body #map-box #dock .tools:has(> #sandbox-link.on) > #toggle-3d { background:transparent !important; color:#62625F !important; box-shadow:none !important; }
   #map-box #toggle-3d::before,
   #map-box #sandbox-link::before { content:""; width:16px; height:16px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; }
   #map-box #sandbox-link::before { -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; }
