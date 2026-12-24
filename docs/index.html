@@ -1826,10 +1826,10 @@ html body header.cover nav.chapters a:active { transform:scale(0.96) !important;
   html body header.cover nav.chapters a { animation:none; transition:none !important; opacity:1; }
 }
 
-/* Mobile only: 2D / Sandbox sit on the map, top right */
+/* Mobile only: 2D / Sandbox sit on the map, bottom left */
 @media (max-width: 768px) {
   :root { --dock: 0px; }
-  html body #map-box #dock { position:absolute !important; top:10px !important; right:10px !important; left:auto !important; bottom:auto !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:3px !important; transform:none !important; z-index:6 !important; background:#F1F1EE !important; border:1px solid rgba(0,0,0,.04) !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(0,0,0,.04) !important; }
+  html body #map-box #dock { position:absolute !important; top:auto !important; right:auto !important; left:10px !important; bottom:8px !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:3px !important; transform:none !important; z-index:6 !important; background:#F1F1EE !important; border:1px solid rgba(0,0,0,.04) !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(0,0,0,.04) !important; }
   html body #map-box #dock .tools { width:auto !important; gap:2px !important; }
   html body #map-box #dock .tools > #toggle-3d,
   html body #map-box #dock .tools > #sandbox-link { flex:none !important; display:flex !important; align-items:center; justify-content:center; gap:6px; height:28px; min-height:0 !important; padding:0 !important; border:0 !important; border-radius:7px !important; background:transparent !important; color:#62625F !important; box-shadow:none !important; font:500 13.5px/1 var(--sans) !important; letter-spacing:normal !important; }
