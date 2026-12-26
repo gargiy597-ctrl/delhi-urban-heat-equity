@@ -1876,12 +1876,9 @@ html body header.cover .art-credit{color:#FFFBF2 !important;text-shadow:none !im
   html body.intro-faded header.cover nav.chapters,
   html body.intro-faded header.cover nav.chapters a{opacity:0 !important;pointer-events:none !important}
 }
-/* Mobile cover: zoomed crop of the painting, feathered over a blurred copy of itself */
+/* Mobile cover: original painting, full-bleed, anchored to the top and shifted left */
 @media (max-width:768px){
-  body.on-cover #bg-artwork{background:#71588E !important}
-  body.on-cover #bg-artwork::before{content:"";position:absolute;inset:0;background:url("./artwork.PNG") 92% center/cover no-repeat;filter:blur(18px) saturate(1.05);transform:scale(1.08)}
-  body.on-cover #bg-artwork img{position:absolute;left:0;top:13%;width:100%;height:74% !important;object-fit:cover !important;object-position:20% center !important;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 93%,transparent 100%)}
+  body.on-cover #bg-artwork img{object-fit:cover !important;object-position:28% 0% !important}
 }
 </style>
 
