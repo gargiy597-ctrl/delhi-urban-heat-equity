@@ -1861,6 +1861,24 @@ html body header.cover .art-credit{color:#FFFBF2 !important;text-shadow:none !im
   html body header.cover .hero{background:none !important}
   html body header.cover .hero-copy{top:24px !important}
 }
+/* Mobile: lower scroll cue, gently weighted subtitle */
+@media (max-width:768px){
+  html body header.cover .hero-copy p{font-weight:600 !important;text-shadow:0 1px 6px rgba(24,12,38,.35) !important}
+}
+@media (max-width:640px){
+  html body header.cover .scroll-cue{bottom:40px !important}
+}
+/* Desktop: cue, credit and hexagons stay until the intro is 30% visible, then fade */
+@media (min-width:769px){
+  html body header.cover a.scroll-cue,
+  html body header.cover .art-credit,
+  html body header.cover nav.chapters{transition:opacity .3s ease !important}
+  html body:not(.intro-faded):not(.on-cover) header.cover a.scroll-cue{opacity:.8 !important;pointer-events:auto !important}
+  html body.intro-faded header.cover a.scroll-cue,
+  html body.intro-faded header.cover .art-credit,
+  html body.intro-faded header.cover nav.chapters,
+  html body.intro-faded header.cover nav.chapters a{opacity:0 !important;pointer-events:none !important}
+}
 </style>
 
 </head>
@@ -2701,8 +2719,8 @@ html body header.cover .art-credit{color:#FFFBF2 !important;text-shadow:none !im
     new IntersectionObserver(([entry]) => document.body.classList.toggle('footer-in-view', entry.isIntersecting))
       .observe(document.querySelector('footer'));
 
-    // Fade the scroll cue and artwork credit once under 35% of the intro is visible
-    new IntersectionObserver(([entry]) => document.body.classList.toggle('intro-faded', entry.intersectionRatio < 0.35), { threshold: 0.35 })
+    // Fade the intro extras once the intro is mostly scrolled away (30% desktop, 35% mobile)
+    new IntersectionObserver(([entry]) => document.body.classList.toggle('intro-faded', entry.intersectionRatio <= (matchMedia('(min-width: 769px)').matches ? 0.3 : 0.35)), { threshold: [0, 0.3, 0.35] })
       .observe(document.getElementById('cover'));
   </script>
 </body>
