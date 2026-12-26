@@ -1880,6 +1880,11 @@ html body header.cover .art-credit{color:#FFFBF2 !important;text-shadow:none !im
 @media (max-width:768px){
   body.on-cover #bg-artwork img{object-fit:cover !important;object-position:28% 0% !important}
 }
+/* Mobile cover: one-line title so the subtitle sits higher */
+@media (max-width:768px){
+  html body header.cover .hero-copy h1{font-size:clamp(.88rem,4.4vw,1.15rem) !important;letter-spacing:.02em !important;white-space:nowrap !important;margin-bottom:6px !important}
+  html body header.cover .hero-copy p{margin-top:0 !important}
+}
 </style>
 
 </head>
