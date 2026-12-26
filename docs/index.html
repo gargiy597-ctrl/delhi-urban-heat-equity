@@ -1742,6 +1742,106 @@ body.night .step .card .stat-row strong{color:#FFFFFF !important}
 .ward-suggestions button{display:block;width:100%;text-align:left;white-space:normal;border:0;border-radius:0;background:var(--paper);color:var(--ink)}
 .ward-suggestions button:hover,.ward-suggestions button:focus-visible{color:var(--accent);text-decoration:underline}
 body.night .ward-suggestions button:hover,body.night .ward-suggestions button:focus-visible{color:var(--ink)}
+/* Stat values never wrap */
+.stat-row{align-items:baseline}
+.stat-row>span{flex:1 1 auto;min-width:0}
+.stat-row>strong{flex:0 0 auto;white-space:nowrap;text-align:right}
+.card p.stat-note,.sandbox-note{font-size:.72rem;line-height:1.4;color:var(--slate);opacity:.85;margin:.2rem 0 .5rem}
+@media (max-width:600px){.step .card .stat-row{font-size:.77rem;gap:.6rem;letter-spacing:-.005em}}
+/* Legend wraps instead of clipping */
+html body #legend{display:flex !important;flex-wrap:wrap !important;align-items:center;justify-content:space-between;gap:6px 12px !important;height:auto !important;max-height:none !important;overflow:visible !important}
+html body #legend>#leg-title{flex:1 1 auto;min-width:0;white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+html body #legend #biv-legend{flex-wrap:wrap;justify-content:center;gap:6px 12px;flex:1 0 100%;order:2;min-width:0;white-space:normal}
+html body #legend .biv-grid{flex:none}
+html body #legend #biv-legend>div:last-child{min-width:0}
+@media (max-width: 768px) {
+  :root { --dock: 50px; }
+  #dock {
+    height: calc(var(--dock) + env(safe-area-inset-bottom)) !important;
+    padding: 5px 10px calc(5px + env(safe-area-inset-bottom)) !important;
+  }
+  #dock .tools > #toggle-3d,
+  #dock .tools > #sandbox-link {
+    min-height: 36px !important;
+  }
+  footer {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+  }
+}
+/* Mobile intro: title column on the left, hexagon mini-maps on the right */
+@media (max-width: 640px) {
+  html body header.cover { display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:flex-start !important; box-sizing:border-box !important; height:auto !important; min-height:100dvh !important; padding:28px 20px 80px !important; position:relative; }
+  html body header.cover .hero { order:1; position:static !important; flex:0 1 68% !important; max-width:68% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:0 !important; }
+  html body header.cover .art { position:absolute !important; inset:0 !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; }
+  html body header.cover .art-credit { position:absolute !important; left:0 !important; right:0 !important; top:auto !important; bottom:58px !important; margin:0 !important; text-align:center; }
+  html body header.cover .scroll-cue { position:absolute !important; left:50% !important; right:auto !important; top:auto !important; bottom:74px !important; margin:0 !important; translate:-50% 0; transform:none; }
+  html body header.cover .hero-copy { position:static !important; margin:0 !important; text-align:left !important; }
+  html body header.cover .hero-copy h1,
+  html body header.cover .hero-copy p { margin-left:0 !important; margin-right:0 !important; text-align:left !important; }
+  html body header.cover .hero-copy h1 { margin-top:0 !important; }
+  html body header.cover nav.chapters { order:2; position:static !important; display:flex !important; flex-direction:column !important; flex:0 0 62px !important; width:62px !important; height:auto !important; gap:8px !important; margin:0 !important; padding:0 !important; filter:drop-shadow(0 2px 4px rgba(40,30,20,.14)); }
+  html body header.cover nav.chapters a,
+  html body header.cover nav.chapters a:hover { box-sizing:border-box; flex:0 0 auto !important; width:62px !important; min-width:62px !important; max-width:62px !important; height:auto !important; min-height:0 !important; max-height:none !important; aspect-ratio:1 / .866 !important; padding:7px 11px !important; border:0 !important; border-radius:0 !important; -webkit-clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%); background:rgba(246,242,233,.84) !important; -webkit-backdrop-filter:blur(4px) !important; backdrop-filter:blur(4px) !important; box-shadow:none !important; }
+  html body header.cover nav.chapters a .thumb { border-radius:0 !important; }
+}
+
+/* Copyright line, set apart from the disclaimer and sources */
+footer .copyright { margin:.9rem 0 0 !important; padding:.6rem 0 0; border-top:1px solid rgba(120,95,70,.16); font-size:11px; color:var(--slate); }
+body.night footer .copyright { color:inherit; }
+
+/* Mobile scroll cue: visible without waiting for the page script */
+@media (max-width: 640px) {
+  html body header.cover .hero a.scroll-cue { opacity:.85 !important; pointer-events:auto !important; }
+}
+
+/* Mobile intro: plain subtitle, corner credit, fade on scroll */
+@media (max-width: 640px) {
+  html body header.cover .hero-copy p { background:none !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; padding:0 !important; text-shadow:none !important; }
+  html body header.cover .hero { background:none !important; }
+  html body header.cover .art-credit { left:auto !important; right:16px !important; bottom:16px !important; text-align:right; font-size:10.5px !important; color:var(--ink) !important; opacity:.65 !important; background:none !important; padding:0 !important; box-shadow:none !important; text-shadow:none !important; }
+  html body header.cover .art-credit,
+  html body header.cover .hero a.scroll-cue { transition:opacity .3s ease !important; }
+  html body.intro-faded header.cover .art-credit,
+  html body.intro-faded header.cover .hero a.scroll-cue { opacity:0 !important; pointer-events:none !important; }
+}
+
+/* 2D / Sandbox fade out while the footer is on screen */
+#dock { transition:opacity .25s ease, visibility .25s ease, transform .25s ease !important; }
+body.footer-in-view #dock, body.footer-in-view #map-box #dock { opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+/* Chapter buttons: one-time entrance + quiet hover / press feedback */
+html body header.cover nav.chapters a { opacity:0; animation:chapterIn .4s cubic-bezier(0.22,1,0.36,1) both; transition:transform .2s ease, filter .2s ease; -webkit-tap-highlight-color:transparent; }
+html body header.cover nav.chapters a:nth-child(1) { animation-delay:.1s; }
+html body header.cover nav.chapters a:nth-child(2) { animation-delay:.15s; }
+html body header.cover nav.chapters a:nth-child(3) { animation-delay:.2s; }
+html body header.cover nav.chapters a:nth-child(4) { animation-delay:.25s; }
+html body header.cover nav.chapters a:nth-child(5) { animation-delay:.3s; }
+html body header.cover nav.chapters a:nth-child(6) { animation-delay:.35s; }
+@keyframes chapterIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+/* !important lets these win over the finished animation's held transform */
+@media (hover: hover) {
+  html body header.cover nav.chapters a:hover { transform:scale(1.04) !important; filter:drop-shadow(0 3px 8px rgba(0,0,0,0.14)); }
+}
+html body header.cover nav.chapters a:active { transform:scale(0.96) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body header.cover nav.chapters a { animation:none; transition:none !important; opacity:1; }
+}
+
+/* Mobile only: 2D / Sandbox sit on the map, bottom left */
+@media (max-width: 768px) {
+  :root { --dock: 0px; }
+  html body #map-box #dock { position:absolute !important; top:auto !important; right:auto !important; left:10px !important; bottom:8px !important; width:auto !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:3px !important; transform:none !important; z-index:6 !important; background:#F1F1EE !important; border:1px solid rgba(0,0,0,.04) !important; border-radius:12px !important; box-shadow:0 1px 3px rgba(0,0,0,.04) !important; }
+  html body #map-box #dock .tools { width:auto !important; gap:2px !important; }
+  html body #map-box #dock .tools > #toggle-3d,
+  html body #map-box #dock .tools > #sandbox-link { flex:none !important; display:flex !important; align-items:center; justify-content:center; gap:6px; height:28px; min-height:0 !important; padding:0 !important; border:0 !important; border-radius:7px !important; background:transparent !important; color:#62625F !important; box-shadow:none !important; font:500 13.5px/1 var(--sans) !important; letter-spacing:normal !important; }
+  html body #map-box #dock .tools > #toggle-3d { width:60px; }
+  html body #map-box #dock .tools > #sandbox-link { width:96px; }
+  /* White raised segment: only for the button that is switched on */
+  html body #map-box #dock .tools > #toggle-3d.flat,
+  html body #map-box #dock .tools > #sandbox-link.on { background:#FFFFFF !important; color:#1F1F1F !important; box-shadow:0 1px 3px rgba(0,0,0,.14) !important; }
+  #map-box #toggle-3d::before,
+  #map-box #sandbox-link::before { content:""; width:16px; height:16px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; }
+  #map-box #sandbox-link::before { -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; }
+}
 </style>
 
 </head>
@@ -1752,7 +1852,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <div class="art"><span class="art-credit">Cover artwork by Arpan Khatri</span></div>
     <div class="hero-copy">
       <h1>Who Feels Delhi’s Heat?</h1>
-      <p>Mapping daytime surface heat, warm nights, tree cover, and vulnerable neighbourhoods across 252 MCD wards (2022–2026). Average daytime surface temperature: 41.59 °C.</p>
+      <p>Mapping daytime surface heat, warm nights, tree cover, and vulnerable neighbourhoods across 252 MCD wards (2022–2026).</p>
     </div>
     <a class="scroll-cue" href="#first-chapter" aria-label="Scroll down to begin">Scroll ↓</a>
   </div>
@@ -1770,7 +1870,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <div id="leg-title"><strong>Daytime LST (°C)</strong></div>
     <div class="ramp" id="ramp"><div class="grad-bar" id="leg-bar" style="background: linear-gradient(90deg, #FFF3B0, #FEC44F, #F46D1B, #99001C);"></div>
     <div class="leg-labels"><span id="leg-min">37°C</span><span id="leg-max">46°C</span></div></div>
-    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more children U5 &amp; adults 65+<br>→ hotter by day<br>thirds across 1,937 cells</div></div>
+    <div class="biv-wrap" id="biv-legend"><div class="biv-grid"><span style="background:#64acbe"></span><span style="background:#627f8c"></span><span style="background:#574249"></span><span style="background:#b0d5df"></span><span style="background:#ad9ea5"></span><span style="background:#985356"></span><span style="background:#e8e8e8"></span><span style="background:#e4acac"></span><span style="background:#c85a5a"></span></div><div>↑ more U5 &amp; 65+<br><span id="biv-x-label">→ hotter by day</span><br>thirds across 1,937 cells</div></div>
     <div class="basti-key"><i></i>JJ bastis</div>
   </div>
   <div id="swipe-wrap"><span>Day</span><input type="range" id="swipe-range" min="0" max="100" value="50" aria-label="Day or night"/><span>Night</span><small>Drag to blend daytime Landsat &amp; nighttime MODIS</small></div>
@@ -1794,7 +1894,8 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           <strong>Chhawala (44.5 °C)</strong>, and <strong>Kanjhawala (44.3 °C)</strong>—where open soil and
           thin canopy take full sun.
         </p>
-        <div class="stat-row"><span>Spatial clustering (Moran's I, Day LST)</span><strong>0.834 (p = 0.001)</strong></div>
+        <div class="stat-row"><span>Spatial clustering (Moran's I, Day LST)</span><strong>0.834</strong></div>
+        <p class="stat-note">p = 0.001</p>
       </div>
     </section>
 
@@ -1805,7 +1906,8 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           Use the <strong>Day / Night slider</strong> to compare daytime Landsat with nighttime MODIS (1 km).
           Bare-soil fringes cool faster after dusk, while dense built-up areas hold heat longer.
         </p>
-        <div class="stat-row"><span>Built-up share effect (Night ML_Lag β)</span><strong>+0.0118 (p &lt; 0.001)</strong></div>
+        <div class="stat-row"><span>Built-up share effect (Night ML_Lag β)</span><strong>+0.0118</strong></div>
+        <p class="stat-note">p &lt; 0.001</p>
       </div>
     </section>
 
@@ -1829,19 +1931,18 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
       <div class="card">
         <h2>At Night, Heat Hits Informal Settlements Harder</h2>
         <p>
-          Daytime excess heat looks flatter across vulnerable groups because peri-urban edges drive daytime
-          peaks. At night, JJ basti cells average <strong>+1.45 °C</strong> warmer (median +1.18 °C;
-          Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C; 291 vs. 1,646 cells).
-          Baselines: 38.87 °C by day, 23.05 °C by night.
+          By day, excess heat spreads evenly by age across Delhi. At night, housing tells a different story: cells with JJ bastis average <strong>+1.45 °C</strong> warmer (291 vs. 1,646 cells) than the rest.
         </p>
+        <p class="stat-note">The curve below measures age (U5 &amp; 65+) only; JJ bastis are plotted separately as yellow dots on the map.</p>
         <div class="chart-box">
-          <div class="chart-title">Inline Lorenz Curve (Pop vs. Excess Day Heat)</div>
+          <div class="chart-title">Age vs. Excess Day Heat above 38.9 °C</div>
           <div class="lz-toggle" role="group" aria-label="Lorenz curve time of day">
             <button type="button" class="lz-btn" id="lz-day" aria-pressed="true" aria-label="Daytime Lorenz curve" title="Day"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
             <button type="button" class="lz-btn" id="lz-night" aria-pressed="false" aria-label="Nighttime Lorenz curve" title="Night"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
           </div>
           <svg id="lorenz-svg" viewBox="0 0 260 150" width="100%"></svg>
         </div>
+        <p class="stat-note">Night JJ basti gap: median +1.18 °C; Cohen's d = 1.08; ward-clustered 95% CI: 0.99 to 1.83 °C. Baselines: 38.9 °C day, 23.1 °C night.</p>
       </div>
     </section>
 
@@ -1851,8 +1952,9 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         <p>
           LISA identifies <strong>347 High-High hotspot cells</strong> and <strong>413 Low-Low coldspots</strong>.
         </p>
-        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.880 (ρ = 0.797 in day ML_Lag)</strong></div>
-        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² is not directly comparable to OLS R². ρ measures neighbouring-cell spillover in the daytime model.</p>
+        <div class="stat-row"><span>Day spatial-lag fit (ML_Lag pseudo-R²)</span><strong>0.879</strong></div>
+        <p class="stat-note">ρ = 0.797 in day ML_Lag</p>
+        <p style="font-size:.75rem; margin:.5rem 0 0;">Pseudo-R² isn’t directly comparable to OLS R².</p>
       </div>
     </section>
 
@@ -1866,12 +1968,13 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           <button class="pill" data-btn="ndvi">Green cover (NDVI)</button>
           <button class="pill" data-btn="built">Built-up %</button>
           <button class="pill" data-btn="rwi">Wealth (RWI)</button>
-          <button class="pill" data-btn="vuln">U5 &amp; 65+ pop</button>
+          <button class="pill" data-btn="vuln">Young &amp; elderly pop (U5 &amp; 65+)</button>
           <button class="pill" data-btn="lisa">Hotspots (LISA)</button>
         </div>
         <input type="search" id="ward-search" class="ward-sel" placeholder="Search ward..." aria-label="Search MCD ward" autocomplete="off" />
         <div id="ward-suggestions" class="ward-suggestions" role="listbox" hidden></div>
         <select id="ward-select" class="ward-sel"><option value="">— Jump to an MCD Ward —</option></select>
+        <p class="sandbox-note">Under-5 &amp; 65+ count/share only—bastis and wealth (RWI) are separate layers.</p>
         <div class="whatif">
           <div style="font-size:0.75rem; font-weight:600;">Estimated Effect of Adding Tree Canopy</div>
           <input type="range" id="canopy-slider" min="0" max="25" value="0" />
@@ -1895,6 +1998,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     <p><a href="./brief.pdf" target="_blank">Read the policy &amp; methods brief (PDF)</a></p>
     <p>Screening tool for planning and research only; not a substitute for local air-temperature monitoring or clinical heat-risk advice.</p>
     <p class="cites">Sources: Landsat daytime LST, 2022–2026 (30 m); MODIS nighttime LST (1 km); Meta Relative Wealth Index; DUSIB JJ basti list (2022). Basemap © CARTO, © OpenStreetMap contributors.</p>
+    <p class="copyright">© 2026 Gargi Yadav. All rights reserved.</p>
   </footer>
 
 
@@ -1902,6 +2006,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     let is3D = true;
     let wardsGeo = null;
     const cuts = {};
+    let bivNight = false;
     const mq = window.matchMedia('(max-width: 768px)');
     const $ = id => document.getElementById(id);
     const syncSliderFill = (el) => {
@@ -1928,6 +2033,16 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
 
     const BOUNDS = [[76.83, 28.40], [77.35, 28.89]];
     let currentLayer = 'day';
+    let clickedWard = '';
+    // Outline follows the dropdown ward first, then the clicked ward while the inspector is open
+    function syncWardOutline() {
+      if (!map.getLayer('sel-line')) return;
+      const ward = $('ward-select').value || ($('inspector').style.display === 'block' ? clickedWard : '');
+      ['sel-glow', 'sel-line'].forEach(id => {
+        map.setFilter(id, ['==', ['get', 'WardName'], ward]);
+        map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
+      });
+    }
     // Zoom until the whole Delhi outline (with tilt and rotation) just fits the map
     function camera(layer) {
       const m = mq.matches, v = views[layer] || views.day, bearing = m ? 0 : v.bearing, pitch = is3D ? (m ? 30 : v.pitch) : 0;
@@ -1987,9 +2102,12 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     $('zoom-out').onclick = () => { hideHint(); map.zoomOut(); };
     const go = id => $(id).scrollIntoView({ behavior: 'smooth' });
     // Ward search: suggestions, then hand off to the dropdown's change handler
+    let syncingFromSearch = false;  // true while the search box is driving the dropdown
     const chooseWard = name => {
       $('ward-select').value = name;
+      syncingFromSearch = true;
       $('ward-select').dispatchEvent(new Event('change'));
+      syncingFromSearch = false;
     };
     const suggestWards = () => {
       const q = $('ward-search').value.trim().toLowerCase(), box = $('ward-suggestions'), sel = $('ward-select');
@@ -2010,16 +2128,16 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         b.type = 'button';
         b.setAttribute('role', 'option');
         b.textContent = n;
-        b.onclick = () => chooseWard(n);
+        b.onclick = () => { $('ward-search').value = n; $('ward-search').blur(); chooseWard(n); };  // close the phone keyboard
         box.appendChild(b);
       });
       box.hidden = !box.childElementCount;
     };
     $('ward-search').addEventListener('input', suggestWards);
     $('ward-search').addEventListener('search', suggestWards);
-    // Keep the search box in step with picks made here or in the dropdown
+    // A pick made in the dropdown itself clears any leftover search text
     $('ward-select').addEventListener('change', () => {
-      $('ward-search').value = $('ward-select').value;
+      if (!syncingFromSearch) $('ward-search').value = '';
       $('ward-suggestions').hidden = true;
     });
 
@@ -2036,7 +2154,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
       }
       go(a.hash.slice(1));
     });
-    $('reset-view').onclick = () => { $('inspector').style.display = 'none'; map.flyTo(camera(currentLayer)); };
+    $('reset-view').onclick = () => { clickedWard = ''; $('inspector').style.display = 'none'; syncWardOutline(); map.flyTo(camera(currentLayer)); };
     // Darken only the basemap; data layers keep their colours
     let mapIsNight = false;
     const dayPaint = [];
@@ -2137,9 +2255,9 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         } else if (mode === 'rwi') {
           setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
         } else if (mode === 'biv') {
-          setLegend('Heat × vulnerable population', '', '', '', true);
+          setLegend('Heat × Age (U5 &amp; 65+)', '', '', '', true);
         } else if (mode === 'vuln') {
-          setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
+          setLegend('Young & elderly (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
         } else if (mode === 'lisa') {
           setLegend('LISA Clusters (Day)', 'linear-gradient(90deg,#2C7BB6 0 40%,#94a3b8 40% 60%,#D7191C 60% 100%)', 'LL Cool', 'HH Hot');
         }
@@ -2170,14 +2288,14 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         setLegend('Relative Wealth (RWI)', 'linear-gradient(90deg,#B2182B,#FDDBC7,#92C5DE,#2166AC)', 'Lower', 'Higher');
       } else if (mode === 'biv') {
         const cls = (k) => ['step', ['get', k], 0, cuts[k][0], 1, cuts[k][1], 2];
-        const row = (c) => ['match', cls('lst_day_c'), 0, c[0], 1, c[1], c[2]];
+        const row = (c) => ['match', cls(bivNight ? 'modis_night_c' : 'lst_day_c'), 0, c[0], 1, c[1], c[2]];
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['match', cls('pop_vuln'), 0, row(['#e8e8e8', '#e4acac', '#c85a5a']), 1, row(['#b0d5df', '#ad9ea5', '#985356']), row(['#64acbe', '#627f8c', '#574249'])]);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
-        setLegend('Heat × vulnerable population', '', '', '', true);
+        setLegend('Heat × Age (U5 &amp; 65+)', '', '', '', true);
       } else if (mode === 'vuln') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, '#FFF7BC', 700, '#FEC44F', 1500, '#E6550D', 2800, '#800026']);
         setExtrusionHeight( ['interpolate', ['linear'], ['get', 'pop_vuln'], 0, 80, 3500, 4800]);
-        setLegend('Vulnerable Pop (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
+        setLegend('Young & elderly (U5+65+)', 'linear-gradient(90deg,#FFF7BC,#FEC44F,#E6550D,#800026)', '0', '3,000+');
       } else if (mode === 'lisa') {
         map.setPaintProperty('h3-ext', 'fill-extrusion-color', [
           'match', ['get', 'lisa_day'],
@@ -2202,6 +2320,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         map.setLayoutProperty(id, 'visibility', ward ? 'visible' : 'none');
       });
       map.setPaintProperty('h3-ext', 'fill-extrusion-opacity', ward ? 0.75 : 0.9);
+      if (!ward) syncWardOutline();
     }
 
     function drawMiniCharts(summary) {
@@ -2234,10 +2353,13 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         const night = mode === 'night' && hasNight;
         $('lz-day').setAttribute('aria-pressed', String(!night));
         nightBtn.setAttribute('aria-pressed', String(night));
+        bivNight = night;
+        $('biv-x-label').textContent = night ? '→ hotter at night' : '→ hotter by day';
+        if (currentLayer === 'biv') applyLayer('biv');
         const curve = night ? summary.lorenz_curve_night : summary.lorenz_curve;
         const base = night ? summary.lorenz_baseline_night_c : summary.lorenz_baseline_day_c;
         const above = base != null && Number.isFinite(Number(base)) ? ` above ${Number(base).toFixed(1)} °C` : '';
-        lzTitle.textContent = `Inline Lorenz Curve (Pop vs. Excess ${night ? 'Night' : 'Day'} Heat${above})`;
+        lzTitle.textContent = `Age vs. Excess ${night ? 'Night' : 'Day'} Heat${above}`;
         const pts = curve.map(p => `${x(p.cum_pop)},${y(p.cum_heat)}`).join(' ');
         const ticks = [0, 0.5, 1].map(v => `
           <line class="axis" x1="${x(v)}" y1="126" x2="${x(v)}" y2="130"/><text x="${x(v)}" y="138" font-size="8.5" text-anchor="middle">${v * 100}%</text>
@@ -2248,7 +2370,7 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           ${ticks}
           <line class="diag" x1="38" y1="126" x2="248" y2="16"/>
           <polyline class="curve" points="${pts}"/>
-          <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative Vulnerable Pop</text>
+          <text class="x-title" x="143" y="149" font-size="9" text-anchor="middle">Cumulative U5 &amp; 65+ Pop</text>
           <text x="8" y="71" font-size="9" transform="rotate(-90 8 71)" text-anchor="middle">${night ? 'Excess Night Heat' : 'Excess Day Heat'}</text>
         `;
       };
@@ -2304,11 +2426,14 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         fetch('./data/dusib_bastis.geojson').then(r => r.json())
       ]);
       wardsGeo = wardsData;
-      ['lst_day_c', 'pop_vuln'].forEach(k => {
+      ['lst_day_c', 'modis_night_c', 'pop_vuln'].forEach(k => {
         const v = h3Data.features.map(f => f.properties[k]).filter(Number.isFinite).sort((a, b) => a - b);
         cuts[k] = [v[Math.floor(v.length / 3)], v[Math.floor(v.length * 2 / 3)]];
       });
       drawMiniCharts(summary);
+      // #c5 value: same source and rounding as the #c3 bar chart
+      const c5R2 = document.querySelector('#c5 .stat-row strong');
+      if (c5R2) c5R2.textContent = summary.models.ml_lag_day.pr2.toFixed(3);
       window._summary = summary;
       map.jumpTo(camera(currentLayer));
 
@@ -2363,11 +2488,19 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
         inspEl.style.display = 'block';
         inspEl.classList.remove('collapsed');
         document.getElementById('insp-min').textContent = '–';
+        clickedWard = p.ward_name || p.WardName || '';
+        if (clickedWard && map.getLayer('sel-line')) {
+          ['sel-glow', 'sel-line'].forEach(id => {
+            map.setFilter(id, ['==', ['get', 'WardName'], clickedWard]);
+            map.setLayoutProperty(id, 'visibility', 'visible');
+          });
+        }
       });
       document.getElementById('insp-close').onclick = () => {
         const el = document.getElementById('inspector');
         el.style.display = 'none';
         el.classList.remove('collapsed');
+        syncWardOutline();
       };
       document.getElementById('insp-min').onclick = () => {
         const el = document.getElementById('inspector');
@@ -2408,9 +2541,14 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
           if (inspEl) { inspEl.style.display = 'none'; inspEl.classList.remove('collapsed'); }
           map.flyTo({ ...camera(currentLayer), duration: 700 });
         }
-        applyCanopyWhatIf();
-        // With the slider at 0, keep whichever layer the reader was viewing
-        if (!Number($('canopy-slider').value)) applyLayer(currentLayer);
+        // Only a non-zero what-if repaints the map; at 0 the reader's layer stays as is
+        if (Number($('canopy-slider').value) > 0) applyCanopyWhatIf();
+        else {
+          const t = Number(f?.properties.lst_day_c ?? NaN);
+          $('canopy-res').innerHTML = Number.isFinite(t)
+            ? `<strong>${sel.value}</strong>: ${t.toFixed(2)} °C → <strong>${t.toFixed(2)} °C</strong> (−0.00 °C)`
+            : 'Add <strong>+0%</strong> tree canopy → est. <strong>−0.00 °C</strong> daytime surface temp';
+        }
         spotlight();
       };
 
@@ -2539,6 +2677,14 @@ body.night .ward-suggestions button:hover,body.night .ward-suggestions button:fo
     };
     syncCoverFooterOrder();
     window.addEventListener('resize', syncCoverFooterOrder, { passive: true });
+  </script>
+  <script>
+    new IntersectionObserver(([entry]) => document.body.classList.toggle('footer-in-view', entry.isIntersecting))
+      .observe(document.querySelector('footer'));
+
+    // Fade the scroll cue and artwork credit once under 35% of the intro is visible
+    new IntersectionObserver(([entry]) => document.body.classList.toggle('intro-faded', entry.intersectionRatio < 0.35), { threshold: 0.35 })
+      .observe(document.getElementById('cover'));
   </script>
 </body>
 </html>
