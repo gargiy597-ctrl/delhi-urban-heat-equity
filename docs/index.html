@@ -1842,6 +1842,25 @@ html body header.cover nav.chapters a:active { transform:scale(0.96) !important;
   #map-box #sandbox-link::before { content:""; width:16px; height:16px; background:currentColor; -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'/%3E%3C/svg%3E") center/contain no-repeat; }
   #map-box #sandbox-link::before { -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'/%3E%3C/svg%3E") center/contain no-repeat; }
 }
+/* Title slide: plain off-white text; desktop scroll cue and credit sit below smaller map cards */
+html body header.cover .hero-copy h1,
+html body header.cover .hero-copy p,
+html body header.cover a.scroll-cue,
+html body header.cover .art-credit{color:#FFFBF2 !important;text-shadow:none !important}
+@media (min-width:769px){
+  html body header.cover nav.chapters{position:absolute !important;top:24px !important;bottom:24px !important;right:24px !important;left:auto !important;width:92px !important;height:auto !important;margin:0 !important;padding:0 !important;display:flex !important;flex-direction:column !important;justify-content:space-between !important;gap:8px !important;filter:drop-shadow(0 2px 4px rgba(40,30,20,.14))}
+  html body header.cover nav.chapters a,
+  html body header.cover nav.chapters a:hover{box-sizing:border-box;flex:0 0 auto !important;width:92px !important;min-width:92px !important;max-width:92px !important;height:auto !important;min-height:0 !important;max-height:none !important;aspect-ratio:1/.866 !important;padding:10px 16px !important;border:0 !important;border-radius:0 !important;-webkit-clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);clip-path:polygon(25% 0%,75% 0%,100% 50%,75% 100%,25% 100%,0% 50%);background:rgba(246,242,233,.84) !important;-webkit-backdrop-filter:blur(4px) !important;backdrop-filter:blur(4px) !important;box-shadow:none !important}
+  html body header.cover nav.chapters a .thumb{border-radius:0 !important}
+  html body header.cover a.scroll-cue{margin:2px auto 9px !important;padding:2px 8px !important;font-size:.64rem !important}
+  html body header.cover .art-credit{width:auto !important;align-self:flex-end !important;margin:-24px 140px 8px auto !important;font-size:.58rem !important}
+}
+/* Desktop cover: full-width painting anchored at the top so the sky shows behind the title */
+@media (min-width:769px){
+  body.on-cover #bg-artwork img{object-fit:cover !important;object-position:center top !important}
+  html body header.cover .hero{background:none !important}
+  html body header.cover .hero-copy{top:24px !important}
+}
 </style>
 
 </head>
